@@ -771,9 +771,9 @@ button:hover .arrow {
 
 .footer-nav a > span:last-child,
 .footer-meta a > span {
-  color: var(--muted);
+  color: var(--muted-light);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
 }
 
@@ -784,9 +784,9 @@ button:hover .arrow {
 
 .footer-location {
   margin-top: 8px;
-  color: var(--muted);
+  color: var(--muted-light);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
 }
 
 .footer-note p:not(.footer-label) {
@@ -808,9 +808,9 @@ button:hover .arrow {
   justify-content: space-between;
   gap: 24px;
   padding-top: 22px;
-  color: var(--muted);
+  color: var(--muted-light);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
@@ -2450,9 +2450,10 @@ button:hover .arrow {
   color: var(--electric-ink);
 }
 
+/* This section sits on a light paper panel; dark ink is required for contrast. */
 .universe-aside p {
   margin-top: 22px;
-  color: var(--muted);
+  color: #475467;
   font-size: 0.78rem;
   line-height: 1.85;
 }

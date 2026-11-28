@@ -1715,8 +1715,8 @@
 }
 
 .menu-label {
-  color: var(--muted);
+  color: var(--muted-light);
   font-family: var(--mono);
-  font-size: 0.55rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
 }

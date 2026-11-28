@@ -131,7 +131,7 @@
 .repos-empty { padding: 3rem 1rem; text-align: center; color: var(--muted); }
 
 .repos-note { margin-top: 2rem; padding: 1rem 1.2rem; border-left: 3px solid var(--electric); background: rgba(37, 99, 235, 0.06); font-size: 0.86rem; line-height: 1.7; color: var(--ink); }
-.repos-note a { color: var(--electric-ink); }
+.repos-note a { color: var(--electric-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 640px) {
   .repos-grid { grid-template-columns: 1fr; }

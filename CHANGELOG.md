@@ -36,7 +36,8 @@
 ### 实测性能（2026-11-28，实验室移动端 Lighthouse）
 - 页头/页脚 Logo 从 273 KB / 250 KB 的 PNG 换成同设计的矢量 SVG（1.4 KB / 3.5 KB）。
 - 首屏三种 woff2 字体加 `rel=preload`。
-- 结果：Performance 76 → **98**，LCP 5.0 s → **2.5 s**，CLS 0.122 → **0**，总传输 771 KiB → **251 KiB**；Accessibility 95 / Best Practices 96 / SEO 100 不变。这是实验室数据，不是 RUM。详见 `/oc/docs/quality/lighthouse-lab.md`。
+- 结果：Performance 76 → **98**，LCP 5.0 s → **2.5 s**，CLS 0.122 → **0**，总传输 771 KiB → **251 KiB**；Best Practices 96 / SEO 100 不变。这是实验室数据，不是 RUM。详见 `/oc/docs/quality/lighthouse-lab.md`。
+- 无障碍修正：移动菜单 visible 文字与 aria-label 冲突、深色页脚与浅色面板小字对比度、仓库页链接只靠颜色区分。复测首页与 `/repositories/` 的 Accessibility 均为 **100**（首页 Performance 98 / LCP 2.5 s / CLS 0）。
 - 巡检降噪与历史：`docs/link-report.json` 现在包含 `noise_reduction`，把最近 2 次运行中出现过的断链标为「已知问题」，只把新出现的记为事件；同时追加写入 `docs/link-history.jsonl`（最多保留 200 次），CI 工件同时上传两者。
 
 ## 验证口径
