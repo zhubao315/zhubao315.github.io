@@ -3000,3 +3000,36 @@ button:hover .arrow {
   object-position: 50% 16%;
   filter: grayscale(0.6) contrast(1.08);
 }
+
+/* ------------------------------------------------------------------ */
+/* Contrast contexts                                                    */
+/* The global --muted token is tuned for dark surfaces. Light paper     */
+/* panels need a darker tone; dark heroes need a lighter one.           */
+/* ------------------------------------------------------------------ */
+.section--paper-alt {
+  --muted: #475467;
+  --muted-light: #475467;
+}
+
+.page-hero--dark,
+.books-hero,
+.section--deep,
+.section--dark,
+.publications-section {
+  --muted: var(--muted-light);
+}
+
+/* The ABOUT hero is a light surface, unlike the other brand heroes. */
+.about-hero {
+  --muted: #475467;
+  --muted-light: #475467;
+}
+
+/* The hero art caption sits on a light panel inside an otherwise dark hero. */
+.page-hero figure.page-art figcaption span {
+  color: #475467;
+}
+
+.about-brand-head h2 em {
+  color: var(--navy);
+}
