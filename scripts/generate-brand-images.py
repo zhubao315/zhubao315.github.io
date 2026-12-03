@@ -7,6 +7,7 @@ and they never ship as raw 1024px PNGs.
 
 Usage: python3 scripts/generate-brand-images.py
 """
+
 import base64
 import json
 import os
@@ -14,7 +15,12 @@ import urllib.request
 
 API = os.environ.get("IMAGE_API_URL", "http://192.168.1.3:18189/v1/images/generations")
 MODEL = os.environ.get("IMAGE_MODEL", "qwen-image-2.1")
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "assets", "brand")
+OUT = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "src",
+    "assets",
+    "brand",
+)
 
 PROMPTS = {
     "field-build": (
@@ -45,7 +51,13 @@ PROMPTS = {
 
 
 def generate(name: str, prompt: str) -> None:
-    payload = {"model": MODEL, "prompt": prompt, "size": "1024x1024", "n": 1, "steps": 25}
+    payload = {
+        "model": MODEL,
+        "prompt": prompt,
+        "size": "1024x1024",
+        "n": 1,
+        "steps": 25,
+    }
     request = urllib.request.Request(
         API,
         data=json.dumps(payload).encode(),

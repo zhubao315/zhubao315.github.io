@@ -223,13 +223,6 @@ h4 {
   color: var(--muted-light);
 }
 
-.display-serif {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -487,12 +480,13 @@ button:hover .arrow {
   font-family: var(--mono);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  /* 深色 header 上 --muted 只有约 3.8:1；--muted-light 能过 4.5:1。 */
+  color: var(--muted-light);
   white-space: nowrap;
 }
 
 .header-coord span {
-  color: var(--line-strong);
+  color: var(--muted-light);
   padding-inline: 3px;
 }
 
@@ -3028,8 +3022,4 @@ button:hover .arrow {
 /* The hero art caption sits on a light panel inside an otherwise dark hero. */
 .page-hero figure.page-art figcaption span {
   color: #475467;
-}
-
-.about-brand-head h2 em {
-  color: var(--navy);
 }

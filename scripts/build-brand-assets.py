@@ -10,6 +10,7 @@ Geometry (unit u = 50): two 50-high gradient bars with 45° bevelled ends, a
 58-wide white diagonal beneath them connecting TR→BL, and four 52-unit square
 nodes in the direction colours (BUILD TL, THINK TR, MEASURE BL, CREATE BR).
 """
+
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -18,7 +19,10 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = ROOT / "public" / "brand" / "vector"
-FONT = ROOT / "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+FONT = (
+    ROOT
+    / "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+)
 
 CANVAS = "#07111F"
 NAVY = "#0B1D33"
@@ -62,8 +66,14 @@ def mark_defs(pid: str, white: bool = False) -> str:
 
 def mark_body(pid: str, white: bool = False) -> str:
     diag_fill = "#FFFFFF" if white else f"url(#{pid}-d)"
-    node_fills = (ARCTIC, ARCTIC, ARCTIC, ARCTIC) if white else (BUILD, THINK, MEASURE, CREATE)
-    shadow = "" if white else f'  <polygon points="233,52 276,52 276,110 192,194 91,194" fill="url(#{pid}-s)"/>\n'
+    node_fills = (
+        (ARCTIC, ARCTIC, ARCTIC, ARCTIC) if white else (BUILD, THINK, MEASURE, CREATE)
+    )
+    shadow = (
+        ""
+        if white
+        else f'  <polygon points="233,52 276,52 276,110 192,194 91,194" fill="url(#{pid}-s)"/>\n'
+    )
     nodes = "\n".join(
         f'  <rect x="{x}" y="{y}" width="52" height="52" rx="3" fill="{c}"/>'
         for (x, y), c in zip([(1, 1), (231, 1), (1, 191), (231, 191)], node_fills)
@@ -74,7 +84,9 @@ def mark_body(pid: str, white: bool = False) -> str:
 {nodes}'''
 
 
-def mark_svg_content(pid: str, x: float, y: float, scale: float, white: bool = False) -> str:
+def mark_svg_content(
+    pid: str, x: float, y: float, scale: float, white: bool = False
+) -> str:
     return f'{mark_defs(pid, white)}\n<g transform="translate({x} {y}) scale({scale})">\n{mark_body(pid, white)}\n</g>'
 
 
@@ -113,7 +125,7 @@ write("zhubao-symbol.svg", mark_svg_content("s", 0, 0, 1), MARK_W, MARK_H)
 write("zhubao-white.svg", mark_svg_content("w", 0, 0, 1, white=True), MARK_W, MARK_H)
 write(
     "zhubao-mono.svg",
-    f'''<g fill="currentColor">
+    f"""<g fill="currentColor">
   <polygon points="227,0 285,0 41,244 -17,244"/>
   <polygon points="0,0 182,0 232,50 0,50"/>
   <polygon points="120,194 238,194 238,244 70,244"/>
@@ -121,7 +133,7 @@ write(
   <rect x="231" y="1" width="52" height="52" rx="3"/>
   <rect x="1" y="191" width="52" height="52" rx="3"/>
   <rect x="231" y="191" width="52" height="52" rx="3"/>
-</g>''',
+</g>""",
     MARK_W,
     MARK_H,
 )

@@ -1,0 +1,7 @@
+# 不把第三方/生成资产/发布产物当一手代码质量问题扫。
+public/brand/tools
+public/js
+public/brand
+dist
+node_modules
+docs
