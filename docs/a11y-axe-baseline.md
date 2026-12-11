@@ -1,7 +1,7 @@
 # axe-core 无障碍自动扫描基线
 
-- 生成时间：2026-12-11T07:15:18Z
-- 来源：http://127.0.0.1:4321（axe-core 4.14.1，Playwright Chromium，2 视口 × 7 路由）
+- 生成时间：2026-12-11T07:37:13Z
+- 来源：https://zhubao315.github.io（axe-core 4.14.1，Playwright Chromium，2 视口 × 7 路由）
 - 导航成功 14 组
 
 ## 违规节点数（按严重度）

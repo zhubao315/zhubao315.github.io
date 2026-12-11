@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-12-11T07:15:18Z",
-    "base_url": "http://127.0.0.1:4321",
+    "generated_at": "2026-12-11T07:37:13Z",
+    "base_url": "https://zhubao315.github.io",
     "tool": "axe-core 4.14.1 via Playwright Chromium",
     "caveat": "自动扫描，覆盖 axe 实现的 WCAG A/AA 规则；屏幕阅读器与真机键盘走查仍需人工。incomplete = 需人工复核的疑似项。"
   },
