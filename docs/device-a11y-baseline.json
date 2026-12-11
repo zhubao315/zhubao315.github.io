@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-12-11T06:32:20Z",
+    "generated_at": "2026-12-11T06:50:13Z",
     "base_url": "http://127.0.0.1:4321",
     "tool": "Playwright Chromium fixed viewports + DOM structural checks",
     "caveat": "不是真实设备测试，不是 axe 扫描；只覆盖结构与布局，颜色对比/屏幕阅读器需人工复核。"
@@ -27,21 +27,15 @@
         },
         {
           "tag": "A",
-          "cls": "hero-scroll",
-          "w": 125,
-          "h": 14
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
           "w": 106,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
         },
         {
           "tag": "A",
@@ -51,21 +45,27 @@
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
-          "w": 69,
+          "w": 67,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 67,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 92,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 76,
+          "h": 21
         }
       ],
       "smallTargetCount": 8
@@ -90,24 +90,6 @@
           "h": 16
         },
         {
-          "tag": "BUTTON",
-          "cls": "filter-button is-active",
-          "w": 43,
-          "h": 44
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
           "tag": "A",
           "cls": "text-link text-link--small",
           "w": 66,
@@ -129,6 +111,24 @@
           "tag": "A",
           "cls": "text-link text-link--small text-link--mu",
           "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 65,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
           "h": 20
         }
       ],
@@ -411,21 +411,15 @@
         },
         {
           "tag": "A",
-          "cls": "hero-scroll",
-          "w": 125,
-          "h": 14
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
           "w": 106,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
         },
         {
           "tag": "A",
@@ -435,21 +429,27 @@
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
-          "w": 69,
+          "w": 67,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 67,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 92,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 76,
+          "h": 21
         }
       ],
       "smallTargetCount": 8
@@ -474,24 +474,6 @@
           "h": 16
         },
         {
-          "tag": "BUTTON",
-          "cls": "filter-button is-active",
-          "w": 43,
-          "h": 44
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
           "tag": "A",
           "cls": "text-link text-link--small",
           "w": 66,
@@ -513,6 +495,24 @@
           "tag": "A",
           "cls": "text-link text-link--small text-link--mu",
           "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 65,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
           "h": 20
         }
       ],
@@ -795,21 +795,15 @@
         },
         {
           "tag": "A",
-          "cls": "hero-scroll",
-          "w": 125,
-          "h": 14
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
           "w": 106,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
         },
         {
           "tag": "A",
@@ -819,21 +813,27 @@
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
-          "w": 69,
+          "w": 67,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 67,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 92,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 76,
+          "h": 21
         }
       ],
       "smallTargetCount": 8
@@ -858,24 +858,6 @@
           "h": 16
         },
         {
-          "tag": "BUTTON",
-          "cls": "filter-button is-active",
-          "w": 43,
-          "h": 44
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
           "tag": "A",
           "cls": "text-link text-link--small",
           "w": 66,
@@ -897,6 +879,24 @@
           "tag": "A",
           "cls": "text-link text-link--small text-link--mu",
           "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 65,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
           "h": 20
         }
       ],
@@ -1179,21 +1179,15 @@
         },
         {
           "tag": "A",
-          "cls": "hero-scroll",
-          "w": 125,
-          "h": 14
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
           "w": 106,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
         },
         {
           "tag": "A",
@@ -1203,21 +1197,27 @@
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
-          "w": 69,
+          "w": 67,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 67,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 92,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 76,
+          "h": 21
         }
       ],
       "smallTargetCount": 8
@@ -1242,24 +1242,6 @@
           "h": 16
         },
         {
-          "tag": "BUTTON",
-          "cls": "filter-button is-active",
-          "w": 43,
-          "h": 44
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
           "tag": "A",
           "cls": "text-link text-link--small",
           "w": 66,
@@ -1281,6 +1263,24 @@
           "tag": "A",
           "cls": "text-link text-link--small text-link--mu",
           "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 65,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
           "h": 20
         }
       ],
@@ -1563,21 +1563,15 @@
         },
         {
           "tag": "A",
-          "cls": "hero-scroll",
-          "w": 136,
-          "h": 16
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
           "w": 106,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
         },
         {
           "tag": "A",
@@ -1587,21 +1581,27 @@
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
-        },
-        {
-          "tag": "A",
           "cls": "text-link",
-          "w": 69,
+          "w": 67,
           "h": 21
         },
         {
           "tag": "A",
-          "cls": "button button--ghost",
-          "w": 105,
-          "h": 42
+          "cls": "text-link",
+          "w": 67,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 92,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 76,
+          "h": 21
         }
       ],
       "smallTargetCount": 8
@@ -1623,18 +1623,6 @@
           "tag": "A",
           "cls": "",
           "w": 22,
-          "h": 16
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
-          "h": 16
-        },
-        {
-          "tag": "SELECT",
-          "cls": "",
-          "w": 68,
           "h": 16
         },
         {
@@ -1660,6 +1648,18 @@
           "cls": "",
           "w": 58,
           "h": 33
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
         },
         {
           "tag": "A",

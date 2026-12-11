@@ -110,27 +110,32 @@ const report = {
 await fs.mkdir('docs', { recursive: true });
 await fs.writeFile('docs/device-a11y-baseline.json', `${JSON.stringify(report, null, 2)}\n`);
 
-const problems = results.filter((r) => r.overflow || r.imgsNoAlt || r.controlsNoName || r.duplicateIds.length || r.h1Count !== 1 || r.h1Empty || r.inputsNoLabel || r.smallTargetCount);
+const errors = results.filter((r) => r.error);
+const checks = results.filter((r) => !r.error);
+const problems = checks.filter((r) => r.overflow || r.imgsNoAlt || r.controlsNoName || r.duplicateIds.length || r.h1Count !== 1 || r.h1Empty || r.inputsNoLabel || r.smallTargetCount);
 const lines = [
   '# 多设备视口与无障碍结构基线',
   '',
   `- 生成时间：${generatedAt}`,
   `- 来源：${BASE}（Playwright Chromium 固定视口，不是真实设备，不是 axe）`,
-  `- 检查：${results.length} 组（8 视口 × 6 路由）`,
+  `- 检查：${results.length} 组（8 视口 × 6 路由），导航成功 ${checks.length} 组${errors.length ? `，失败 ${errors.length} 组` : ''}`,
   '',
   '## 汇总',
   '',
   `| 检查项 | 异常组数 |`,
   '| --- | ---: |',
-  `| 横向溢出 | ${results.filter((r) => r.overflow).length} |`,
-  `| 图片缺 alt | ${results.filter((r) => r.imgsNoAlt).length} |`,
-  `| 控件无可访问名称 | ${results.filter((r) => r.controlsNoName).length} |`,
-  `| 重复 id | ${results.filter((r) => r.duplicateIds.length).length} |`,
-  `| H1 数量 ≠ 1 | ${results.filter((r) => r.h1Count !== 1).length} |`,
-  `| 输入框无标签 | ${results.filter((r) => r.inputsNoLabel).length} |`,
-  `| 小触摸目标（≤768px） | ${results.filter((r) => r.smallTargetCount).length} |`,
+  `| 导航失败 | ${errors.length} |`,
+  `| 横向溢出 | ${checks.filter((r) => r.overflow).length} |`,
+  `| 图片缺 alt | ${checks.filter((r) => r.imgsNoAlt).length} |`,
+  `| 控件无可访问名称 | ${checks.filter((r) => r.controlsNoName).length} |`,
+  `| 重复 id | ${checks.filter((r) => r.duplicateIds.length).length} |`,
+  `| H1 数量 ≠ 1 | ${checks.filter((r) => r.h1Count !== 1).length} |`,
+  `| 输入框无标签 | ${checks.filter((r) => r.inputsNoLabel).length} |`,
+  `| 小触摸目标（≤768px） | ${checks.filter((r) => r.smallTargetCount).length} |`,
   '',
   '## 异常明细（最多 40 条）',
+  '',
+  ...errors.map((r) => `- 导航失败：${r.viewport}px ${r.route}: ${String(r.error).slice(0, 100)}`),
   '',
   ...problems.slice(0, 40).map((r) =>
     `- ${r.viewport}px ${r.route}: overflow=${r.overflow} alt=${r.imgsNoAlt} name=${r.controlsNoName} dupId=${r.duplicateIds.length} h1=${r.h1Count} label=${r.inputsNoLabel} small=${r.smallTargetCount} ${r.smallTargets?.length ? JSON.stringify(r.smallTargets.slice(0, 3)) : ''}`),

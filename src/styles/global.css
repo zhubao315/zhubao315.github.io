@@ -1240,6 +1240,7 @@ button:hover .arrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  min-height: 44px;
   white-space: nowrap;
 }
 
@@ -1727,7 +1728,7 @@ button:hover .arrow {
 }
 
 .featured-links .button {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 16px;
   font-size: 0.61rem;
 }

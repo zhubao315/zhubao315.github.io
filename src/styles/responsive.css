@@ -1728,6 +1728,7 @@
 
   .filter-button {
     min-height: 44px;
+    min-width: 44px;
     padding-inline: 10px;
     font-size: 0.7rem;
   }

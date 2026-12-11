@@ -130,6 +130,7 @@
   border: 0;
   outline: 0;
   background: transparent;
+  min-height: 44px;
   font-size: 0.74rem;
   cursor: pointer;
 }
