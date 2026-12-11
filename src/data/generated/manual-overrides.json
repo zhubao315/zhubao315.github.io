@@ -12,6 +12,12 @@
       "status": "ACTIVE",
       "description": "ZHUBAO 个人数字品牌门户与公开仓库目录"
     },
+    "zhubao315/orawatch": {
+      "description": "Oracle 多实例自动化巡检脚本（上游研究）：按实例执行巡检并生成 HTML 报告；未包装为原创作品。"
+    },
+    "zhubao315/piglet-docker": {
+      "description": "基于 Pigsty 的轻量级 AI Coding Sandbox：code-server、JupyterLab、PostgreSQL 与 Claude API 代理的统一 Docker 环境。"
+    },
     "zhubao315/cube-studio": { "source_type": "UPSTREAM" },
     "zhubao315/deepseek-harness": { "source_type": "UPSTREAM" },
     "zhubao315/DockerTarBuilder": { "source_type": "UPSTREAM" },
