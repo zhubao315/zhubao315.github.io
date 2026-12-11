@@ -1,0 +1,292 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-11T05:58:10Z",
+    "source": "live before P2 (lab, real network)",
+    "base_url": "https://zhubao315.github.io",
+    "tool": "Playwright Chromium + PerformanceObserver (lab)",
+    "caveat": "不是 Lighthouse，不是真实用户数据(RUM)。INP 未采样（无脚本交互）。不得据此宣称生产环境 Core Web Vitals 达标。",
+    "targets": {
+      "lcp_ms": 2500,
+      "cls": 0.1,
+      "inp_ms": 200
+    }
+  },
+  "results": [
+    {
+      "viewport": "mobile",
+      "route": "/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 279,
+        "dcl_ms": 1010,
+        "load_ms": 1838,
+        "lcp_ms": 1032,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 1,
+        "resources": 12,
+        "transfer_kib": 180
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/work/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 271,
+        "dcl_ms": 634,
+        "load_ms": 670,
+        "lcp_ms": 656,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 1,
+        "resources": 12,
+        "transfer_kib": 20
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/think/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 287,
+        "dcl_ms": 409,
+        "load_ms": 653,
+        "lcp_ms": 656,
+        "cls": 0.001,
+        "layout_shifts": 1,
+        "long_tasks": 0,
+        "resources": 10,
+        "transfer_kib": 16
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/books/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 269,
+        "dcl_ms": 747,
+        "load_ms": 747,
+        "lcp_ms": 764,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 1,
+        "resources": 14,
+        "transfer_kib": 37
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/repositories/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 272,
+        "dcl_ms": 660,
+        "load_ms": 660,
+        "lcp_ms": 676,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 1,
+        "resources": 10,
+        "transfer_kib": 19
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/about/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 260,
+        "dcl_ms": 393,
+        "load_ms": 429,
+        "lcp_ms": 416,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 1,
+        "resources": 10,
+        "transfer_kib": 13
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/health/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 261,
+        "dcl_ms": 1198,
+        "load_ms": 1310,
+        "lcp_ms": 1344,
+        "cls": 0.0447,
+        "layout_shifts": 3,
+        "long_tasks": 2,
+        "resources": 22,
+        "transfer_kib": 487
+      }
+    },
+    {
+      "viewport": "mobile",
+      "route": "/zhuocheng-terminal/",
+      "status": 200,
+      "errors": [
+        "requestfailed https://zhubao315.github.io/zhuocheng-terminal/media/zhuocheng-promo.mp4"
+      ],
+      "metrics": {
+        "ttfb_ms": 725,
+        "dcl_ms": 1332,
+        "load_ms": 1490,
+        "lcp_ms": 1400,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 5,
+        "resources": 13,
+        "transfer_kib": 1183
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 391,
+        "dcl_ms": 770,
+        "load_ms": 2163,
+        "lcp_ms": 840,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 1,
+        "resources": 14,
+        "transfer_kib": 228
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/work/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 98,
+        "dcl_ms": 167,
+        "load_ms": 202,
+        "lcp_ms": 244,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 0,
+        "resources": 18,
+        "transfer_kib": 78
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/think/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 95,
+        "dcl_ms": 132,
+        "load_ms": 194,
+        "lcp_ms": 196,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 0,
+        "resources": 10,
+        "transfer_kib": 16
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/books/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 384,
+        "dcl_ms": 504,
+        "load_ms": 504,
+        "lcp_ms": 556,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 0,
+        "resources": 14,
+        "transfer_kib": 37
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/repositories/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 98,
+        "dcl_ms": 222,
+        "load_ms": 222,
+        "lcp_ms": 276,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 0,
+        "resources": 10,
+        "transfer_kib": 19
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/about/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 94,
+        "dcl_ms": 155,
+        "load_ms": 198,
+        "lcp_ms": 224,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 0,
+        "resources": 14,
+        "transfer_kib": 151
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/health/",
+      "status": 200,
+      "errors": [],
+      "metrics": {
+        "ttfb_ms": 91,
+        "dcl_ms": 592,
+        "load_ms": 632,
+        "lcp_ms": 652,
+        "cls": 0.2993,
+        "layout_shifts": 3,
+        "long_tasks": 1,
+        "resources": 22,
+        "transfer_kib": 487
+      }
+    },
+    {
+      "viewport": "desktop",
+      "route": "/zhuocheng-terminal/",
+      "status": 200,
+      "errors": [
+        "requestfailed https://zhubao315.github.io/zhuocheng-terminal/media/zhuocheng-promo.mp4"
+      ],
+      "metrics": {
+        "ttfb_ms": 93,
+        "dcl_ms": 197,
+        "load_ms": 502,
+        "lcp_ms": 228,
+        "cls": 0,
+        "layout_shifts": 0,
+        "long_tasks": 0,
+        "resources": 13,
+        "transfer_kib": 1183
+      }
+    }
+  ]
+}
