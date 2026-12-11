@@ -12,8 +12,10 @@ permissions:
   pages: write
   id-token: write
 
+# PR 与生产部署分组隔离：Dependabot PR 的运行不得取消 main 的生产部署
+# （历史上三次生产部署被 PR 运行挤掉）。同组内仍保留 cancel-in-progress。
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && 'pages-pr' || 'pages-production' }}
   cancel-in-progress: true
 
 jobs:
