@@ -1,7 +1,7 @@
 # 多设备视口与无障碍结构基线
 
-- 生成时间：2026-12-11T06:50:13Z
-- 来源：http://127.0.0.1:4321（Playwright Chromium 固定视口，不是真实设备，不是 axe）
+- 生成时间：2026-12-11T06:57:27Z
+- 来源：https://zhubao315.github.io（Playwright Chromium 固定视口，不是真实设备，不是 axe）
 - 检查：48 组（8 视口 × 6 路由），导航成功 48 组
 
 ## 汇总
@@ -19,6 +19,11 @@
 
 ## 异常明细（最多 40 条）
 
+
+## 已知例外
+
+- 正文内联文本链接（.text-link 及内容区无类名链接）低于 44px：满足 WCAG 2.5.8 AA（≥24px 或间距等效），44px 属 WCAG 2.5.5 增强级；放大命中区会改变行距与品牌排版，暂不处理。
+- 颜色对比度、屏幕阅读器与键盘焦点顺序需 axe 扫描与人工真机复核，本脚本不覆盖。
 
 - 320px /: overflow=false alt=0 name=0 dupId=0 h1=1 label=0 small=8 [{"tag":"A","cls":"text-link","w":97,"h":21},{"tag":"A","cls":"text-link","w":106,"h":21},{"tag":"A","cls":"text-link","w":69,"h":21}]
 - 320px /work/: overflow=false alt=0 name=0 dupId=0 h1=1 label=0 small=8 [{"tag":"A","cls":"","w":22,"h":16},{"tag":"A","cls":"text-link text-link--small","w":66,"h":20},{"tag":"A","cls":"text-link text-link--small text-link--mu","w":51,"h":20}]

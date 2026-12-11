@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-12-11T06:50:13Z",
-    "base_url": "http://127.0.0.1:4321",
+    "generated_at": "2026-12-11T06:57:27Z",
+    "base_url": "https://zhubao315.github.io",
     "tool": "Playwright Chromium fixed viewports + DOM structural checks",
     "caveat": "不是真实设备测试，不是 axe 扫描；只覆盖结构与布局，颜色对比/屏幕阅读器需人工复核。"
   },

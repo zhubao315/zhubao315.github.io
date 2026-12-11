@@ -34,7 +34,15 @@ for (const vp of VIEWPORTS) {
   for (const route of ROUTES) {
     const page = await context.newPage();
     try {
-      await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      // 单次重试：线上偶发 30s 导航超时（网络抖动），重试后仍失败才记为导航失败。
+      for (let attempt = 1; ; attempt += 1) {
+        try {
+          await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 30000 });
+          break;
+        } catch (e) {
+          if (attempt >= 2) throw e;
+        }
+      }
       await page.waitForTimeout(600);
     } catch (e) {
       results.push({ viewport: vp.name, route, error: String(e.message).slice(0, 120) });
@@ -136,6 +144,11 @@ const lines = [
   '## 异常明细（最多 40 条）',
   '',
   ...errors.map((r) => `- 导航失败：${r.viewport}px ${r.route}: ${String(r.error).slice(0, 100)}`),
+  '',
+  '## 已知例外',
+  '',
+  '- 正文内联文本链接（.text-link 及内容区无类名链接）低于 44px：满足 WCAG 2.5.8 AA（≥24px 或间距等效），44px 属 WCAG 2.5.5 增强级；放大命中区会改变行距与品牌排版，暂不处理。',
+  '- 颜色对比度、屏幕阅读器与键盘焦点顺序需 axe 扫描与人工真机复核，本脚本不覆盖。',
   '',
   ...problems.slice(0, 40).map((r) =>
     `- ${r.viewport}px ${r.route}: overflow=${r.overflow} alt=${r.imgsNoAlt} name=${r.controlsNoName} dupId=${r.duplicateIds.length} h1=${r.h1Count} label=${r.inputsNoLabel} small=${r.smallTargetCount} ${r.smallTargets?.length ? JSON.stringify(r.smallTargets.slice(0, 3)) : ''}`),
