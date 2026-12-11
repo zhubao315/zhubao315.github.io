@@ -4,6 +4,7 @@ import DirectionMark from '../components/DirectionMark.astro';
 import { ArrowUpRight, ArrowRight } from '@lucide/astro';
 import { directions, principles, site } from '../data/site';
 import { lifeSites } from '../data/projects';
+import { books } from '../data/books';
 
 // 派生值一律从 lifeSites（其口径与日期已写在其 secondary 字段）计算，禁止手写常量。
 const numeric = (value: string) => Number(value.replace(/[^0-9]/g, '')) || 0;
@@ -391,7 +392,7 @@ const timeline = [
         </div>
         <div class="about-record-stat" data-reveal style="--reveal-delay:180ms">
           <span class="about-record-label">MANUSCRIPTS</span>
-          <strong>02</strong>
+          <strong>{String(books.length).padStart(2, '0')}</strong>
           <p>部仍在生长的书稿。没有可核实的 ISBN 与发行信息，因此不称为已出版。</p>
           <span class="about-record-foot">STATUS: manuscript / in progress</span>
         </div>

@@ -5,10 +5,10 @@
     "description": "ACTIVE 四站运营中枢：每日巡检 / 共享 COROS 配额账本 / 品牌单一事实源",
     "homepage": "https://github.com/zhubao315/active-watch",
     "default_branch": "main",
-    "language": "Python",
+    "language": "JavaScript",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "automation",
       "brand-system",
@@ -17,57 +17,61 @@
       "observability"
     ],
     "created_at": "2026-11-13T10:07:31Z",
-    "updated_at": "2026-11-25T01:29:50Z",
-    "pushed_at": "2026-11-27T01:41:25Z",
-    "size_kb": 30595,
+    "updated_at": "2026-12-08T11:49:21Z",
+    "pushed_at": "2026-12-10T08:15:12Z",
+    "size_kb": 31153,
     "stars": 0,
     "forks": 0,
-    "has_pages": false,
+    "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 156,
+    "file_count": 182,
     "languages": {
-      "Python": 73170,
-      "JavaScript": 63183,
-      "CSS": 16906,
+      "JavaScript": 122791,
+      "Python": 72503,
+      "CSS": 24127,
+      "HTML": 14765,
       "TypeScript": 14695,
-      "Shell": 5507
+      "Shell": 5811
     },
     "top_languages": [
       {
-        "name": "Python",
-        "pct": 42
+        "name": "JavaScript",
+        "pct": 48
       },
       {
-        "name": "JavaScript",
-        "pct": 36
+        "name": "Python",
+        "pct": 28
       },
       {
         "name": "CSS",
-        "pct": 10
+        "pct": 9
       },
       {
-        "name": "TypeScript",
-        "pct": 8
+        "name": "HTML",
+        "pct": 6
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": true,
     "has_tests": true,
     "has_docs": true,
     "workflow_files": [
-      ".github/workflows/patrol.yml"
+      ".github/workflows/ci.yml",
+      ".github/workflows/deploy-daily.yml",
+      ".github/workflows/patrol.yml",
+      ".github/workflows/refresh-daily.yml"
     ],
     "large_files": [],
     "pages_config": null,
     "latest_release": "v2.0.0",
-    "workflow_count": 1,
+    "workflow_count": 4,
     "last_run": {
       "status": "completed",
-      "conclusion": "success",
-      "date": "2026-11-26T15:46:02Z"
+      "conclusion": "failure",
+      "date": "2026-12-10T22:33:11Z"
     }
   },
   {
@@ -76,22 +80,22 @@
     "description": "AgentTuning: Enabling Generalized Agent Abilities for LLMs",
     "homepage": "https://thudm.github.io/AgentTuning/",
     "default_branch": "main",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": null,
     "topics": [],
     "created_at": "2023-11-06T08:56:02Z",
-    "updated_at": "2023-11-06T08:56:03Z",
-    "pushed_at": "2023-10-31T15:34:43Z",
-    "size_kb": 29350,
+    "updated_at": "2026-11-27T03:05:11Z",
+    "pushed_at": "2026-11-27T02:05:04Z",
+    "size_kb": 29370,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 1222,
+    "status": "ACTIVE",
+    "file_count": 1223,
     "languages": {
       "Python": 1267610,
       "C++": 983097,
@@ -147,54 +151,55 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-11-24T03:00:07Z",
     "updated_at": "2026-11-24T03:02:10Z",
-    "pushed_at": "2026-11-24T03:02:06Z",
-    "size_kb": 90,
+    "pushed_at": "2026-12-10T04:50:52Z",
+    "size_kb": 422,
     "stars": 0,
     "forks": 0,
-    "has_pages": false,
+    "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 58,
+    "file_count": 191,
     "languages": {
-      "Python": 6327,
-      "Shell": 3858,
-      "JavaScript": 2207
+      "Python": 254452,
+      "JavaScript": 3046,
+      "Shell": 981
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 51
-      },
-      {
-        "name": "Shell",
-        "pct": 31
+        "pct": 98
       },
       {
         "name": "JavaScript",
-        "pct": 18
+        "pct": 1
+      },
+      {
+        "name": "Shell",
+        "pct": 0
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": true,
     "has_tests": true,
-    "has_docs": false,
+    "has_docs": true,
     "workflow_files": [
+      ".github/workflows/pages.yml",
       ".github/workflows/test.yml"
     ],
     "large_files": [],
     "pages_config": null,
-    "latest_release": "skill-v1.0.0",
-    "workflow_count": 1,
+    "latest_release": "skill-v2.1.0",
+    "workflow_count": 2,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-24T03:02:11Z"
+      "date": "2026-12-10T04:50:55Z"
     }
   },
   {
@@ -203,22 +208,22 @@
     "description": "ApeRAG: Best choice for building your own Knowledge Graph and for Context Engineering",
     "homepage": null,
     "default_branch": "main",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "Apache-2.0",
     "topics": [],
     "created_at": "2025-07-17T06:00:11Z",
-    "updated_at": "2025-07-17T06:00:12Z",
-    "pushed_at": "2025-07-17T03:25:06Z",
-    "size_kb": 33562,
+    "updated_at": "2026-11-27T03:05:17Z",
+    "pushed_at": "2026-11-27T02:05:10Z",
+    "size_kb": 32699,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 772,
+    "status": "ACTIVE",
+    "file_count": 773,
     "languages": {
       "Python": 2445360,
       "TypeScript": 962571,
@@ -226,7 +231,7 @@
       "Shell": 27451,
       "Makefile": 11243,
       "Less": 5466,
-      "Smarty": 2232,
+      "Go Template": 2232,
       "Dockerfile": 1578,
       "Mako": 689,
       "JavaScript": 416,
@@ -300,20 +305,20 @@
     "topics": [],
     "created_at": "2023-04-11T05:56:08Z",
     "updated_at": "2023-05-23T10:53:09Z",
-    "pushed_at": "2023-05-23T10:51:20Z",
-    "size_kb": 3436,
+    "pushed_at": "2026-11-27T02:05:13Z",
+    "size_kb": 3433,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 248,
+    "status": "ACTIVE",
+    "file_count": 249,
     "languages": {
       "Python": 468297,
       "Dockerfile": 1495,
+      "Shell": 1074,
       "JavaScript": 804,
-      "Shell": 766,
       "Batchfile": 532
     },
     "top_languages": [
@@ -326,11 +331,11 @@
         "pct": 0
       },
       {
-        "name": "JavaScript",
+        "name": "Shell",
         "pct": 0
       },
       {
-        "name": "Shell",
+        "name": "JavaScript",
         "pct": 0
       }
     ],
@@ -352,7 +357,11 @@
     "pages_config": null,
     "latest_release": null,
     "workflow_count": 7,
-    "last_run": null
+    "last_run": {
+      "status": "completed",
+      "conclusion": "success",
+      "date": "2026-11-27T02:05:15Z"
+    }
   },
   {
     "name": "Awesome-Nano-Banana-images",
@@ -367,15 +376,15 @@
     "topics": [],
     "created_at": "2025-09-24T01:26:57Z",
     "updated_at": "2025-09-24T01:26:57Z",
-    "pushed_at": "2025-09-18T16:32:53Z",
-    "size_kb": 150241,
+    "pushed_at": "2026-11-27T02:05:16Z",
+    "size_kb": 130280,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 178,
+    "status": "ACTIVE",
+    "file_count": 179,
     "languages": {},
     "top_languages": [],
     "has_readme": true,
@@ -396,22 +405,22 @@
     "description": "Create Customized Software using Natural Language Idea (through Multi-Agent Collaboration)",
     "homepage": null,
     "default_branch": "main",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": null,
     "topics": [],
     "created_at": "2023-09-05T06:05:24Z",
-    "updated_at": "2023-09-05T06:05:24Z",
-    "pushed_at": "2023-09-05T01:14:20Z",
-    "size_kb": 29100,
+    "updated_at": "2026-11-27T03:05:52Z",
+    "pushed_at": "2026-11-27T02:05:19Z",
+    "size_kb": 29117,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 489,
+    "status": "ACTIVE",
+    "file_count": 490,
     "languages": {
       "Python": 326074,
       "JavaScript": 107461,
@@ -461,15 +470,15 @@
     "topics": [],
     "created_at": "2025-04-09T03:19:47Z",
     "updated_at": "2025-04-11T05:55:52Z",
-    "pushed_at": "2025-04-11T05:55:47Z",
-    "size_kb": 20679,
+    "pushed_at": "2026-11-27T02:05:23Z",
+    "size_kb": 18874,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 766,
+    "status": "ACTIVE",
+    "file_count": 767,
     "languages": {
       "JavaScript": 4796185,
       "TypeScript": 2010453,
@@ -526,17 +535,17 @@
     "topics": [],
     "created_at": "2023-06-28T01:28:29Z",
     "updated_at": "2023-11-30T06:09:37Z",
-    "pushed_at": "2023-07-05T10:01:04Z",
-    "size_kb": 16821,
+    "pushed_at": "2026-11-27T02:05:26Z",
+    "size_kb": 16786,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 338,
+    "status": "ACTIVE",
+    "file_count": 339,
     "languages": {
-      "Kotlin": 225814,
+      "Kotlin": 213257,
       "TypeScript": 105134,
       "Rust": 9503,
       "JavaScript": 3972,
@@ -546,11 +555,11 @@
     "top_languages": [
       {
         "name": "Kotlin",
-        "pct": 65
+        "pct": 64
       },
       {
         "name": "TypeScript",
-        "pct": 30
+        "pct": 31
       },
       {
         "name": "Rust",
@@ -587,22 +596,22 @@
     "description": "cube studio开源云原生一站式机器学习/深度学习/大模型AI平台，支持sso登录，多租户，大数据平台对接，notebook在线开发，拖拉拽任务流pipeline编排，多机多卡分布式训练，超参搜索，推理服务VGPU，边缘计算，serverless，标注平台，自动化标注，数据集管理，大模型微调，vllm大模型推理，llmops，私有知识库，AI模型应用商店，支持模型一键开发/推理/微调，支持国产cpu/gpu/npu芯片，支持RDMA，支持pytorch/tf/mxnet/deepspeed/paddle/colossalai/horovod/spark/ray/volcano分布式",
     "homepage": null,
     "default_branch": "master",
-    "language": null,
+    "language": "Jupyter Notebook",
     "fork": true,
     "parent": null,
     "license": "NOASSERTION",
     "topics": [],
     "created_at": "2024-06-28T08:56:21Z",
-    "updated_at": "2024-06-28T08:56:21Z",
-    "pushed_at": "2024-06-28T03:42:30Z",
-    "size_kb": 140010,
+    "updated_at": "2026-11-27T03:05:42Z",
+    "pushed_at": "2026-11-27T02:05:29Z",
+    "size_kb": 139662,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 1604,
+    "status": "ACTIVE",
+    "file_count": 1605,
     "languages": {
       "Jupyter Notebook": 5711859,
       "Python": 2535748,
@@ -614,7 +623,7 @@
       "CSS": 39589,
       "Dockerfile": 27229,
       "Mustache": 18215,
-      "Smarty": 2272,
+      "Go Template": 2272,
       "Mako": 494
     },
     "top_languages": [
@@ -752,7 +761,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-26T10:08:17Z"
+      "date": "2026-12-10T16:04:33Z"
     }
   },
   {
@@ -761,27 +770,27 @@
     "description": "Multi agent system for AI-driven software development. Convert natural language requirements into working software. Supports any development language and extends the existing base code.",
     "homepage": "http://www.kuafuai.net",
     "default_branch": "master",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "NOASSERTION",
     "topics": [],
     "created_at": "2023-08-08T02:24:03Z",
-    "updated_at": "2023-08-08T02:24:03Z",
-    "pushed_at": "2023-08-07T10:34:00Z",
-    "size_kb": 2114,
+    "updated_at": "2026-11-27T03:05:41Z",
+    "pushed_at": "2026-11-27T02:05:32Z",
+    "size_kb": 1908,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 163,
+    "status": "ACTIVE",
+    "file_count": 164,
     "languages": {
       "Python": 84153,
       "JavaScript": 59699,
       "Java": 27413,
-      "Smarty": 13110,
+      "Go Template": 13110,
       "HTML": 6359,
       "Shell": 2858,
       "Batchfile": 2386,
@@ -801,7 +810,7 @@
         "pct": 14
       },
       {
-        "name": "Smarty",
+        "name": "Go Template",
         "pct": 7
       }
     ],
@@ -830,15 +839,15 @@
     "topics": [],
     "created_at": "2024-06-25T07:34:22Z",
     "updated_at": "2024-08-13T08:13:56Z",
-    "pushed_at": "2024-08-13T08:13:53Z",
-    "size_kb": 737,
+    "pushed_at": "2026-11-27T02:05:35Z",
+    "size_kb": 738,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "MODIFIED",
-    "status": "DORMANT",
-    "file_count": 12,
+    "status": "ACTIVE",
+    "file_count": 13,
     "languages": {},
     "top_languages": [],
     "has_readme": true,
@@ -853,7 +862,11 @@
     "pages_config": null,
     "latest_release": null,
     "workflow_count": 1,
-    "last_run": null
+    "last_run": {
+      "status": "completed",
+      "conclusion": "failure",
+      "date": "2026-11-27T02:05:37Z"
+    }
   },
   {
     "name": "DockerTarBuilder",
@@ -868,15 +881,15 @@
     "topics": [],
     "created_at": "2024-06-19T01:14:35Z",
     "updated_at": "2024-06-19T01:14:36Z",
-    "pushed_at": "2024-06-18T07:31:37Z",
-    "size_kb": 63,
+    "pushed_at": "2026-11-27T02:05:38Z",
+    "size_kb": 49,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 6,
+    "status": "ACTIVE",
+    "file_count": 7,
     "languages": {},
     "top_languages": [],
     "has_readme": true,
@@ -908,15 +921,15 @@
     "topics": [],
     "created_at": "2020-06-20T02:18:00Z",
     "updated_at": "2025-07-01T09:03:08Z",
-    "pushed_at": "2025-07-01T09:01:49Z",
-    "size_kb": 148254,
+    "pushed_at": "2026-11-27T02:05:47Z",
+    "size_kb": 133947,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 6151,
+    "status": "ACTIVE",
+    "file_count": 6152,
     "languages": {
       "Go": 11881888,
       "Shell": 69870,
@@ -957,7 +970,11 @@
     "pages_config": null,
     "latest_release": null,
     "workflow_count": 5,
-    "last_run": null
+    "last_run": {
+      "status": "completed",
+      "conclusion": "success",
+      "date": "2026-11-27T02:05:50Z"
+    }
   },
   {
     "name": "fabric-prompt",
@@ -965,22 +982,22 @@
     "description": "fabric is an open-source framework for augmenting humans using AI. It provides a modular framework for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.",
     "homepage": "https://danielmiessler.com/p/fabric-origin-story",
     "default_branch": "main",
-    "language": null,
+    "language": "Go",
     "fork": true,
     "parent": null,
     "license": "MIT",
     "topics": [],
     "created_at": "2024-12-18T06:34:16Z",
-    "updated_at": "2024-12-18T06:34:16Z",
-    "pushed_at": "2024-12-17T22:13:48Z",
-    "size_kb": 175245,
+    "updated_at": "2026-11-27T03:06:23Z",
+    "pushed_at": "2026-11-27T02:05:50Z",
+    "size_kb": 74177,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 503,
+    "status": "ACTIVE",
+    "file_count": 504,
     "languages": {
       "Go": 184296,
       "Svelte": 56745,
@@ -1062,15 +1079,15 @@
     "topics": [],
     "created_at": "2023-06-01T03:13:00Z",
     "updated_at": "2023-06-08T08:03:51Z",
-    "pushed_at": "2023-06-13T03:02:43Z",
-    "size_kb": 29957,
+    "pushed_at": "2026-11-27T02:05:53Z",
+    "size_kb": 29995,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 151,
+    "status": "ACTIVE",
+    "file_count": 152,
     "languages": {
       "Python": 385293,
       "JavaScript": 9991,
@@ -1114,7 +1131,11 @@
     "pages_config": null,
     "latest_release": null,
     "workflow_count": 1,
-    "last_run": null
+    "last_run": {
+      "status": "completed",
+      "conclusion": "success",
+      "date": "2026-11-27T02:05:56Z"
+    }
   },
   {
     "name": "Flowise",
@@ -1122,22 +1143,22 @@
     "description": "Drag & drop UI to build your customized LLM flow using LangchainJS",
     "homepage": "https://flowiseai.com",
     "default_branch": "main",
-    "language": null,
+    "language": "JavaScript",
     "fork": true,
     "parent": null,
     "license": "MIT",
     "topics": [],
     "created_at": "2023-06-06T03:15:00Z",
-    "updated_at": "2023-06-06T03:15:00Z",
-    "pushed_at": "2023-06-06T00:30:10Z",
-    "size_kb": 5487,
+    "updated_at": "2026-11-27T03:07:30Z",
+    "pushed_at": "2026-11-27T02:05:57Z",
+    "size_kb": 5486,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 356,
+    "status": "ACTIVE",
+    "file_count": 357,
     "languages": {
       "JavaScript": 332610,
       "TypeScript": 314678,
@@ -1189,40 +1210,40 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-11-24T03:00:12Z",
     "updated_at": "2026-11-24T03:02:13Z",
-    "pushed_at": "2026-11-24T03:02:08Z",
-    "size_kb": 102,
+    "pushed_at": "2026-12-07T07:40:44Z",
+    "size_kb": 232,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 62,
+    "file_count": 115,
     "languages": {
-      "Python": 4985,
-      "JavaScript": 2074,
-      "Shell": 1573
+      "Python": 47415,
+      "Shell": 4199,
+      "JavaScript": 2909
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 58
-      },
-      {
-        "name": "JavaScript",
-        "pct": 24
+        "pct": 87
       },
       {
         "name": "Shell",
-        "pct": 18
+        "pct": 8
+      },
+      {
+        "name": "JavaScript",
+        "pct": 5
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": true,
     "has_tests": true,
     "has_docs": false,
@@ -1231,12 +1252,12 @@
     ],
     "large_files": [],
     "pages_config": null,
-    "latest_release": "skill-v1.0.0",
+    "latest_release": "skill-v2.0.0",
     "workflow_count": 1,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-24T03:02:14Z"
+      "date": "2026-12-07T07:40:47Z"
     }
   },
   {
@@ -1245,22 +1266,22 @@
     "description": "Make everything a GitHub svg poster and Skyline!",
     "homepage": null,
     "default_branch": "main",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "MIT",
     "topics": [],
     "created_at": "2023-03-24T06:43:07Z",
-    "updated_at": "2023-03-23T01:55:29Z",
-    "pushed_at": "2023-03-24T00:13:11Z",
-    "size_kb": 150579,
+    "updated_at": "2026-11-27T03:06:07Z",
+    "pushed_at": "2026-11-27T02:06:03Z",
+    "size_kb": 142207,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 114,
+    "status": "ACTIVE",
+    "file_count": 115,
     "languages": {
       "Python": 138667,
       "Dockerfile": 327
@@ -1310,15 +1331,15 @@
     "topics": [],
     "created_at": "2026-04-03T09:44:56Z",
     "updated_at": "2026-04-20T08:49:43Z",
-    "pushed_at": "2026-04-20T08:49:34Z",
-    "size_kb": 189739,
+    "pushed_at": "2026-11-27T02:06:06Z",
+    "size_kb": 189649,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
     "status": "ACTIVE",
-    "file_count": 996,
+    "file_count": 997,
     "languages": {
       "Python": 3256011,
       "Jinja": 53463,
@@ -1437,17 +1458,17 @@
     "topics": [],
     "created_at": "2026-11-26T11:54:03Z",
     "updated_at": "2026-11-26T11:58:25Z",
-    "pushed_at": "2026-11-27T01:24:49Z",
-    "size_kb": 29,
+    "pushed_at": "2026-11-30T02:40:34Z",
+    "size_kb": 105,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 30,
+    "file_count": 62,
     "languages": {
-      "Python": 14164
+      "Python": 70963
     },
     "top_languages": [
       {
@@ -1470,7 +1491,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-27T01:24:51Z"
+      "date": "2026-11-30T02:40:36Z"
     }
   },
   {
@@ -1486,21 +1507,21 @@
     "topics": [],
     "created_at": "2022-07-05T10:52:29Z",
     "updated_at": "2026-10-06T17:58:01Z",
-    "pushed_at": "2025-07-17T02:30:06Z",
-    "size_kb": 107802,
+    "pushed_at": "2026-11-27T02:06:30Z",
+    "size_kb": 97548,
     "stars": 1,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 12298,
+    "status": "ACTIVE",
+    "file_count": 12299,
     "languages": {
       "Go": 2431275,
       "Shell": 176361,
       "Mustache": 38762,
       "Makefile": 6064,
-      "Smarty": 3186,
+      "Go Template": 3186,
       "Dockerfile": 2384,
       "Open Policy Agent": 1535
     },
@@ -1540,7 +1561,11 @@
     "pages_config": null,
     "latest_release": null,
     "workflow_count": 6,
-    "last_run": null
+    "last_run": {
+      "status": "completed",
+      "conclusion": "success",
+      "date": "2026-11-27T02:06:32Z"
+    }
   },
   {
     "name": "kubezoo",
@@ -1548,22 +1573,22 @@
     "description": "a lightweight kubernetes multi-tenancy gateway",
     "homepage": null,
     "default_branch": "main",
-    "language": null,
+    "language": "Go",
     "fork": true,
     "parent": null,
     "license": "Apache-2.0",
     "topics": [],
     "created_at": "2025-07-01T08:53:59Z",
-    "updated_at": "2025-07-01T08:53:59Z",
-    "pushed_at": "2024-07-16T09:22:56Z",
-    "size_kb": 1606,
+    "updated_at": "2026-11-27T03:06:38Z",
+    "pushed_at": "2026-11-27T02:06:34Z",
+    "size_kb": 1206,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 198,
+    "status": "ACTIVE",
+    "file_count": 199,
     "languages": {
       "Go": 598764,
       "Shell": 15411,
@@ -1606,22 +1631,22 @@
     "description": "⛓️ LangFlow is a UI for LangChain, designed with react-flow to provide an effortless way to experiment and prototype flows.",
     "homepage": "http://www.logspace.ai",
     "default_branch": "dev",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "MIT",
     "topics": [],
     "created_at": "2023-06-06T03:35:05Z",
-    "updated_at": "2023-06-06T03:35:05Z",
-    "pushed_at": "2023-06-06T03:31:47Z",
-    "size_kb": 43970,
+    "updated_at": "2026-11-27T03:07:00Z",
+    "pushed_at": "2026-11-27T02:06:53Z",
+    "size_kb": 28040,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 305,
+    "status": "ACTIVE",
+    "file_count": 306,
     "languages": {
       "Python": 286280,
       "TypeScript": 272728,
@@ -1801,15 +1826,15 @@
     "topics": [],
     "created_at": "2023-06-20T02:23:51Z",
     "updated_at": "2023-06-20T02:23:51Z",
-    "pushed_at": "2023-06-16T05:54:34Z",
-    "size_kb": 1397,
+    "pushed_at": "2026-11-27T02:07:13Z",
+    "size_kb": 1379,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 4,
+    "status": "ACTIVE",
+    "file_count": 5,
     "languages": {},
     "top_languages": [],
     "has_readme": true,
@@ -1830,22 +1855,22 @@
     "description": "OpenAssistant is a chat-based assistant that understands tasks, can interact with third-party systems, and retrieve information dynamically to do so.",
     "homepage": "https://open-assistant.io",
     "default_branch": "main",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "Apache-2.0",
     "topics": [],
     "created_at": "2023-06-13T03:01:05Z",
-    "updated_at": "2023-06-13T03:01:05Z",
-    "pushed_at": "2023-06-13T01:54:15Z",
-    "size_kb": 47133,
+    "updated_at": "2026-11-27T03:07:42Z",
+    "pushed_at": "2026-11-27T02:07:09Z",
+    "size_kb": 20670,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 1547,
+    "status": "ACTIVE",
+    "file_count": 1548,
     "languages": {
       "Python": 1762443,
       "TypeScript": 685090,
@@ -1976,15 +2001,15 @@
     "topics": [],
     "created_at": "2023-06-13T02:49:47Z",
     "updated_at": "2024-04-09T07:46:19Z",
-    "pushed_at": "2024-04-09T07:46:14Z",
-    "size_kb": 2176,
+    "pushed_at": "2026-11-27T02:07:16Z",
+    "size_kb": 2190,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 123,
+    "status": "ACTIVE",
+    "file_count": 124,
     "languages": {
       "Python": 366494,
       "Shell": 2749
@@ -2021,22 +2046,22 @@
     "description": null,
     "homepage": null,
     "default_branch": "master",
-    "language": null,
+    "language": "Shell",
     "fork": true,
     "parent": null,
     "license": null,
     "topics": [],
     "created_at": "2022-08-05T02:06:41Z",
-    "updated_at": "2022-04-26T01:07:52Z",
-    "pushed_at": "2020-12-23T03:16:16Z",
-    "size_kb": 12,
+    "updated_at": "2026-11-27T03:07:23Z",
+    "pushed_at": "2026-11-27T02:07:20Z",
+    "size_kb": 13,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
     "status": "EXPERIMENT",
-    "file_count": 3,
+    "file_count": 4,
     "languages": {
       "Shell": 10436,
       "HTML": 10188
@@ -2072,19 +2097,19 @@
     "language": "Dockerfile",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-04-21T01:53:41Z",
     "updated_at": "2026-04-21T09:01:32Z",
-    "pushed_at": "2026-04-21T09:01:29Z",
-    "size_kb": 37,
+    "pushed_at": "2026-11-27T02:07:25Z",
+    "size_kb": 39,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 12,
+    "file_count": 14,
     "languages": {
       "Dockerfile": 6905,
       "HTML": 5470,
@@ -2110,7 +2135,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -2124,7 +2149,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-04-21T09:01:59Z"
+      "date": "2026-11-27T02:07:27Z"
     }
   },
   {
@@ -2140,19 +2165,19 @@
     "topics": [],
     "created_at": "2021-11-28T05:56:04Z",
     "updated_at": "2026-05-09T02:09:04Z",
-    "pushed_at": "2026-05-09T02:07:17Z",
-    "size_kb": 39363,
+    "pushed_at": "2026-11-27T02:07:28Z",
+    "size_kb": 38168,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
     "status": "ACTIVE",
-    "file_count": 729,
+    "file_count": 730,
     "languages": {
       "Shell": 338906,
       "Jinja": 253716,
-      "PLpgSQL": 233226,
+      "PLpgSQL": 126527,
       "HCL": 107910,
       "Python": 79830,
       "Makefile": 63502,
@@ -2165,19 +2190,19 @@
     "top_languages": [
       {
         "name": "Shell",
-        "pct": 30
+        "pct": 33
       },
       {
         "name": "Jinja",
-        "pct": 23
+        "pct": 25
       },
       {
         "name": "PLpgSQL",
-        "pct": 21
+        "pct": 12
       },
       {
         "name": "HCL",
-        "pct": 10
+        "pct": 11
       }
     ],
     "has_readme": true,
@@ -2207,17 +2232,17 @@
     "topics": [],
     "created_at": "2023-02-08T08:58:34Z",
     "updated_at": "2024-01-15T05:43:46Z",
-    "pushed_at": "2024-01-15T05:42:58Z",
-    "size_kb": 34445,
+    "pushed_at": "2026-11-27T02:07:31Z",
+    "size_kb": 36482,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 3883,
+    "status": "ACTIVE",
+    "file_count": 3884,
     "languages": {
-      "TypeScript": 2643134,
+      "TypeScript": 2653101,
       "Go": 2508248,
       "JavaScript": 1457130,
       "HTML": 942361,
@@ -2267,7 +2292,11 @@
     "pages_config": null,
     "latest_release": null,
     "workflow_count": 8,
-    "last_run": null
+    "last_run": {
+      "status": "completed",
+      "conclusion": "failure",
+      "date": "2026-11-27T02:07:33Z"
+    }
   },
   {
     "name": "portainer-templates",
@@ -2275,22 +2304,22 @@
     "description": "🚢 400+ 1-click Portainer app templates",
     "homepage": "https://portainer-templates.as93.net",
     "default_branch": "main",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "MIT",
     "topics": [],
     "created_at": "2023-06-13T01:30:35Z",
-    "updated_at": "2023-06-13T01:30:35Z",
-    "pushed_at": "2023-06-11T02:32:46Z",
-    "size_kb": 1042,
+    "updated_at": "2026-11-27T03:07:39Z",
+    "pushed_at": "2026-11-27T02:07:34Z",
+    "size_kb": 461,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 22,
+    "status": "ACTIVE",
+    "file_count": 23,
     "languages": {
       "Python": 6435,
       "HTML": 1093,
@@ -2344,15 +2373,15 @@
     "topics": [],
     "created_at": "2023-06-20T01:50:47Z",
     "updated_at": "2023-06-20T01:50:47Z",
-    "pushed_at": "2023-04-13T06:08:58Z",
-    "size_kb": 25463,
+    "pushed_at": "2026-11-27T02:07:37Z",
+    "size_kb": 25260,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 50,
+    "status": "ACTIVE",
+    "file_count": 51,
     "languages": {},
     "top_languages": [],
     "has_readme": true,
@@ -2380,15 +2409,15 @@
     "topics": [],
     "created_at": "2023-07-06T09:41:53Z",
     "updated_at": "2023-07-20T08:50:11Z",
-    "pushed_at": "2023-07-20T08:50:04Z",
-    "size_kb": 4170,
+    "pushed_at": "2026-11-27T02:07:39Z",
+    "size_kb": 4171,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 196,
+    "status": "ACTIVE",
+    "file_count": 197,
     "languages": {
       "Vue": 154744,
       "Python": 55373,
@@ -2437,22 +2466,22 @@
     "description": "Stable Diffusion web UI",
     "homepage": null,
     "default_branch": "master",
-    "language": null,
+    "language": "Python",
     "fork": true,
     "parent": null,
     "license": "AGPL-3.0",
     "topics": [],
     "created_at": "2023-05-16T03:03:51Z",
-    "updated_at": "2023-05-16T03:03:51Z",
-    "pushed_at": "2023-05-15T18:22:41Z",
-    "size_kb": 30142,
+    "updated_at": "2026-11-27T03:11:30Z",
+    "pushed_at": "2026-11-27T02:07:44Z",
+    "size_kb": 29587,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 207,
+    "status": "ACTIVE",
+    "file_count": 208,
     "languages": {
       "Python": 1359936,
       "JavaScript": 81644,
@@ -2507,15 +2536,15 @@
     "topics": [],
     "created_at": "2023-05-24T06:49:02Z",
     "updated_at": "2023-05-30T03:24:42Z",
-    "pushed_at": "2023-06-08T02:25:01Z",
-    "size_kb": 283,
+    "pushed_at": "2026-11-27T02:07:47Z",
+    "size_kb": 287,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 31,
+    "status": "ACTIVE",
+    "file_count": 32,
     "languages": {
       "Dockerfile": 7732,
       "Shell": 7222,
@@ -2563,8 +2592,8 @@
     "topics": [],
     "created_at": "2021-04-02T11:27:45Z",
     "updated_at": "2021-12-05T12:27:05Z",
-    "pushed_at": "2026-11-01T06:59:23Z",
-    "size_kb": 207157,
+    "pushed_at": "2026-12-01T16:49:48Z",
+    "size_kb": 206940,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
@@ -2624,7 +2653,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-01T06:59:07Z"
+      "date": "2026-12-01T16:49:31Z"
     }
   },
   {
@@ -2639,10 +2668,10 @@
     "license": "MIT",
     "topics": [],
     "created_at": "2026-11-19T02:05:05Z",
-    "updated_at": "2026-11-25T10:16:46Z",
+    "updated_at": "2026-12-08T08:54:26Z",
     "pushed_at": "2026-11-25T02:09:10Z",
     "size_kb": 86,
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
@@ -2696,15 +2725,15 @@
     ],
     "created_at": "2026-03-24T10:43:58Z",
     "updated_at": "2026-11-25T01:29:51Z",
-    "pushed_at": "2026-11-26T06:52:59Z",
-    "size_kb": 7521,
+    "pushed_at": "2026-12-07T14:09:57Z",
+    "size_kb": 10302,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 1912,
+    "file_count": 1917,
     "languages": {
       "Python": 456135,
       "TypeScript": 83413,
@@ -2748,7 +2777,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-26T06:54:25Z"
+      "date": "2026-12-07T14:11:01Z"
     }
   },
   {
@@ -2770,26 +2799,27 @@
     ],
     "created_at": "2022-02-11T03:16:21Z",
     "updated_at": "2026-11-25T01:29:46Z",
-    "pushed_at": "2026-11-27T01:41:03Z",
-    "size_kb": 37783,
+    "pushed_at": "2026-12-10T15:35:21Z",
+    "size_kb": 37533,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 611,
+    "file_count": 617,
     "languages": {
-      "CSS": 207804,
-      "Astro": 185498,
-      "TypeScript": 142183,
-      "Python": 108967,
-      "JavaScript": 96106
+      "CSS": 208775,
+      "Astro": 189255,
+      "TypeScript": 152722,
+      "Python": 111436,
+      "JavaScript": 108945,
+      "HTML": 53
     },
     "top_languages": [
       {
         "name": "CSS",
-        "pct": 28
+        "pct": 27
       },
       {
         "name": "Astro",
@@ -2797,11 +2827,11 @@
       },
       {
         "name": "TypeScript",
-        "pct": 19
+        "pct": 20
       },
       {
         "name": "Python",
-        "pct": 15
+        "pct": 14
       }
     ],
     "has_readme": true,
@@ -2820,7 +2850,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-27T01:41:05Z"
+      "date": "2026-12-10T15:35:24Z"
     }
   },
   {
@@ -2843,33 +2873,35 @@
     ],
     "created_at": "2026-11-25T02:31:15Z",
     "updated_at": "2026-11-25T02:33:51Z",
-    "pushed_at": "2026-11-26T06:38:22Z",
-    "size_kb": 20973,
+    "pushed_at": "2026-12-09T11:02:43Z",
+    "size_kb": 33923,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 93,
+    "file_count": 205,
     "languages": {
-      "Python": 242140,
-      "JavaScript": 73007,
-      "HTML": 32491,
-      "CSS": 19381
+      "Python": 258853,
+      "JavaScript": 151526,
+      "HTML": 34075,
+      "CSS": 21607,
+      "Swift": 3983,
+      "Java": 1153
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 66
+        "pct": 55
       },
       {
         "name": "JavaScript",
-        "pct": 20
+        "pct": 32
       },
       {
         "name": "HTML",
-        "pct": 9
+        "pct": 7
       },
       {
         "name": "CSS",
@@ -2882,16 +2914,18 @@
     "has_tests": true,
     "has_docs": true,
     "workflow_files": [
-      ".github/workflows/ci.yml"
+      ".github/workflows/android.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/ios.yml"
     ],
     "large_files": [],
     "pages_config": null,
-    "latest_release": null,
-    "workflow_count": 2,
+    "latest_release": "v3.0.0",
+    "workflow_count": 4,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-26T06:38:24Z"
+      "date": "2026-12-09T11:02:46Z"
     }
   },
   {
@@ -2903,21 +2937,21 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-07-03T10:08:33Z",
     "updated_at": "2026-07-03T10:24:56Z",
-    "pushed_at": "2026-07-03T10:24:49Z",
-    "size_kb": 5,
+    "pushed_at": "2026-11-28T10:04:47Z",
+    "size_kb": 8,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 2,
+    "file_count": 3,
     "languages": {
-      "HTML": 21783
+      "HTML": 22066
     },
     "top_languages": [
       {
@@ -2926,7 +2960,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -2938,7 +2972,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-07-03T10:24:50Z"
+      "date": "2026-11-28T10:04:49Z"
     }
   },
   {
@@ -2950,7 +2984,7 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "e-life",
       "knowledge-management",
@@ -2962,17 +2996,17 @@
     ],
     "created_at": "2026-06-04T03:35:52Z",
     "updated_at": "2026-06-08T08:55:22Z",
-    "pushed_at": "2026-06-08T08:55:10Z",
-    "size_kb": 66,
+    "pushed_at": "2026-11-28T09:57:57Z",
+    "size_kb": 72,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 5,
+    "file_count": 6,
     "languages": {
-      "HTML": 39695
+      "HTML": 39966
     },
     "top_languages": [
       {
@@ -2981,7 +3015,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -2993,7 +3027,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-06-08T08:55:11Z"
+      "date": "2026-11-28T09:57:58Z"
     }
   },
   {
@@ -3005,21 +3039,21 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-07-03T10:29:27Z",
     "updated_at": "2026-07-03T10:29:50Z",
-    "pushed_at": "2026-07-03T10:29:37Z",
-    "size_kb": 6,
+    "pushed_at": "2026-11-28T09:58:03Z",
+    "size_kb": 8,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 2,
+    "file_count": 3,
     "languages": {
-      "HTML": 23301
+      "HTML": 23576
     },
     "top_languages": [
       {
@@ -3028,7 +3062,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3040,7 +3074,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-07-03T10:29:45Z"
+      "date": "2026-11-28T09:58:05Z"
     }
   },
   {
@@ -3052,7 +3086,7 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "agent-skill",
       "ai-agent",
@@ -3069,15 +3103,15 @@
     ],
     "created_at": "2026-10-13T06:10:36Z",
     "updated_at": "2026-10-21T17:04:36Z",
-    "pushed_at": "2026-10-13T06:35:02Z",
-    "size_kb": 163,
+    "pushed_at": "2026-12-02T12:26:55Z",
+    "size_kb": 3178,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 41,
+    "file_count": 45,
     "languages": {
       "Python": 193111
     },
@@ -3088,7 +3122,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": true,
     "has_docs": false,
@@ -3101,8 +3135,8 @@
     "workflow_count": 1,
     "last_run": {
       "status": "completed",
-      "conclusion": "success",
-      "date": "2026-10-13T06:35:04Z"
+      "conclusion": "failure",
+      "date": "2026-12-02T12:26:58Z"
     }
   },
   {
@@ -3129,15 +3163,15 @@
     ],
     "created_at": "2026-10-21T11:34:40Z",
     "updated_at": "2026-10-22T10:13:02Z",
-    "pushed_at": "2026-11-25T02:09:03Z",
-    "size_kb": 79,
+    "pushed_at": "2026-12-02T12:26:46Z",
+    "size_kb": 3637,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 55,
+    "file_count": 58,
     "languages": {
       "Python": 32180
     },
@@ -3162,8 +3196,8 @@
     "workflow_count": 2,
     "last_run": {
       "status": "completed",
-      "conclusion": "failure",
-      "date": "2026-11-25T02:09:28Z"
+      "conclusion": "success",
+      "date": "2026-12-02T12:26:49Z"
     }
   },
   {
@@ -3179,15 +3213,15 @@
     "topics": [],
     "created_at": "2025-05-13T01:34:51Z",
     "updated_at": "2025-05-14T07:36:10Z",
-    "pushed_at": "2025-05-14T07:36:03Z",
-    "size_kb": 140760,
+    "pushed_at": "2026-11-27T02:06:57Z",
+    "size_kb": 132312,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "THINK",
     "source_type": "UPSTREAM",
-    "status": "DORMANT",
-    "file_count": 2316,
+    "status": "ACTIVE",
+    "file_count": 2317,
     "languages": {
       "Jupyter Notebook": 18820946,
       "Python": 885184,
@@ -3251,21 +3285,21 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-06-04T06:00:15Z",
     "updated_at": "2026-06-08T09:00:55Z",
-    "pushed_at": "2026-06-08T09:00:48Z",
-    "size_kb": 3372,
+    "pushed_at": "2026-11-28T09:58:15Z",
+    "size_kb": 3384,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 28,
+    "file_count": 29,
     "languages": {
-      "HTML": 41196
+      "HTML": 41465
     },
     "top_languages": [
       {
@@ -3274,7 +3308,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3288,7 +3322,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-06-08T09:00:52Z"
+      "date": "2026-11-28T09:58:17Z"
     }
   },
   {
@@ -3300,21 +3334,21 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-04-17T11:51:02Z",
     "updated_at": "2026-04-20T03:42:44Z",
-    "pushed_at": "2026-04-20T03:42:41Z",
-    "size_kb": 180,
+    "pushed_at": "2026-11-28T09:58:21Z",
+    "size_kb": 192,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 28,
+    "file_count": 30,
     "languages": {
-      "HTML": 302556
+      "HTML": 300518
     },
     "top_languages": [
       {
@@ -3323,7 +3357,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3335,7 +3369,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-04-20T03:42:43Z"
+      "date": "2026-11-28T09:58:22Z"
     }
   },
   {
@@ -3347,23 +3381,23 @@
     "language": null,
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2025-08-04T07:21:13Z",
     "updated_at": "2025-08-11T08:28:45Z",
-    "pushed_at": "2025-08-11T08:28:41Z",
-    "size_kb": 2,
+    "pushed_at": "2026-11-27T02:07:53Z",
+    "size_kb": 3,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "EXPERIMENT",
-    "file_count": 1,
+    "file_count": 3,
     "languages": {},
     "top_languages": [],
-    "has_readme": false,
-    "has_license_file": false,
+    "has_readme": true,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3400,29 +3434,29 @@
     ],
     "created_at": "2026-03-25T02:43:26Z",
     "updated_at": "2026-11-25T09:31:32Z",
-    "pushed_at": "2026-11-26T11:39:42Z",
-    "size_kb": 489658,
+    "pushed_at": "2026-12-04T06:35:15Z",
+    "size_kb": 506711,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 4461,
+    "file_count": 6467,
     "languages": {
-      "Python": 1433945,
-      "HTML": 795105,
-      "TypeScript": 621963,
-      "JavaScript": 571945,
+      "Python": 1434108,
+      "HTML": 799182,
+      "TypeScript": 638893,
+      "JavaScript": 590523,
       "SCSS": 434685,
-      "CSS": 39774,
+      "CSS": 39826,
       "Shell": 848,
       "Makefile": 353
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 37
+        "pct": 36
       },
       {
         "name": "HTML",
@@ -3459,16 +3493,16 @@
       },
       {
         "path": "public/notes/notes.json",
-        "size": 22427910
+        "size": 23266606
       }
     ],
     "pages_config": null,
     "latest_release": null,
-    "workflow_count": 4,
+    "workflow_count": 5,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-26T11:40:39Z"
+      "date": "2026-12-10T16:39:53Z"
     }
   },
   {
@@ -3480,19 +3514,19 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-04-01T06:50:49Z",
     "updated_at": "2026-04-03T09:49:05Z",
-    "pushed_at": "2026-04-03T09:49:02Z",
-    "size_kb": 81,
+    "pushed_at": "2026-11-27T02:07:56Z",
+    "size_kb": 83,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "EXPERIMENT",
-    "file_count": 6,
+    "file_count": 8,
     "languages": {
       "HTML": 195066
     },
@@ -3502,8 +3536,8 @@
         "pct": 100
       }
     ],
-    "has_readme": false,
-    "has_license_file": false,
+    "has_readme": true,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3515,7 +3549,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-04-03T09:49:03Z"
+      "date": "2026-11-27T02:07:58Z"
     }
   },
   {
@@ -3527,21 +3561,21 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-02-27T02:42:14Z",
     "updated_at": "2026-03-31T09:26:03Z",
-    "pushed_at": "2026-11-25T02:13:47Z",
-    "size_kb": 79,
+    "pushed_at": "2026-12-07T14:17:06Z",
+    "size_kb": 6125,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "EXPERIMENT",
-    "file_count": 65,
+    "file_count": 1984,
     "languages": {
-      "Python": 26558
+      "Python": 66474
     },
     "top_languages": [
       {
@@ -3550,23 +3584,25 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": true,
     "has_docs": true,
     "workflow_files": [
       ".github/workflows/daily-update.yml",
       ".github/workflows/deploy.yml",
+      ".github/workflows/governance-report.yml",
+      ".github/workflows/sync-uwise-vault.yml",
       ".github/workflows/test.yml"
     ],
     "large_files": [],
     "pages_config": null,
     "latest_release": null,
-    "workflow_count": 4,
+    "workflow_count": 6,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-25T02:13:49Z"
+      "date": "2026-12-07T15:57:21Z"
     }
   },
   {
@@ -3578,7 +3614,7 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "ai-agents",
       "digital-products",
@@ -3590,31 +3626,31 @@
     ],
     "created_at": "2022-11-13T07:43:32Z",
     "updated_at": "2026-11-12T09:33:28Z",
-    "pushed_at": "2026-11-25T02:02:55Z",
-    "size_kb": 302,
+    "pushed_at": "2026-11-28T10:02:39Z",
+    "size_kb": 307,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 5,
+    "file_count": 6,
     "languages": {
-      "HTML": 11507,
+      "HTML": 11766,
       "Python": 3401
     },
     "top_languages": [
       {
         "name": "HTML",
-        "pct": 77
+        "pct": 78
       },
       {
         "name": "Python",
-        "pct": 23
+        "pct": 22
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3628,7 +3664,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-25T02:02:58Z"
+      "date": "2026-11-28T10:02:40Z"
     }
   },
   {
@@ -3637,7 +3673,7 @@
     "description": "zhubao315 的骑行生涯 · 2,600+ 次骑行 · COROS MCP 自动同步",
     "homepage": "https://zhubao315.github.io/cycling/",
     "default_branch": "main",
-    "language": "Python",
+    "language": "TypeScript",
     "fork": false,
     "parent": null,
     "license": "MIT",
@@ -3650,32 +3686,32 @@
       "react"
     ],
     "created_at": "2026-10-26T01:50:30Z",
-    "updated_at": "2026-11-12T08:17:40Z",
-    "pushed_at": "2026-11-26T02:12:47Z",
-    "size_kb": 159358,
+    "updated_at": "2026-12-08T13:37:53Z",
+    "pushed_at": "2026-12-10T08:19:35Z",
+    "size_kb": 181217,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 10377,
+    "file_count": 10449,
     "languages": {
-      "Python": 342853,
-      "TypeScript": 330093,
-      "CSS": 113933,
-      "JavaScript": 45306,
-      "Dockerfile": 2940,
-      "HTML": 2819
+      "TypeScript": 380573,
+      "Python": 341732,
+      "CSS": 132309,
+      "JavaScript": 91245,
+      "HTML": 3566,
+      "Dockerfile": 2940
     },
     "top_languages": [
       {
-        "name": "Python",
-        "pct": 41
+        "name": "TypeScript",
+        "pct": 40
       },
       {
-        "name": "TypeScript",
-        "pct": 39
+        "name": "Python",
+        "pct": 36
       },
       {
         "name": "CSS",
@@ -3683,7 +3719,7 @@
       },
       {
         "name": "JavaScript",
-        "pct": 5
+        "pct": 10
       }
     ],
     "has_readme": true,
@@ -3695,7 +3731,8 @@
       ".github/workflows/brand-guard.yml",
       ".github/workflows/ci.yml",
       ".github/workflows/coros_sync.yml",
-      ".github/workflows/gh-pages.yml"
+      ".github/workflows/gh-pages.yml",
+      ".github/workflows/running-tick.yml"
     ],
     "large_files": [
       {
@@ -3704,16 +3741,16 @@
       },
       {
         "path": "src/static/activities.json",
-        "size": 20198467
+        "size": 20340137
       }
     ],
     "pages_config": null,
     "latest_release": "v2.0.0",
-    "workflow_count": 4,
+    "workflow_count": 5,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-26T02:08:26Z"
+      "date": "2026-12-10T08:14:13Z"
     }
   },
   {
@@ -3737,38 +3774,38 @@
       "sqlite"
     ],
     "created_at": "2026-10-26T03:43:32Z",
-    "updated_at": "2026-11-25T10:01:56Z",
-    "pushed_at": "2026-11-26T02:46:14Z",
-    "size_kb": 33253,
+    "updated_at": "2026-12-09T03:09:27Z",
+    "pushed_at": "2026-12-10T08:49:39Z",
+    "size_kb": 29914,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 127,
+    "file_count": 152,
     "languages": {
-      "Python": 162230,
-      "JavaScript": 157080,
-      "CSS": 65333,
-      "HTML": 29372
+      "Python": 227552,
+      "JavaScript": 189001,
+      "CSS": 78027,
+      "HTML": 32523
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 39
+        "pct": 43
       },
       {
         "name": "JavaScript",
-        "pct": 38
+        "pct": 36
       },
       {
         "name": "CSS",
-        "pct": 16
+        "pct": 15
       },
       {
         "name": "HTML",
-        "pct": 7
+        "pct": 6
       }
     ],
     "has_readme": true,
@@ -3779,16 +3816,17 @@
     "workflow_files": [
       ".github/workflows/body_sync.yml",
       ".github/workflows/brand-guard.yml",
+      ".github/workflows/data-guard.yml",
       ".github/workflows/health_sync.yml"
     ],
     "large_files": [],
     "pages_config": null,
     "latest_release": "v2.0.0",
-    "workflow_count": 3,
+    "workflow_count": 5,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-26T02:45:22Z"
+      "date": "2026-12-10T08:48:44Z"
     }
   },
   {
@@ -3811,31 +3849,31 @@
     ],
     "created_at": "2026-10-26T01:50:34Z",
     "updated_at": "2026-11-12T02:44:42Z",
-    "pushed_at": "2026-11-23T09:54:46Z",
-    "size_kb": 20864,
+    "pushed_at": "2026-12-09T02:46:54Z",
+    "size_kb": 20946,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 838,
+    "file_count": 844,
     "languages": {
-      "TypeScript": 349758,
-      "Python": 324634,
-      "CSS": 115415,
-      "JavaScript": 47927,
-      "Dockerfile": 2940,
-      "HTML": 2831
+      "TypeScript": 376698,
+      "Python": 323674,
+      "CSS": 128103,
+      "JavaScript": 69370,
+      "HTML": 3575,
+      "Dockerfile": 2940
     },
     "top_languages": [
       {
         "name": "TypeScript",
-        "pct": 41
+        "pct": 42
       },
       {
         "name": "Python",
-        "pct": 38
+        "pct": 36
       },
       {
         "name": "CSS",
@@ -3843,7 +3881,7 @@
       },
       {
         "name": "JavaScript",
-        "pct": 6
+        "pct": 8
       }
     ],
     "has_readme": true,
@@ -3864,7 +3902,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-23T09:54:47Z"
+      "date": "2026-12-09T02:48:18Z"
     }
   },
   {
@@ -3876,21 +3914,21 @@
     "language": "HTML",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [],
     "created_at": "2026-09-14T06:47:54Z",
     "updated_at": "2026-09-14T06:48:18Z",
-    "pushed_at": "2026-09-14T06:48:14Z",
-    "size_kb": 9,
+    "pushed_at": "2026-11-28T09:59:13Z",
+    "size_kb": 12,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 1,
+    "file_count": 3,
     "languages": {
-      "HTML": 41222
+      "HTML": 41503
     },
     "top_languages": [
       {
@@ -3898,8 +3936,8 @@
         "pct": 100
       }
     ],
-    "has_readme": false,
-    "has_license_file": false,
+    "has_readme": true,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -3911,7 +3949,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-09-14T06:48:31Z"
+      "date": "2026-11-28T09:59:15Z"
     }
   },
   {
@@ -3934,39 +3972,39 @@
     ],
     "created_at": "2022-06-16T02:41:23Z",
     "updated_at": "2026-11-23T10:02:37Z",
-    "pushed_at": "2026-11-26T01:46:08Z",
-    "size_kb": 374673,
+    "pushed_at": "2026-12-10T07:25:55Z",
+    "size_kb": 386238,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "MODIFIED",
     "status": "ACTIVE",
-    "file_count": 3825,
+    "file_count": 3859,
     "languages": {
-      "TypeScript": 330666,
-      "Python": 194273,
-      "CSS": 113743,
-      "JavaScript": 47667,
-      "Dockerfile": 2940,
-      "HTML": 2816
+      "TypeScript": 398788,
+      "Python": 198725,
+      "CSS": 98509,
+      "JavaScript": 86687,
+      "HTML": 3309,
+      "Dockerfile": 2940
     },
     "top_languages": [
       {
         "name": "TypeScript",
-        "pct": 48
+        "pct": 51
       },
       {
         "name": "Python",
-        "pct": 28
+        "pct": 25
       },
       {
         "name": "CSS",
-        "pct": 16
+        "pct": 12
       },
       {
         "name": "JavaScript",
-        "pct": 7
+        "pct": 11
       }
     ],
     "has_readme": true,
@@ -3988,7 +4026,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-27T01:40:40Z"
+      "date": "2026-12-10T07:34:28Z"
     }
   },
   {
@@ -4054,7 +4092,7 @@
     "language": "TypeScript",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "assessment",
       "mbti",
@@ -4064,18 +4102,18 @@
     ],
     "created_at": "2026-11-02T11:47:52Z",
     "updated_at": "2026-11-25T01:29:47Z",
-    "pushed_at": "2026-11-12T02:30:59Z",
-    "size_kb": 723854,
+    "pushed_at": "2026-12-03T08:47:59Z",
+    "size_kb": 729138,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 911,
+    "file_count": 917,
     "languages": {
-      "TypeScript": 751185,
-      "JavaScript": 471858,
+      "TypeScript": 752669,
+      "JavaScript": 483322,
       "Python": 445693,
       "CSS": 7888,
       "Shell": 5705
@@ -4083,11 +4121,11 @@
     "top_languages": [
       {
         "name": "TypeScript",
-        "pct": 45
+        "pct": 44
       },
       {
         "name": "JavaScript",
-        "pct": 28
+        "pct": 29
       },
       {
         "name": "Python",
@@ -4099,7 +4137,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": true,
     "has_docs": true,
@@ -4119,7 +4157,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-12T02:31:01Z"
+      "date": "2026-12-03T08:48:02Z"
     }
   },
   {
@@ -4131,7 +4169,7 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "digital-legacy",
       "family-history",
@@ -4141,19 +4179,19 @@
     ],
     "created_at": "2026-01-29T08:15:04Z",
     "updated_at": "2026-11-25T01:29:49Z",
-    "pushed_at": "2026-11-25T02:22:01Z",
-    "size_kb": 2698,
+    "pushed_at": "2026-11-28T08:38:36Z",
+    "size_kb": 2702,
     "stars": 1,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 183,
+    "file_count": 184,
     "languages": {
       "Python": 289663,
       "TypeScript": 125444,
-      "HTML": 76050,
+      "HTML": 76302,
       "CSS": 18669,
       "Shell": 6103
     },
@@ -4176,7 +4214,7 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": true,
     "has_tests": false,
     "has_docs": true,
@@ -4190,7 +4228,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "failure",
-      "date": "2026-11-25T02:22:03Z"
+      "date": "2026-11-28T02:53:24Z"
     }
   },
   {
@@ -4202,7 +4240,7 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
+    "license": "MIT",
     "topics": [
       "2d-animation",
       "ace-step",
@@ -4221,31 +4259,31 @@
     ],
     "created_at": "2026-10-10T12:46:22Z",
     "updated_at": "2026-10-10T13:10:24Z",
-    "pushed_at": "2026-11-25T07:34:19Z",
-    "size_kb": 776495,
+    "pushed_at": "2026-11-28T10:02:14Z",
+    "size_kb": 1091167,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 353,
+    "file_count": 261,
     "languages": {
-      "Python": 115052,
-      "HTML": 64250
+      "Python": 168575,
+      "HTML": 64856
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 64
+        "pct": 72
       },
       {
         "name": "HTML",
-        "pct": 36
+        "pct": 28
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
+    "has_license_file": true,
     "has_changelog": false,
     "has_tests": false,
     "has_docs": false,
@@ -4256,24 +4294,24 @@
         "size": 14142249
       },
       {
-        "path": "07-成片/满分的我(配音版).mp4",
-        "size": 61277312
-      },
-      {
-        "path": "07-成片/满分的我-动画版-H3.mp4",
-        "size": 75181835
-      },
-      {
-        "path": "07-成片/满分的我.mp4",
-        "size": 60682032
+        "path": "07-成片/满分的我-动画版-H3-加长版.mp4",
+        "size": 77317327
       },
       {
         "path": "10-宣传网站/assets/film.mp4",
-        "size": 75181835
+        "size": 77317327
       },
       {
         "path": "build/mix.wav",
         "size": 26819934
+      },
+      {
+        "path": "build/mix_full.wav",
+        "size": 33000990
+      },
+      {
+        "path": "build/mix_long.wav",
+        "size": 42918198
       },
       {
         "path": "build/mix_raw.wav",
@@ -4282,10 +4320,6 @@
       {
         "path": "build/music.wav",
         "size": 26280150
-      },
-      {
-        "path": "build/visual.mp4",
-        "size": 43305881
       }
     ],
     "pages_config": null,
@@ -4294,7 +4328,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-25T07:34:21Z"
+      "date": "2026-11-28T10:02:16Z"
     }
   }
 ]

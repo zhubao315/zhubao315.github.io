@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-27T02:01:05Z",
-  "last_verified": "2026-11-27",
-  "total_repos": 78,
+  "generated_at": "2026-12-11T04:01:34Z",
+  "last_verified": "2026-12-11",
+  "total_repos": 76,
   "public_repos": 68,
-  "private_repos": 10,
+  "private_repos": 8,
   "original": 29,
   "modified": 2,
   "upstream": 37,
   "non_fork_public": 29,
   "fork_public": 39,
-  "pages_enabled": 20,
-  "pages_ok": 20,
+  "pages_enabled": 22,
+  "pages_ok": 22,
   "pages_problem": 0,
   "by_category": {
     "BUILD": 46,
@@ -20,13 +20,14 @@
     "UNCATEGORIZED": 0
   },
   "statuses": {
-    "ACTIVE": 35,
-    "DORMANT": 29,
+    "ACTIVE": 64,
+    "DORMANT": 0,
     "EXPERIMENT": 4,
     "ARCHIVED": 0
   },
+  "stars_earned": 3,
   "repoCount": 68,
   "nonForkCount": 29,
   "forkCount": 39,
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-12-11"
 }

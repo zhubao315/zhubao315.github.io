@@ -323,6 +323,8 @@ function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified) {
     pages_problem: pageResults.filter((p) => p.status !== 200).length,
     by_category: Object.fromEntries(CATEGORIES.map((c) => [c, count((r) => r.category === c)])),
     statuses: Object.fromEntries(['ACTIVE', 'DORMANT', 'EXPERIMENT', 'ARCHIVED'].map((s) => [s, count((r) => r.status === s)])),
+    // 本人仓库获得的 Star 总数。注意：GitHub 个人主页导航的 Stars 是「已 Star 的仓库数」，不是这个指标。
+    stars_earned: publicRepos.reduce((sum, r) => sum + (Number(r.stars) || 0), 0),
     repoCount: publicRepos.length, nonForkCount: count((r) => !r.fork), forkCount: count((r) => r.fork), lastVerified,
   };
 }
@@ -330,7 +332,9 @@ function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified) {
 const serialize = (data) => `${JSON.stringify(data, null, 2)}\n`;
 const stripVolatile = (data) => {
   if (!data || typeof data !== 'object') return data;
-  const { generated_at, last_verified, checked_at, ...rest } = data;
+  // total_repos/private_repos 取决于 token 的可见范围，不是公开的站点事实，
+  // 不参与 CI 漂移比较，避免本地 PAT 与 Actions GITHUB_TOKEN 权限不同导致误报。
+  const { generated_at, last_verified, checked_at, total_repos, private_repos, ...rest } = data;
   return rest;
 };
 const stableEqual = (a, b) => JSON.stringify(stripVolatile(a)) === JSON.stringify(stripVolatile(b));

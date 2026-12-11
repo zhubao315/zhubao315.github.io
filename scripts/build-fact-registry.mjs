@@ -56,7 +56,7 @@ function validate(instance, schema, at = '$') {
   return errors;
 }
 
-const API_KEYS = ['public_repos', 'non_fork_public', 'fork_public', 'original', 'modified', 'upstream'];
+const API_KEYS = ['public_repos', 'non_fork_public', 'fork_public', 'original', 'modified', 'upstream', 'stars_earned'];
 const DERIVED = {
   total_sessions: ['running_sessions', 'cycling_sessions', 'hiking_sessions'],
   total_km: ['running_km', 'cycling_km', 'hiking_km'],

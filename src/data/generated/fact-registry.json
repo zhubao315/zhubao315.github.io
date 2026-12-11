@@ -1,36 +1,36 @@
 {
   "_meta": {
-    "generated_at": "2026-11-28T11:13:59Z",
+    "generated_at": "2026-12-11T04:03:11Z",
     "source_hashes": {
-      "portfolio-facts.json": "8ceb4f79dbd9",
-      "github-stats.json": "941f0e9e2fbf"
+      "portfolio-facts.json": "7fbacdbf7cb8",
+      "github-stats.json": "567da4ecdd38"
     },
-    "last_verified": "2026-11-27"
+    "last_verified": "2026-12-11"
   },
   "facts": {
     "public_repos": {
       "value": 68,
       "source": "github_api",
-      "as_of": "2026-11-26",
+      "as_of": "2026-12-11",
       "note": "GitHub API public_repos；与 generated/github-stats.json 对账"
     },
     "non_fork_public": {
       "value": 29,
       "source": "github_api",
-      "as_of": "2026-11-26",
+      "as_of": "2026-12-11",
       "note": "API fork==false；不得用 original+modified 推导"
     },
     "fork_public": {
       "value": 39,
       "source": "github_api",
-      "as_of": "2026-11-26",
+      "as_of": "2026-12-11",
       "note": "API fork==true"
     },
     "original": {
       "value": 29,
       "source": "github_api",
       "as_of": "2026-11-26",
-      "note": "人工分类：原创（不含 2 个 Fork 二次开发）"
+      "note": "人工分类：原创（不含 2 个 Fork 二次开发）；分类未重新审计，沿用 11-26 记录"
     },
     "modified": {
       "value": 2,
@@ -43,6 +43,18 @@
       "source": "manual",
       "as_of": "2026-11-26",
       "note": "Fork 且无实质改造；39 - 2 = 37"
+    },
+    "stars_earned": {
+      "value": 3,
+      "source": "github_api",
+      "as_of": "2026-12-11",
+      "note": "本人 68 个仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
+    },
+    "repos_starred": {
+      "value": 383,
+      "source": "manual",
+      "as_of": "2026-12-11",
+      "note": "GitHub 已 Star 的仓库数，来自 /user/starred 的 Link 头 last page；个人主页导航缓存显示 385。此数与获星数无关，不得写成「获得 385 Stars」。"
     },
     "uskill_version": {
       "value": "v2.0.0",

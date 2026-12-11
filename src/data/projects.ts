@@ -1156,8 +1156,9 @@ export const projects: Project[] = [
     },
     definition: 'AI-Agent Master 是一个按 Agent Skills 标准封装的 AI-Agent 平台运维技能，覆盖真实环境审计、GPU 与容量评估、部署升级回滚、故障诊断与原生 Skillshub 安装。',
     audience: ['负责 AI Agent 平台运维的工程师', '需要 GPU 资源评估与容量估算的团队', '使用 OpenCode / Skillshub 的用户'],
-    versionNote: '技能版本 v1.0.0（标签 skill-v1.0.0）；许可证 Apache-2.0，以仓库 manifest 为准。',
+    versionNote: '技能版本 v2.1.0（标签 skill-v2.1.0，Release 发布于 2026-12-10）；许可证 MIT，以仓库 manifest 与 LICENSE 为准。',
     evidenceLinks: [
+      { label: 'Release v2.1.0', href: 'https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v2.1.0' },
       { label: 'README 与验证记录', href: 'https://github.com/zhubao315/ai-agent-master#readme' },
       { label: '安装验证', href: 'https://github.com/zhubao315/ai-agent-master/blob/main/install-verification.md' },
     ],
@@ -1172,7 +1173,7 @@ export const projects: Project[] = [
       },
     ],
     schemaType: 'SoftwareApplication',
-    lastVerified: '2026-11-26',
+    lastVerified: '2026-12-11',
   },
   {
     id: 'gdmp-master',

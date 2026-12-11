@@ -44,7 +44,9 @@ const readDist = async (route) => {
   const file = path.join(DIST, route, 'index.html');
   return fs.readFile(file, 'utf8').catch(() => '');
 };
-const [home, about] = await Promise.all([readDist(''), readDist('about')]);
+const [home, about, aiCase] = await Promise.all([readDist(''), readDist('about'), readDist('work/ai-agent-master')]);
+const generatedRepos = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/generated/repositories.json'), 'utf8'));
+const aiRelease = generatedRepos.find((repo) => repo.name === 'ai-agent-master')?.latest_release;
 
 // 1. Rendered values must match the registry.
 expect('home.non_fork', home.includes(`${fmt(registry.facts.non_fork_public.value)} 个非 Fork`), '首页非 Fork 数须等于 registry');
@@ -53,6 +55,15 @@ expect('about.total_sessions', about.includes(fmt(registry.derived.total_session
 expect('about.total_km', about.includes(fmt(registry.derived.total_km.value)), '关于页里程合计须等于派生值');
 expect('home.uskill_version', home.includes(registry.facts.uskill_version.value), '首页须展示 registry 中的 uSkill 版本');
 expect('about.as_of', about.includes(registry._meta.last_verified), '派生数字须带核验日期');
+
+// 1b. 版本与书稿数量：必须与生成数据 / 书稿清单一致，不得硬编码旧值。
+expect('work.ai_agent_version', Boolean(aiRelease) && aiCase.includes(aiRelease) && !aiCase.includes('skill-v1.0.0'),
+  `AI-Agent Master 案例页版本须等于仓库 Release ${aiRelease ?? '(缺失)'}`);
+const booksSource = await text('src/data/books.ts');
+const bookCount = (booksSource.match(/lastVerified:\s*'20\d\d-/g) ?? []).length;
+const manuscriptCount = String(bookCount).padStart(2, '0');
+expect('about.manuscript_count', new RegExp(`<strong[^>]*>${manuscriptCount}</strong>`).test(about),
+  `关于页书稿数须等于 books.ts 中的 ${bookCount} 部`);
 
 // 2. Stale snapshots must not reappear on the main pages.
 const stale = ['31 个非 Fork', '8,157', '72,533', '3,315', '1,039', 'v1.1 / BETA', '数据快照 2026-11-11'];
