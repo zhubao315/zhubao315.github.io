@@ -161,6 +161,9 @@ h4 {
   background: var(--navy);
   color: var(--paper);
   padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   font-size: 0.82rem;
   transition: transform 0.2s var(--ease);
 }
@@ -384,6 +387,7 @@ button:hover .arrow {
   align-items: center;
   gap: 12px;
   flex: none;
+  min-height: 44px;
 }
 
 .brand-mark {

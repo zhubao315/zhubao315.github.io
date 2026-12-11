@@ -23,7 +23,8 @@
     "facts:build": "node scripts/build-fact-registry.mjs",
     "facts:check": "node scripts/check-fact-consistency.mjs",
     "measure:baseline": "node scripts/measure-baseline.mjs",
-    "measure:vitals": "node scripts/measure-web-vitals.mjs"
+    "measure:vitals": "node scripts/measure-web-vitals.mjs",
+    "audit:devices": "node scripts/audit-devices.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

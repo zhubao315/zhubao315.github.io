@@ -1,0 +1,2200 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-11T06:32:20Z",
+    "base_url": "http://127.0.0.1:4321",
+    "tool": "Playwright Chromium fixed viewports + DOM structural checks",
+    "caveat": "不是真实设备测试，不是 axe 扫描；只覆盖结构与布局，颜色对比/屏幕阅读器需人工复核。"
+  },
+  "results": [
+    {
+      "viewport": "320",
+      "route": "/",
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 97,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "hero-scroll",
+          "w": 125,
+          "h": 14
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "320",
+      "route": "/work/",
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-button is-active",
+          "w": 43,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "320",
+      "route": "/repositories/",
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 112,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 110,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 141,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 70,
+          "h": 24
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "320",
+      "route": "/about/",
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 68,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 69,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 87,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 213,
+          "h": 34
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "320",
+      "route": "/books/",
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "320",
+      "route": "/think/",
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 279,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "360",
+      "route": "/",
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 97,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "hero-scroll",
+          "w": 125,
+          "h": 14
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "360",
+      "route": "/work/",
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-button is-active",
+          "w": 43,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "360",
+      "route": "/repositories/",
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 112,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 110,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 141,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 70,
+          "h": 24
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "360",
+      "route": "/about/",
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 68,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 69,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 87,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 200,
+          "h": 14
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "360",
+      "route": "/books/",
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 158,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 132,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "360",
+      "route": "/think/",
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 319,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "390",
+      "route": "/",
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 97,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "hero-scroll",
+          "w": 125,
+          "h": 14
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "390",
+      "route": "/work/",
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-button is-active",
+          "w": 43,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "390",
+      "route": "/repositories/",
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 112,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 110,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 141,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 70,
+          "h": 24
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "390",
+      "route": "/about/",
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 68,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 69,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 87,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 200,
+          "h": 14
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "390",
+      "route": "/books/",
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 158,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 132,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "390",
+      "route": "/think/",
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 349,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "430",
+      "route": "/",
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 97,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "hero-scroll",
+          "w": 125,
+          "h": 14
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "430",
+      "route": "/work/",
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "filter-button is-active",
+          "w": 43,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "430",
+      "route": "/repositories/",
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 112,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 110,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 141,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 70,
+          "h": 24
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "430",
+      "route": "/about/",
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 68,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 69,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 87,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 200,
+          "h": 14
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "430",
+      "route": "/books/",
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 158,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 132,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "430",
+      "route": "/think/",
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 389,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "768",
+      "route": "/",
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 97,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "hero-scroll",
+          "w": 136,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 69,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "button button--ghost",
+          "w": 105,
+          "h": 42
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "768",
+      "route": "/work/",
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "w": 68,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 80,
+          "h": 33
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small text-link--mu",
+          "w": 51,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 58,
+          "h": 33
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 66,
+          "h": 20
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "768",
+      "route": "/repositories/",
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 112,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 110,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 24,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 141,
+          "h": 24
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 45,
+          "h": 20
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 70,
+          "h": 24
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "768",
+      "route": "/about/",
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 68,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link",
+          "w": 106,
+          "h": 21
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 69,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 58,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "text-link text-link--small",
+          "w": 87,
+          "h": 19
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 200,
+          "h": 14
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "768",
+      "route": "/books/",
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 158,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 132,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 54,
+          "h": 36
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "768",
+      "route": "/think/",
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 22,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "w": 650,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8
+    },
+    {
+      "viewport": "1024",
+      "route": "/",
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1024",
+      "route": "/work/",
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1024",
+      "route": "/repositories/",
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1024",
+      "route": "/about/",
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1024",
+      "route": "/books/",
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1024",
+      "route": "/think/",
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1440",
+      "route": "/",
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1440",
+      "route": "/work/",
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1440",
+      "route": "/repositories/",
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1440",
+      "route": "/about/",
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1440",
+      "route": "/books/",
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1440",
+      "route": "/think/",
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1920",
+      "route": "/",
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1920",
+      "route": "/work/",
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1920",
+      "route": "/repositories/",
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1920",
+      "route": "/about/",
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1920",
+      "route": "/books/",
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    },
+    {
+      "viewport": "1920",
+      "route": "/think/",
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflow": false,
+      "imgsNoAlt": 0,
+      "controlsNoName": 0,
+      "duplicateIds": [],
+      "h1Count": 1,
+      "h1Empty": 0,
+      "inputsNoLabel": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0
+    }
+  ]
+}

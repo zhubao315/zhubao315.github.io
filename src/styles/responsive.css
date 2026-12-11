@@ -596,8 +596,8 @@
   }
 
   .header-github {
-    width: 31px;
-    height: 31px;
+    width: 44px;
+    height: 44px;
   }
 
   .hero-topline {
@@ -1727,7 +1727,7 @@
   }
 
   .filter-button {
-    min-height: 42px;
+    min-height: 44px;
     padding-inline: 10px;
     font-size: 0.7rem;
   }
