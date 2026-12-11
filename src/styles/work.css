@@ -44,7 +44,8 @@
 }
 
 .filter-button span {
-  color: var(--muted-light);
+  /* axe color-contrast: #94a3b8 on #f7faff = 2.45，压深到 #565f6e（6.16） */
+  color: #565f6e;
   font-family: var(--mono);
   font-size: 0.48rem;
   letter-spacing: 0.07em;

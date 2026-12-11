@@ -153,7 +153,8 @@
 }
 
 .about-portrait-facts dt {
-  color: var(--muted);
+  /* axe color-contrast: #667085 on #0b1d33 = 3.41，暗底小字提亮到 #98a2b3（6.59） */
+  color: #98a2b3;
   font-family: var(--mono);
   font-size: 0.45rem;
   letter-spacing: 0.06em;
@@ -169,7 +170,8 @@
 .about-portrait-note {
   padding-top: 11px;
   border-top: 1px solid var(--line-dark);
-  color: var(--muted);
+  /* axe color-contrast: #667085 on #0b1d33 = 3.41，提亮到 #98a2b3（6.59） */
+  color: #98a2b3;
   font-size: 0.57rem;
   line-height: 1.7;
 }

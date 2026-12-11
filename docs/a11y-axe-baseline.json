@@ -1,0 +1,206 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-11T07:15:18Z",
+    "base_url": "http://127.0.0.1:4321",
+    "tool": "axe-core 4.14.1 via Playwright Chromium",
+    "caveat": "自动扫描，覆盖 axe 实现的 WCAG A/AA 规则；屏幕阅读器与真机键盘走查仍需人工。incomplete = 需人工复核的疑似项。"
+  },
+  "results": [
+    {
+      "viewport": "390",
+      "route": "/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 51
+        }
+      ],
+      "passes": 40,
+      "inapplicable": 50
+    },
+    {
+      "viewport": "390",
+      "route": "/work/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 105
+        }
+      ],
+      "passes": 47,
+      "inapplicable": 43
+    },
+    {
+      "viewport": "390",
+      "route": "/repositories/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 6
+        }
+      ],
+      "passes": 46,
+      "inapplicable": 44
+    },
+    {
+      "viewport": "390",
+      "route": "/about/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ],
+      "passes": 39,
+      "inapplicable": 51
+    },
+    {
+      "viewport": "390",
+      "route": "/books/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "passes": 34,
+      "inapplicable": 56
+    },
+    {
+      "viewport": "390",
+      "route": "/think/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "passes": 38,
+      "inapplicable": 52
+    },
+    {
+      "viewport": "390",
+      "route": "/explore/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 15
+        }
+      ],
+      "passes": 34,
+      "inapplicable": 56
+    },
+    {
+      "viewport": "1440",
+      "route": "/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 58
+        }
+      ],
+      "passes": 39,
+      "inapplicable": 51
+    },
+    {
+      "viewport": "1440",
+      "route": "/work/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 103
+        }
+      ],
+      "passes": 45,
+      "inapplicable": 45
+    },
+    {
+      "viewport": "1440",
+      "route": "/repositories/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 6
+        }
+      ],
+      "passes": 46,
+      "inapplicable": 44
+    },
+    {
+      "viewport": "1440",
+      "route": "/about/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "passes": 38,
+      "inapplicable": 52
+    },
+    {
+      "viewport": "1440",
+      "route": "/books/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "passes": 33,
+      "inapplicable": 57
+    },
+    {
+      "viewport": "1440",
+      "route": "/think/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "passes": 37,
+      "inapplicable": 53
+    },
+    {
+      "viewport": "1440",
+      "route": "/explore/",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 16
+        }
+      ],
+      "passes": 33,
+      "inapplicable": 57
+    }
+  ]
+}

@@ -39,7 +39,7 @@ const quantImages: { image: ImageMetadata; label: string; alt: string }[] = [
 <div class:list={['project-media', `project-media--${project.id}`, `project-media--${mode}`, className]}>
   {
     project.id === 'uskill' && (
-      <div class="skill-visual" aria-label="uSkill 能力链路示意图">
+      <div class="skill-visual" role="group" aria-label="uSkill 能力链路示意图">
         <div class="visual-meta">
           <span>AGENT SKILL FOUNDATION</span>
           <span>{versionLabel}</span>
@@ -67,7 +67,7 @@ const quantImages: { image: ImageMetadata; label: string; alt: string }[] = [
 
   {
     project.id === 'knowledge-base-engineering' && (
-      <div class="kbe-visual" aria-label="知识库工程八个治理模块示意图">
+      <div class="kbe-visual" role="group" aria-label="知识库工程八个治理模块示意图">
         <div class="visual-meta">
           <span>KNOWLEDGE BASE ENGINEERING</span>
           <span>READ-ONLY FIRST</span>
@@ -93,7 +93,7 @@ const quantImages: { image: ImageMetadata; label: string; alt: string }[] = [
 
   {
     project.id === 'investment-discipline' && (
-      <div class="investment-visual" aria-label="投资的纪律 Agent Skill 视觉图">
+      <div class="investment-visual" role="group" aria-label="投资的纪律 Agent Skill 视觉图">
         <div class="investment-banner">
           <img src={investmentBanner.src} alt="投资的纪律 · Agent Skill 横幅" width="1280" height="360" loading={loading} />
         </div>
@@ -112,7 +112,7 @@ const quantImages: { image: ImageMetadata; label: string; alt: string }[] = [
 
   {
     project.id === 'quantified-life' && (
-      <div class="quant-visual" aria-label="量化生活四个数据站点的截图拼贴">
+      <div class="quant-visual" role="group" aria-label="量化生活四个数据站点的截图拼贴">
         <div class="quant-collage">
           {quantImages.map((item) => (
             <figure>

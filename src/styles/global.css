@@ -1799,7 +1799,8 @@ button:hover .arrow {
   overflow: hidden;
   margin-left: auto;
   max-width: 72%;
-  color: var(--muted);
+  /* axe color-contrast: #667085 on #dfe6ee = 3.95，压深到 #565f6e（5.12） */
+  color: #565f6e;
   font-family: var(--mono);
   font-size: 0.5rem;
   letter-spacing: 0.03em;

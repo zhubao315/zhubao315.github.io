@@ -24,7 +24,8 @@
     "facts:check": "node scripts/check-fact-consistency.mjs",
     "measure:baseline": "node scripts/measure-baseline.mjs",
     "measure:vitals": "node scripts/measure-web-vitals.mjs",
-    "audit:devices": "node scripts/audit-devices.mjs"
+    "audit:devices": "node scripts/audit-devices.mjs",
+    "audit:a11y": "node scripts/audit-a11y-axe.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
@@ -37,6 +38,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@playwright/test": "1.65.1",
+    "axe-core": "^4.14.1",
     "typescript": "^6.0.3"
   }
 }

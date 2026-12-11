@@ -63,7 +63,7 @@ const description = `ZHUBAO 的全部 ${stats.public_repos} 个公开仓库：�
         这里收录全部公开仓库，而不是只展示精选案例。每个条目保留来源、方向、维护状态与在线入口；
         原创、二次开发与上游研究分开呈现，不把 fork 冒充作品。
       </p>
-      <div class="repos-stats" aria-label="仓库统计">
+      <div class="repos-stats" role="group" aria-label="仓库统计">
         <div class="repos-stat"><b>{stats.public_repos}</b><span>公开仓库</span></div>
         <div class="repos-stat"><b>{stats.original}</b><span>原创项目</span></div>
         <div class="repos-stat"><b>{stats.modified}</b><span>二次开发</span></div>

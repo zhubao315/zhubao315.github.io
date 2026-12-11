@@ -50,7 +50,7 @@ const featuredCount = workProjects.filter((project) => project.featured).length;
         </div>
       </div>
 
-      <div class="work-register" aria-label="作品档案统计">
+      <div class="work-register" role="group" aria-label="作品档案统计">
         <span><b>{workProjects.filter((project) => project.sourceType === 'original').length}</b> 原创</span>
         <span><b>{workProjects.filter((project) => project.sourceType === 'modified').length}</b> 二次开发</span>
         <span><b>{workProjects.filter((project) => project.sourceType === 'research').length}</b> 研究样本</span>
@@ -62,6 +62,7 @@ const featuredCount = workProjects.filter((project) => project.featured).length;
 
   <section class="section work-index-section">
     <div class="shell">
+      <h2 class="sr-only">项目清单</h2>
       <div class="work-filter" data-work-filter>
         <div class="filter-categories" role="group" aria-label="按领域筛选">
           {
