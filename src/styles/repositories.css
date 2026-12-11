@@ -133,6 +133,14 @@
 .repos-note { margin-top: 2rem; padding: 1rem 1.2rem; border-left: 3px solid var(--electric); background: rgba(37, 99, 235, 0.06); font-size: 0.86rem; line-height: 1.7; color: var(--ink); }
 .repos-note a { color: var(--electric-ink); text-decoration: underline; text-underline-offset: 3px; }
 
+.repos-definitions { margin-top: 1.6rem; border-top: 1px solid rgba(247, 250, 255, 0.12); padding-top: 0.9rem; }
+.repos-definitions summary { cursor: pointer; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; color: var(--sky); }
+.repos-definitions-body { display: grid; gap: 0.8rem; margin-top: 0.9rem; font-size: 0.84rem; line-height: 1.7; color: var(--paper-3); }
+.repos-definitions-body dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0; }
+.repos-definitions-body dt { font-family: var(--mono); color: var(--gold); }
+.repos-definitions-body dd { margin: 0; }
+.repos-definitions-body p { margin: 0; }
+
 @media (max-width: 640px) {
   .repos-grid { grid-template-columns: 1fr; }
   .repos-stats { grid-template-columns: repeat(2, 1fr); }

@@ -71,6 +71,28 @@ const description = `ZHUBAO 的全部 ${stats.public_repos} 个公开仓库：�
         <div class="repos-stat"><b>{stats.pages_ok}</b><span>在线站点</span></div>
         <div class="repos-stat"><b>{stats.last_verified}</b><span>数据核验日期</span></div>
       </div>
+
+      <details class="repos-definitions">
+        <summary>统计口径与来源定义</summary>
+        <div class="repos-definitions-body">
+          <dl>
+            <dt>原创项目</dt><dd>从零创建并拥有主要实现权的仓库。</dd>
+            <dt>二次开发</dt><dd>基于上游项目、有明确记录的实质修改；按 GitHub 口径仍计入 Fork。</dd>
+            <dt>上游研究</dt><dd>Fork、收藏与源码学习，不包装为原创作品。</dd>
+            <dt>旗舰项目</dt><dd>首页与 WORK 精选的代表性成果，由单独字段控制。</dd>
+            <dt>实验项目</dt><dd>处于探索阶段，不作为成熟产品宣传。</dd>
+          </dl>
+          <p>
+            总数（{stats.public_repos}）与非 Fork / Fork 数量来自 GitHub API：{stats.non_fork_public} 个非 Fork、{stats.fork_public} 个 Fork。
+            原创 {stats.original} / 二次开发 {stats.modified} / 上游研究 {stats.upstream} 为人工审核分类。
+            WORK 的精选案例与研究样本使用不同筛选范围，不是另一套总数。
+          </p>
+          <p>
+            Release 链接仅在仓库存在 GitHub Release 时显示；未发布的仓库不标注版本号，版本以仓库内 manifest、SKILL.md 或 package.json 为准。
+            卡片中的「更新」日期是 GitHub 最近提交时间（pushed_at），不是项目事实核验时间。
+          </p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -154,7 +176,7 @@ const description = `ZHUBAO 的全部 ${stats.public_repos} 个公开仓库：�
       <p class="repos-empty" id="repo-empty" hidden>没有匹配的仓库。</p>
 
       <p class="repos-note">
-        数据来自 GitHub REST API 自动生成，人工字段（方向、来源、状态）保存在生成数据中，不会被同步覆盖。
+        数据来自 GitHub REST API 自动生成，人工字段（方向、来源、状态）保存在生成数据中，不会被同步覆盖；口径定义见上方「统计口径与来源定义」。
         完整审计见 <a href="/ecosystem-audit/00-EXECUTIVE-SUMMARY.md">Phase 0 执行摘要</a> 与
         <a href="/ecosystem-audit/01-REPOSITORY-INVENTORY.md">仓库清单</a>。
       </p>
