@@ -59,6 +59,21 @@ expect('about.as_of', about.includes(registry._meta.last_verified), '派生数�
 // 1b. 版本与书稿数量：必须与生成数据 / 书稿清单一致，不得硬编码旧值。
 expect('work.ai_agent_version', Boolean(aiRelease) && aiCase.includes(aiRelease) && !aiCase.includes('skill-v1.0.0'),
   `AI-Agent Master 案例页版本须等于仓库 Release ${aiRelease ?? '(缺失)'}`);
+// 2026-12-14 巡检扩展：uSkill / GDMP / 拙诚终端案例页同样不得落后于 Release。
+const uskillRelease = generatedRepos.find((repo) => repo.name === 'uSkill')?.latest_release;
+const gdmpRelease = generatedRepos.find((repo) => repo.name === 'gdmp-master')?.latest_release;
+const zctRelease = generatedRepos.find((repo) => repo.name === 'zhuocheng-terminal')?.latest_release;
+const [uskillCase, gdmpCase, zctCase] = await Promise.all([
+  readDist('work/uskill'), readDist('work/gdmp-master'), readDist('work/zhuocheng-terminal'),
+]);
+expect('work.uskill_version', Boolean(uskillRelease) && uskillCase.includes(uskillRelease) && !uskillCase.includes('（MIT，v2.0.0'),
+  `uSkill 案例页版本须等于仓库 Release ${uskillRelease ?? '(缺失)'}`);
+expect('work.gdmp_version', Boolean(gdmpRelease) && gdmpCase.includes(gdmpRelease) && !gdmpCase.includes('skill-v1.0.0'),
+  `GDMP 案例页版本须等于仓库 Release ${gdmpRelease ?? '(缺失)'}`);
+expect('work.zct_version', Boolean(zctRelease) && zctCase.includes(zctRelease) && !zctCase.includes('仓库无 Git tag'),
+  `拙诚终端案例页版本须等于仓库 Release ${zctRelease ?? '(缺失)'}`);
+expect('registry.uskill_version', registry.facts.uskill_version?.value === uskillRelease,
+  'registry 的 uSkill 版本须等于 repositories.json 的 latest_release');
 const booksSource = await text('src/data/books.ts');
 const bookCount = (booksSource.match(/lastVerified:\s*'20\d\d-/g) ?? []).length;
 const manuscriptCount = String(bookCount).padStart(2, '0');

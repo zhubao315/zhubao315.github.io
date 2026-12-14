@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "last_verified": "2026-12-11",
+    "last_verified": "2026-12-14",
     "maintainer": "human",
-    "note": "人工维护的权威事实。GitHub API 字段由 build-fact-registry.mjs 与 github-stats.json 对账；派生值必须写 derived_from 与 as_of。修改本文件需人工复核证据。2026-12-11 复核：GitHub API 元数据、Release/Tag 与 15 个站点链接已重新核验；长期健康与运动数字仍以各自 as_of 为准，未伪造新快照。"
+    "note": "人工维护的权威事实。GitHub API 字段由 build-fact-registry.mjs 与 github-stats.json 对账；派生值必须写 derived_from 与 as_of。修改本文件需人工复核证据。2026-12-11 复核：GitHub API 元数据、Release/Tag 与 15 个站点链接已重新核验；长期健康与运动数字仍以各自 as_of 为准，未伪造新快照。 2026-12-14 复核：uSkill v2.1.0 / gdmp skill-v2.0.0 / zct v3.0.0 Release 对账，repos_starred 改为 API 自动对账。"
   },
   "facts": {
     "public_repos": {
@@ -48,16 +48,16 @@
       "note": "本人 68 个仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
     },
     "repos_starred": {
-      "value": 383,
-      "source": "manual",
-      "as_of": "2026-12-11",
-      "note": "GitHub 已 Star 的仓库数，来自 /user/starred 的 Link 头 last page；个人主页导航缓存显示 385。此数与获星数无关，不得写成「获得 385 Stars」。"
+      "value": 382,
+      "source": "github_api",
+      "as_of": "2026-12-14",
+      "note": "GitHub 已 Star 的仓库数，来自 /user/starred 的 Link 头 last page，由 sync-github-data.mjs 自动对账。个人主页导航缓存显示 385，与获星数（stars_earned）无关，不得写成「获得 385 Stars」。"
     },
     "uskill_version": {
-      "value": "v2.0.0",
-      "source": "github_tag",
-      "as_of": "2026-11-13",
-      "note": "tag v2.0.0；Release 页 2026-11-26 补齐"
+      "value": "v2.1.0",
+      "source": "github_api",
+      "as_of": "2026-12-11",
+      "note": "Release v2.1.0 发布于 2026-12-11；包版本单一来源 core/uskills/_version.py。"
     },
     "health_days": {
       "value": 1054,

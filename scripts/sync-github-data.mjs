@@ -180,6 +180,37 @@ async function optionalGet(pathname, fallback = null) {
   catch (error) { console.warn(`[sync] optional endpoint failed (${pathname}): ${error.message}`); return fallback; }
 }
 
+// 「已 Star 的仓库数」：/user/starred?per_page=1 的 Link 头 last page。
+// 与 stars_earned（各仓 stargazers_count 求和）是两个指标，绝不能混用。
+// 失败返回 null（调用方回退到上一次提交值，或在 registry 对账时显式报缺）。
+async function fetchReposStarred() {
+  try {
+    await acquireSlot();
+    try {
+      const res = await fetch(API + '/user/starred?per_page=1', {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': API_VERSION,
+          'User-Agent': UA,
+        },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!res.ok) throw new Error(`GitHub ${res.status} for /user/starred`);
+      const link = res.headers.get('link');
+      const match = link && link.match(/[?&]page=(\d+)>; rel="last"/);
+      if (match) return Number(match[1]);
+      const body = await res.json();
+      return Array.isArray(body) ? body.length : 0;
+    } finally {
+      releaseSlot();
+    }
+  } catch (error) {
+    console.warn(`[sync] repos_starred failed: ${error.message}`);
+    return null;
+  }
+}
+
 async function mapLimit(items, limit, fn) {
   const results = new Array(items.length);
   let cursor = 0;
@@ -309,7 +340,7 @@ function applyOverrides(entries, overrides) {
   }
 }
 
-function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified) {
+function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified, reposStarred) {
   const count = (predicate) => publicRepos.filter(predicate).length;
   return {
     generated_at: generatedAt, last_verified: lastVerified,
@@ -325,6 +356,8 @@ function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified) {
     statuses: Object.fromEntries(['ACTIVE', 'DORMANT', 'EXPERIMENT', 'ARCHIVED'].map((s) => [s, count((r) => r.status === s)])),
     // 本人仓库获得的 Star 总数。注意：GitHub 个人主页导航的 Stars 是「已 Star 的仓库数」，不是这个指标。
     stars_earned: publicRepos.reduce((sum, r) => sum + (Number(r.stars) || 0), 0),
+    // 已 Star 的仓库数（API 自动对账）：/user/starred Link 头 last page。
+    repos_starred: reposStarred,
     repoCount: publicRepos.length, nonForkCount: count((r) => !r.fork), forkCount: count((r) => r.fork), lastVerified,
   };
 }
@@ -378,10 +411,15 @@ async function main() {
     workflow_count: r.workflow_count, last_run: r.last_run,
   }));
 
-  const [oldRepos, oldStats, oldPages] = await Promise.all([
-    readJson(FILES.repos), readJson(FILES.stats), readJson(FILES.pages),
+  const [oldRepos, oldStats, oldPages, reposStarred] = await Promise.all([
+    readJson(FILES.repos), readJson(FILES.stats), readJson(FILES.pages), fetchReposStarred(),
   ]);
-  let stats = buildStats(enriched, publicRepos, pages, nowIso, lastVerified);
+  let stats = buildStats(enriched, publicRepos, pages, nowIso, lastVerified, reposStarred);
+  // 端点瞬时失败时回退到上一次提交值，避免把 null 写进事实文件。
+  if (stats.repos_starred === null && oldStats?.repos_starred != null) {
+    console.warn('[sync] repos_starred fetch failed; reusing previous committed value');
+    stats = { ...stats, repos_starred: oldStats.repos_starred };
+  }
   const unchanged = stableEqual(oldRepos, reposOut) && stableEqual(oldPages, pages) && stableEqual(oldStats, stats);
   if (unchanged && oldStats?.generated_at) {
     stats = { ...stats, generated_at: oldStats.generated_at, last_verified: oldStats.last_verified, lastVerified: oldStats.lastVerified ?? oldStats.last_verified };

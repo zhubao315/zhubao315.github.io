@@ -213,8 +213,8 @@ export const projects: Project[] = [
     demoLabel: '阅读文档',
     metrics: [
       { value: '4', label: '项能力属性', note: '可驾驭 / 复用 / 调用 / 迭代' },
-      { value: 'v2.0.0', label: '当前版本', note: 'tag v2.0.0（2026-11-13）；Release 页 2026-11-26 已补齐' },
-      { value: '301', label: '项测试', note: '2026-11-26 本地实测全部通过' },
+      { value: 'v2.1.0', label: '当前版本', note: 'Release 发布于 2026-12-11（tag v2.1.0）' },
+      { value: '317', label: '项测试', note: '2026-12-14 CI 实测全部通过' },
     ],
     caseStudy: {
       context: [
@@ -267,13 +267,13 @@ export const projects: Project[] = [
         reason: '真实模型有随机性与成本；门禁应验证判分管道没有退化，而不是冒充对模型能力的背书。',
       },
     ],
-    definition: 'uSkill 是一个用于定义、校验、执行和治理 AI Agent Skills 的开源工程平台（MIT，v2.0.0）：把 SOP 转换为双层标准技能，通过受治理运行时、评测门禁与风险分级形成可追溯的能力资产。',
+    definition: 'uSkill 是一个用于定义、校验、执行和治理 AI Agent Skills 的开源工程平台（MIT，v2.1.0）：把 SOP 转换为双层标准技能，通过受治理运行时、评测门禁与风险分级形成可追溯的能力资产。',
     audience: ['AI 工程师与 Agent 开发者', '使用 Codex / Claude Code / OpenCode 的用户', '需要把团队 SOP 变成可执行能力的技术负责人'],
-    versionNote: 'v2.0.0（tag，2026-11-13；Release 页 2026-11-26 已补齐）；包版本定义在 core/uskills/_version.py。',
+    versionNote: 'v2.1.0（Release 发布于 2026-12-11，标签 v2.1.0）；包版本定义在 core/uskills/_version.py。',
     evidenceLinks: [
       { label: 'README 与双层标准', href: 'https://github.com/zhubao315/uSkill#readme' },
       { label: '完整文档', href: 'https://zhubao315.github.io/uSkill/' },
-      { label: 'v2.0.0 tag', href: 'https://github.com/zhubao315/uSkill/releases/tag/v2.0.0' },
+      { label: 'v2.1.0 tag', href: 'https://github.com/zhubao315/uSkill/releases/tag/v2.1.0' },
     ],
     faqs: [
       {
@@ -294,7 +294,7 @@ export const projects: Project[] = [
       },
     ],
     schemaType: 'SoftwareApplication',
-    lastVerified: '2026-11-26',
+    lastVerified: '2026-12-14',
   },
   {
     id: 'knowledge-base-engineering',
@@ -1089,7 +1089,7 @@ export const projects: Project[] = [
     },
     definition: '拙诚日课是一个全离线的个人修习终端：把旧手机变成常亮的修身桌面，提供金句、AI 伴读、曾国藩日课、微习惯与静坐六个栏目，不需要网络或 API Key。',
     audience: ['重视日常修习与微习惯的个人用户', '希望再利用旧手机的用户', '关注离线与隐私优先应用的人'],
-    versionNote: '全离线信息屏 2.1（默认），桥接版 v1.4.4 另存；仓库无 Git tag，以 README / CHANGELOG 为准。',
+    versionNote: 'v3.0.0（Release/Tag 发布于 2026-12-09）；演示构建另有全离线信息屏 2.1 与桥接版 v1.4.4，见 README。',
     evidenceLinks: [
       { label: '仓库 README 与发布说明', href: 'https://github.com/zhubao315/zhuocheng-terminal#readme' },
       { label: '离线版演示', href: 'https://zhubao315.github.io/zhuocheng-terminal/offline.html' },
@@ -1113,7 +1113,7 @@ export const projects: Project[] = [
       },
     ],
     schemaType: 'WebApplication',
-    lastVerified: '2026-11-27',
+    lastVerified: '2026-12-14',
   },
   {
     id: 'ai-agent-master',
@@ -1216,7 +1216,7 @@ export const projects: Project[] = [
     },
     definition: 'GDMP Master 是 GDMP 无代码平台的版本化运维知识包，提供真实审计、升级兼容、备份恢复与 runbook；它明确不提供 AI Skill 运行时。',
     audience: ['维护 GDMP 无代码平台的运维人员', '需要升级兼容与回滚流程的团队'],
-    versionNote: '知识包 v1.0.0（标签 skill-v1.0.0）；安装方式见 README，配置以 manifest.yaml 为准。',
+    versionNote: '知识包 v2.0.0（标签 skill-v2.0.0，Release 发布于 2026-12-07）；安装方式见 README，配置以 manifest.yaml 为准。',
     evidenceLinks: [
       { label: 'README 与能力说明', href: 'https://github.com/zhubao315/gdmp-master#readme' },
     ],
@@ -1231,7 +1231,7 @@ export const projects: Project[] = [
       },
     ],
     schemaType: 'CreativeWork',
-    lastVerified: '2026-11-26',
+    lastVerified: '2026-12-14',
   },
   {
     id: 'ulife-os-infra',

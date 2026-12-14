@@ -1,7 +1,7 @@
 # Fact Registry Report
 
-- Generated: 2026-12-11T05:52:46Z
-- Last verified: 2026-12-11
+- Generated: 2026-12-14T03:44:03Z
+- Last verified: 2026-12-14
 - Schema: `schemas/portfolio-facts.schema.json` (valid)
 - Facts: 18 (2 derived)
 - Conflicts: 0
