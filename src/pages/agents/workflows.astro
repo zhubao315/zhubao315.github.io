@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsCopy from '../../components/AgentsCopy.astro';
 import AgentsSubnav from '../../components/AgentsSubnav.astro';
 import { agents, agentWorkflows, statusBadge, repoName } from '../../data/agents';
 import '../../styles/agents.css';
@@ -71,6 +72,35 @@ const agentName = Object.fromEntries(agents.map((a) => [a.id, a.name]));
           );
         })
       }
+    </section>
+
+    <section class="agents-section" aria-label="立即试用：本机场景命令">
+      <div class="agents-section-head">
+        <h2>立即试用 · 10 个场景</h2>
+        <p class="agents-section-sub">active-watch v2.1+ 内置只读场景层（<code>npm run scenarios</code> 一次跑完全部并断言）。在 clone 了生态仓库的机器上，复制即可运行；全部只读，不写任何运动数据。</p>
+      </div>
+      <ul class="agents-card-list" role="list">
+        {
+          [
+            { q: '我能问它什么？', cmd: 'node tools/agent-api.mjs --list' },
+            { q: '这周身体怎么样？', cmd: 'node tools/agent-api.mjs get_health_summary --days=7' },
+            { q: '这个月练了多少？', cmd: 'node tools/agent-api.mjs get_training_summary --days=30' },
+            { q: '恢复得怎么样？', cmd: 'node tools/agent-api.mjs get_recovery_status' },
+            { q: '上周整体如何？', cmd: 'node tools/agent-api.mjs get_weekly_digest' },
+            { q: '数据还可信吗？', cmd: 'node tools/agent-api.mjs get_data_freshness' },
+            { q: '某天做了什么？', cmd: 'node tools/agent-api.mjs list_days --sport=running' },
+            { q: 'COROS 配额如何？', cmd: 'node tools/agent-api.mjs get_quota_status' },
+            { q: '一键生成周报？', cmd: 'npm run intelligence' },
+            { q: '10 场景全跑一遍？', cmd: 'npm run scenarios' },
+          ].map((s) => (
+            <li class="agents-card agents-scenario">
+              <strong>{s.q}</strong>
+              <code id={`sc-${s.cmd.replaceAll(/[^a-z0-9]/gi, '')}`} class="agents-scenario-cmd">{s.cmd}</code>
+              <AgentsCopy targetId={`sc-${s.cmd.replaceAll(/[^a-z0-9]/gi, '')}`} label={`复制命令：${s.q}`} />
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <footer class="agents-footnote">
