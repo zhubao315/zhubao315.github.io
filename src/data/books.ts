@@ -312,7 +312,7 @@ export const books: Book[] = [
       href: 'https://github.com/zhubao315/e-life-method',
     },
     relatedProjects: ['uread', 'e-life-method', 'uskill'],
-    relatedArticles: ['all-disciplines-lead-to-psychology', 'compounding-across-domains'],
+    relatedArticles: ['all-disciplines-lead-to-psychology', 'compounding-across-domains', 'bidirectional-feynman'],
     boundaries: [
       '不构成出版信息：没有可核实的出版社、ISBN 或发行时间。',
       '方法来自个人实践与阅读研究，不构成教育或心理诊断建议。',
@@ -417,6 +417,7 @@ export const bookByArticle: Record<string, string[]> = {
   'all-disciplines-lead-to-psychology': ['one-in-a-thousand', 'ai-era-learning'],
   'three-lines-of-life-os': ['investment-discipline', 'knowledge-base-engineering'],
   'compounding-across-domains': ['investment-discipline', 'ai-era-learning'],
+  'bidirectional-feynman': ['ai-era-learning'],
 };
 
 /** publications 卡片 → 书稿落地页。 */
