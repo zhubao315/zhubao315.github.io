@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsSubnav from '../../components/AgentsSubnav.astro';
+import { agentPermissions } from '../../data/agents';
+import '../../styles/agents.css';
+
+const title = 'Agent Security & Governance · ZHUBAO 权限与安全';
+const description =
+  'ZHUBAO Agent 生态的权限与安全治理：数据四级分级（PUBLIC/PERSONAL/HEALTH/PRIVATE）、权限矩阵、八条红线与强制机制说明。';
+---
+
+<BaseLayout title={title} description={description} bodyClass="agents-page">
+  <div class="agents-shell">
+    <header class="agents-hero">
+      <p class="agents-kicker">06 · Governance</p>
+      <h1 class="agents-title">权限与审计<br />不靠模型自觉。</h1>
+      <p class="agents-sub">
+        模型可以负责理解和规划，但权限、数据操作、执行校验和审计由 uSkill runtime + governance 强制。
+        默认只读，写入必须经过授权，删除必须人工确认。
+      </p>
+    </header>
+
+    <AgentsSubnav />
+
+    <section class="agents-section" aria-label="数据分级">
+      <div class="agents-section-head">
+        <h2><span class="index">§1</span>数据分级</h2>
+        <p>各数据源默认采用最小授权。</p>
+      </div>
+      <div class="agents-table-wrap">
+        <table class="agents-table">
+          <thead>
+            <tr><th scope="col">级别</th><th scope="col">范围</th><th scope="col">默认策略</th></tr>
+          </thead>
+          <tbody>
+            {
+              agentPermissions.dataClasses.map((dc) => (
+                <tr>
+                  <th scope="row"><code>{dc.level}</code><span style="display:block;color:var(--muted-light);font-weight:400;text-transform:none;letter-spacing:0">{dc.label}</span></th>
+                  <td>{dc.scope}</td>
+                  <td>{dc.policy}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="agents-section" aria-label="权限矩阵">
+      <div class="agents-section-head">
+        <h2><span class="index">§2</span>权限矩阵</h2>
+      </div>
+      <div class="agents-table-wrap">
+        <table class="agents-table">
+          <thead>
+            <tr><th scope="col">对象</th><th scope="col">读</th><th scope="col">写</th><th scope="col">删</th><th scope="col">审批</th></tr>
+          </thead>
+          <tbody>
+            {
+              agentPermissions.permissionMatrix.map((row) => (
+                <tr>
+                  <th scope="row">{row.target}</th>
+                  <td>{row.read}</td>
+                  <td>{row.write}</td>
+                  <td>{row.delete}</td>
+                  <td>{row.approval}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="agents-section" aria-label="红线">
+      <div class="agents-section-head">
+        <h2><span class="index">§3</span>八条红线</h2>
+        <p>{agentPermissions.enforcement}</p>
+      </div>
+      <ol class="agents-redlines">
+        {agentPermissions.redLines.map((line) => <li>{line}</li>)}
+      </ol>
+    </section>
+
+    <section class="agents-section" aria-label="已知边界">
+      <div class="agents-section-head">
+        <h2><span class="index">§4</span>当前已知边界（如实披露）</h2>
+      </div>
+      <ul class="agents-redlines">
+        <li>uRead 发布策略当前为 allow_all_legacy（历史临时模式）；切换白名单前，不接入任何 Agent 检索——切换记录见该仓审计文档。</li>
+        <li>memoir 的 GitHub Pages 是静态介绍站，不是完整后端应用；真实 AI/ASR 未接通前一律标注 Mock。</li>
+        <li>ai-agent-master 的真实 Agent 调用受模型上游可达性限制，恢复前保持 BLOCKED 标注。</li>
+        <li>本页与全部 /agents/ 页面为静态门户，不含服务端密钥，也不代表存在在线执行服务。</li>
+      </ul>
+    </section>
+
+    <footer class="agents-footnote">
+      权限数据存于 <code>src/data/agents/permissions.json</code>（核验 {agentPermissions.lastVerified}），
+      与生态审计档案 <code>PRIVACY_AND_PERMISSION_MATRIX.md</code> 同源；治理配置将在进化 Round 6 落入 uSkill governance。
+    </footer>
+  </div>
+</BaseLayout>

@@ -2,6 +2,18 @@
 
 本文件记录主站可核实的变更。只写已经落地并通过门禁的事实，不写路线图承诺。
 
+## 2026-12-15
+
+### Agent Hub（生态进化 R2）
+- 新增 `/agents/` 一级入口与 6 个页面：总览、目录（客户端过滤+深链）、工作流、技能资产、架构、安全治理；主导航与页脚新增 AGENTS。
+- 新增统一注册表 `src/data/agents/`（registry/schema/categories/workflows/permissions + 类型封装），14 项注册能力、5 条工作流模板，全部标注真实验证状态（VERIFIED/BLOCKED/PENDING 等审计标签）。
+- 新增 CI 守卫 `scripts/check-agents-registry.mjs`（`npm run agents:check`，49 项）：Schema 校验、id 唯一、仓库存在性、版本与 GitHub Release 对账、工作流引用完整性、页面构建存在性、诚实性守卫（禁止虚构在线运行）；已并入 `test:all`。
+- 新增 e2e `tests/agents.spec.ts`（14 用例：渲染/导航/过滤/深链/复制按钮/移动端无横向溢出/红线清单）。
+- 首页新增 Agent Hub 深色控制台入口卡（保留作品集展示与既有数据快照）。
+- 修复：Agent 页覆盖 brand-v2 的浅色 `main` 背景（控制台层暗色优先）；目录页隐藏标题泄漏。
+- 数字口径对账：个人主页 README「18 个案例」修正为 24（与 `projects.ts` 同源，API 改后读回验证）。
+- 门禁实测：build 0 errors；links 3401；seo 66 页；facts 34；agents:check 49；playwright 104/104；三视口截图基线 21 张存档。
+
 ## 2026-11-26
 
 ### 数据与事实源

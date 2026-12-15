@@ -16,7 +16,7 @@
     "test:links": "node scripts/check-links.mjs",
     "test:links:external": "node scripts/check-links.mjs --external",
     "test:seo": "node scripts/audit-seo.mjs",
-    "test:all": "npm run build && npm run test:links && npm run test:seo && npm run facts:build && npm run facts:check && npm test",
+    "test:all": "npm run build && npm run test:links && npm run test:seo && npm run facts:build && npm run facts:check && npm run agents:check && npm test",
     "screenshots": "node scripts/capture-screenshots.mjs",
     "sync:github": "node scripts/sync-github-data.mjs",
     "sync:github:check": "node scripts/sync-github-data.mjs --check",
@@ -25,7 +25,8 @@
     "measure:baseline": "node scripts/measure-baseline.mjs",
     "measure:vitals": "node scripts/measure-web-vitals.mjs",
     "audit:devices": "node scripts/audit-devices.mjs",
-    "audit:a11y": "node scripts/audit-a11y-axe.mjs"
+    "audit:a11y": "node scripts/audit-a11y-axe.mjs",
+    "agents:check": "node scripts/check-agents-registry.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

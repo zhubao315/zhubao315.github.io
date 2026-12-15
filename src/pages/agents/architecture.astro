@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsSubnav from '../../components/AgentsSubnav.astro';
+import '../../styles/agents.css';
+
+const title = 'Agent Architecture · ZHUBAO 统一架构';
+const description =
+  'ZHUBAO Agent 生态统一架构：一个入口、一套运行时（uSkill）、多种专业能力；Agent Skills / MCP / A2A 三协议分层，现有代码映射与建设状态如实标注。';
+
+const layers = [
+  {
+    name: '00 · Public Portal',
+    body: '任务识别 · 能力匹配 · 权限声明。人类入口 + Agent 机器可读能力目录（registry.json）。',
+    state: '本页即门户 · R2 已上线',
+  },
+  {
+    name: '01 · Orchestration',
+    body: 'Task Router（确定性路由优先）· Context Engine · Policy Engine · Workflow Engine。',
+    state: '部分已有（registry/governance/runtime）· router/orchestrator 建设于 R3',
+  },
+  {
+    name: '02 · uSkill Runtime',
+    body: 'Skill Registry · 受治理执行 · Governance(policy/audit/lifecycle) · Evaluation · Install Hub。One Runtime，不重复造框架。',
+    state: '已存在 · pytest 317 VERIFIED',
+  },
+  {
+    name: '03 · Adapters',
+    body: 'MCP bridge（工具与数据访问）· Agent Skills（能力装载）· A2A（第二阶段，仅有真实独立服务时实施）。',
+    state: 'mcp_bridge/agentskills 已有骨架 · a2a PENDING',
+  },
+  {
+    name: '04 · Domain Agents',
+    body: 'AI Infrastructure · Knowledge/Reading · Active Life · Memory/Reflection · Creative。',
+    state: '按能力矩阵接入 · 状态见 Directory',
+  },
+  {
+    name: '05 · Data & Connectors',
+    body: '知识库（uWise）· 运动数据（COROS→四站）· 阅读资料（uRead 白名单产物）· 人生记忆（memoir 私有存储）。',
+    state: '只读起步 · 契约建设于 R4/R5',
+  },
+  {
+    name: '06 · Observability & Governance',
+    body: '执行日志 · 数据来源 · 权限 · 成功率 · 质量评测 · 成本 · 反馈。',
+    state: 'governance/audit + 周报自动化已有 · 成本统计 R6',
+  },
+];
+
+const protocols = [
+  {
+    tech: 'Agent Skills',
+    solves: 'Agent 如何获得一项专业能力',
+    usage: 'uSkill、AI 运维、知识治理等技能仓（SKILL.md 可移植目录 + uskill.yaml 增强契约）',
+    stage: '已存在',
+  },
+  {
+    tech: 'MCP',
+    solves: 'Agent 如何访问工具和数据',
+    usage: 'COROS/四站、GitHub、知识库检索；OAuth、逐工具授权、最小权限',
+    stage: '第一阶段',
+  },
+  {
+    tech: 'A2A',
+    solves: '独立 Agent 如何发现和协同',
+    usage: '未来多独立专业 Agent 间的任务委派（/.well-known/agent-card.json）',
+    stage: '第二阶段 · PENDING',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} bodyClass="agents-page">
+  <div class="agents-shell">
+    <header class="agents-hero">
+      <p class="agents-kicker">05 · Architecture</p>
+      <h1 class="agents-title">一个入口<br />一套运行时 · 多种专业能力。</h1>
+      <p class="agents-sub">
+        不让每个项目各自维护聊天框、模型接入与知识库——那会形成新的信息孤岛。
+        复用 uSkill 作为中枢，优先检查现有模块能否复用，不为完成界面实现没有真实功能的按钮。
+      </p>
+    </header>
+
+    <AgentsSubnav />
+
+    <section class="agents-section" aria-label="分层架构">
+      <div class="agents-section-head">
+        <h2><span class="index">▲</span>分层架构与建设状态</h2>
+        <p>✅ 已有 = 代码结构确认或测试验证；建设轮次对应生态路线图 R2–R6。</p>
+      </div>
+      <ul class="agents-layers">
+        {
+          layers.map((layer) => (
+            <li class="agents-layer">
+              <span class="layer-name">{layer.name}</span>
+              <p class="layer-body">
+                {layer.body}
+                <span class="layer-state">{layer.state}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="agents-section" aria-label="协议分层">
+      <div class="agents-section-head">
+        <h2><span class="index">≡</span>三种协议，不混用</h2>
+      </div>
+      <div class="agents-table-wrap">
+        <table class="agents-table">
+          <thead>
+            <tr><th scope="col">技术</th><th scope="col">解决的问题</th><th scope="col">在本生态的用途</th><th scope="col">阶段</th></tr>
+          </thead>
+          <tbody>
+            {protocols.map((p) => (
+              <tr><th scope="row">{p.tech}</th><td>{p.solves}</td><td>{p.usage}</td><td>{p.stage}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="agents-section" aria-label="统一任务执行链路">
+      <div class="agents-section-head">
+        <h2><span class="index">→</span>统一任务执行链路</h2>
+        <p>权限、数据操作、执行校验与审计不能只靠模型自觉。</p>
+      </div>
+      <ol class="agents-workflow" style="font-size:0.88rem;line-height:2;color:var(--paper-2)">
+        <li>用户提出任务 → 意图识别</li>
+        <li>检索 Agent Registry → 匹配专业 Skill（确定性规则优先，复杂任务才模型辅助，结果必须可解释）</li>
+        <li>读取相关知识和数据 → 检查权限与数据边界</li>
+        <li>只读任务直接执行；写入/高风险 → Dry Run 操作计划 → 用户审批 → 执行</li>
+        <li>结果验证 → 附来源与执行记录 → 用户反馈</li>
+        <li>评测沉淀 → Skill 改进 → 注册表更新</li>
+      </ol>
+    </section>
+
+    <footer class="agents-footnote">
+      架构设计全文见生态审计档案 <code>AGENT_ARCHITECTURE.md</code>（Round 1 交付）。
+      目标结构是渐进参照，不是搬迁指令；uSkill 向后兼容是契约。
+    </footer>
+  </div>
+</BaseLayout>

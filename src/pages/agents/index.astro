@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsSubnav from '../../components/AgentsSubnav.astro';
+import AgentsCopy from '../../components/AgentsCopy.astro';
+import { agents, agentWorkflows, statusBadge, repoName } from '../../data/agents';
+import '../../styles/agents.css';
+
+const title = 'Agent Hub · ZHUBAO 智能体能力中枢';
+const description =
+  'ZHUBAO AGENT HUB：一个入口发现、理解并规划 ZHUBAO 生态的 Agent 能力——技能目录、跨项目工作流、统一架构与权限治理。当前为静态能力门户，未接入在线执行运行时。';
+
+const tasks = [
+  { id: 'task-1', text: '分析最近 30 天的跑步训练和睡眠恢复，找出值得关注的变化。', agent: 'Active Life Insight', note: '数据工具建设中（Round 4）' },
+  { id: 'task-2', text: '校验一批 Agent Skill 的结构、契约与权限声明，输出体检报告。', agent: 'Skill Workbench', note: '本地可执行' },
+  { id: 'task-3', text: '围绕一个主题，从知识库与阅读档案中整理有来源的研究提纲。', agent: 'Knowledge + Reading', note: '待 uRead 白名单切换' },
+  { id: 'task-4', text: '评估一套 AI 平台的 GPU 容量与运维风险，给出优先级清单。', agent: 'AI Infrastructure', note: '上游可达后复验' },
+  { id: 'task-5', text: '把一段家庭录音整理成带时间线与人物关联的记忆初稿。', agent: 'Private Memory', note: '当前为 Mock 标注' },
+  { id: 'task-6', text: '为本周制定日课与微习惯计划，并生成阶段复盘模板。', agent: 'Daily Reflection', note: '离线模式' },
+];
+
+const byCategory = ['BUILD', 'THINK', 'MEASURE', 'CREATE'].map((code) => ({
+  code,
+  count: agents.filter((a) => a.category === code).length,
+}));
+const l2plus = agents.filter((a) => ['L2', 'L3', 'L4'].includes(a.maturityLevel)).length;
+const verified = agents.filter((a) => a.verificationStatus === 'VERIFIED').length;
+---
+
+<BaseLayout title={title} description={description} bodyClass="agents-page">
+  <div class="agents-shell">
+    <header class="agents-hero">
+      <p class="agents-kicker">ZHUBAO Digital Ecosystem</p>
+      <h1 class="agents-title">AGENT HUB<br /><em>Your Personal Intelligence Operating System.</em></h1>
+      <p class="agents-sub">
+        一个入口，连接知识、工程、数据、应用与行动。你找的是任务，Agent 负责找到能力——
+        不需要先知道该用哪个仓库。
+      </p>
+      <p class="agents-sub-en">One Interface. Multiple Intelligence. Governed Execution.</p>
+      <p class="agents-banner" role="note">
+        <strong>STATE</strong>
+        <span
+          >当前为<strong>静态能力门户</strong>：目录、搜索、任务模板与文档均可用；在线执行由受治理的
+          uSkill Runtime 提供，<strong>尚未对本页接入</strong>。所有能力卡片标注真实验证状态，不展示虚构运行数据。</span
+        >
+      </p>
+      <div class="agents-stats" role="group" aria-label="注册表统计（构建期实数）">
+        <div class="agents-stat"><strong>{agents.length}</strong><span>注册能力</span></div>
+        <div class="agents-stat"><strong>{agentWorkflows.length}</strong><span>工作流模板</span></div>
+        <div class="agents-stat"><strong>{l2plus}</strong><span>L2+ 受治理执行</span></div>
+        <div class="agents-stat"><strong>{verified}</strong><span>VERIFIED</span></div>
+        <div class="agents-stat"><span>SOURCE</span><strong style="font-size:0.8rem">registry.json · {agents[0].lastVerified}</strong></div>
+      </div>
+    </header>
+
+    <AgentsSubnav />
+
+    <section class="agents-section" aria-labelledby="hub-discover">
+      <div class="agents-section-head">
+        <h2 id="hub-discover"><span class="index">01</span>DISCOVER · 今天你想完成什么？</h2>
+        <p>任务示例是静态模板，可复制后交给任意 Agent 使用；不代表本页背后有在线服务。</p>
+      </div>
+      <ul class="agents-tasks">
+        {
+          tasks.map((task) => (
+            <li class="agents-task">
+              <p class="task-text" id={task.id}>{task.text}</p>
+              <div class="task-foot">
+                <span class="task-agent">{task.agent} · {task.note}</span>
+                <AgentsCopy targetId={task.id} label={`复制任务模板：${task.text.slice(0, 24)}…`} />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="agents-section" aria-labelledby="hub-directions">
+      <div class="agents-section-head">
+        <h2 id="hub-directions"><span class="index">02</span>能力分区 · 四大方向 × AGENT 横切层</h2>
+        <p>AGENT 不是第五个并列分类，而是贯穿 BUILD / THINK / MEASURE / CREATE 的统一发现与治理层。</p>
+      </div>
+      <ul class="agents-grid">
+        {
+          byCategory.map(({ code, count }) => (
+            <li class="agents-card">
+              <h3>{code}<span class="zh">{count} 项注册能力</span></h3>
+              <p class="desc">
+                {code === 'BUILD' && 'AI、Agent、Skills、运行时与平台运维能力。'}
+                {code === 'THINK' && '知识工程、领域知识、阅读与归档资产。'}
+                {code === 'MEASURE' && '健康、跑步、骑行、徒步的数据与洞察能力。'}
+                {code === 'CREATE' && '数字产品、人格探索、记忆与创作工具。'}
+              </p>
+              <div class="meta">
+                <a class="repo-link" href={`/agents/directory/?category=${code}`}>在目录中查看 →</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="agents-section" aria-labelledby="hub-workflows">
+      <div class="agents-section-head">
+        <h2 id="hub-workflows"><span class="index">03</span>WORKFLOWS · 跨项目工作流</h2>
+        <p>
+          五条真实规划的工作流，全部标注前置条件与状态；首个 MVP 为 ACTIVE Weekly Intelligence。
+          <a href="/agents/workflows/">查看完整定义 →</a>
+        </p>
+      </div>
+      <ul class="agents-grid">
+        {
+          agentWorkflows.map((wf) => {
+            const badge = statusBadge[wf.status] ?? statusBadge.PENDING;
+            return (
+              <li class="agents-card">
+                <h3>{wf.name}{wf.mvp && <span class="badge badge--maturity">MVP</span>}</h3>
+                <p class="desc">{wf.description}</p>
+                <div class="meta">
+                  <span class={`badge ${badge.cls}`}>{wf.status}</span>
+                  <a class="repo-link" href="/agents/workflows/">步骤与前置条件 →</a>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="agents-section" aria-labelledby="hub-governance">
+      <div class="agents-section-head">
+        <h2 id="hub-governance"><span class="index">04</span>GOVERNANCE · 权限、架构与诚实边界</h2>
+        <p>权限、数据操作与审计由 uSkill runtime + governance 强制，不依赖模型自觉。</p>
+      </div>
+      <ul class="agents-grid">
+        <li class="agents-card">
+          <h3>Architecture<span class="zh">技术架构</span></h3>
+          <p class="desc">一个入口、一套运行时、多种专业能力：分层架构与现有代码映射。</p>
+          <div class="meta"><a class="repo-link" href="/agents/architecture/">查看架构 →</a></div>
+        </li>
+        <li class="agents-card">
+          <h3>Security<span class="zh">安全与隐私</span></h3>
+          <p class="desc">数据分级、权限矩阵与八条红线：健康数据只读、私有记忆隔离、离线不可接管。</p>
+          <div class="meta"><a class="repo-link" href="/agents/security/">查看治理 →</a></div>
+        </li>
+        <li class="agents-card">
+          <h3>Skills<span class="zh">技能资产</span></h3>
+          <p class="desc">全部注册技能的版本、运行形态、验证状态与仓库入口。</p>
+          <div class="meta"><a class="repo-link" href="/agents/skills/">查看资产 →</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="agents-footnote">
+      本页数据来自 <code>src/data/agents/registry.json</code>（唯一注册表，CI 强制 Schema 校验与版本对账），
+      核验日期 {agents[0].lastVerified}。静态门户不含任何服务端密钥；真实在线执行将由受保护的 Runtime 提供。
+      生态审计档案见 <code>github.com/zhubao315</code> 各仓文档与周报存档。
+    </footer>
+  </div>
+</BaseLayout>

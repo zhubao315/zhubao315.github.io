@@ -1,0 +1,24 @@
+---
+const path = Astro.url.pathname;
+const items = [
+  { en: 'Overview', zh: '总览', href: '/agents/' },
+  { en: 'Directory', zh: '能力目录', href: '/agents/directory/' },
+  { en: 'Workflows', zh: '工作流', href: '/agents/workflows/' },
+  { en: 'Skills', zh: '技能资产', href: '/agents/skills/' },
+  { en: 'Architecture', zh: '架构', href: '/agents/architecture/' },
+  { en: 'Security', zh: '安全治理', href: '/agents/security/' },
+];
+---
+
+<nav class="agents-subnav" aria-label="Agent Hub 分区导航">
+  {
+    items.map((item) => (
+      <a
+        href={item.href}
+        aria-current={path === item.href || (item.href !== '/agents/' && path.startsWith(item.href)) ? 'page' : undefined}
+      >
+        {item.en} · {item.zh}
+      </a>
+    ))
+  }
+</nav>

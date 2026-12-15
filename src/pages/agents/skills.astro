@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsSubnav from '../../components/AgentsSubnav.astro';
+import AgentsCopy from '../../components/AgentsCopy.astro';
+import { agents, statusBadge, repoName } from '../../data/agents';
+import '../../styles/agents.css';
+
+const title = 'Skill Registry · ZHUBAO 技能资产中心';
+const description =
+  'ZHUBAO 全部注册技能与能力资产：版本、运行形态、权限、数据敏感级、验证状态与仓库入口。安装说明以各仓 README 为准。';
+---
+
+<BaseLayout title={title} description={description} bodyClass="agents-page">
+  <div class="agents-shell">
+    <header class="agents-hero">
+      <p class="agents-kicker">04 · Skill Registry</p>
+      <h1 class="agents-title">Skills as Assets.</h1>
+      <p class="agents-sub">
+        一次性的 Prompt 是消耗品；可复用、可调用、可迭代的 Skill 才是资产。
+        下表为全部注册资产的静态清单——版本与仓库 Release 由 CI 对账，安装与使用方式以各仓 README 为准。
+      </p>
+    </header>
+
+    <AgentsSubnav />
+
+    <section class="agents-section" aria-label="技能资产清单">
+      <div class="agents-table-wrap">
+        <table class="agents-table">
+          <caption>Registered assets · 核验 {agents[0].lastVerified}</caption>
+          <thead>
+            <tr>
+              <th scope="col">资产</th>
+              <th scope="col">方向 / 领域</th>
+              <th scope="col">版本</th>
+              <th scope="col">运行形态</th>
+              <th scope="col">权限 / 敏感级</th>
+              <th scope="col">成熟度 / 状态</th>
+              <th scope="col">仓库</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              agents.map((agent) => {
+                const badge = statusBadge[agent.verificationStatus] ?? statusBadge.DOCUMENTED;
+                return (
+                  <tr>
+                    <th scope="row">
+                      {agent.name}
+                      {agent.nameZh && <span style="display:block;color:var(--muted-light);font-weight:400;text-transform:none;letter-spacing:0">{agent.nameZh}</span>}
+                    </th>
+                    <td>{agent.category} · {agent.domain}</td>
+                    <td><code>{agent.version}</code></td>
+                    <td>{agent.executionMode} · {agent.runtime}</td>
+                    <td>{agent.permissions} · {agent.dataSensitivity}</td>
+                    <td>
+                      <span class="badge badge--maturity">{agent.maturityLevel}</span>{' '}
+                      <span class={`badge ${badge.cls}`}>{badge.label}</span>
+                    </td>
+                    <td>
+                      <a class="repo-link" href={agent.repository} rel="noreferrer" target="_blank">{repoName(agent.repository)} ↗</a>
+                      <code id={`repo-${agent.id}`} style="display:block;font-size:0.7rem;color:var(--muted-light);word-break:break-all">{agent.repository}</code>
+                      <AgentsCopy targetId={`repo-${agent.id}`} label={`复制 ${repoName(agent.repository)} 仓库地址`} />
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="agents-section" aria-labelledby="skill-gates">
+      <div class="agents-section-head">
+        <h2 id="skill-gates"><span class="index">↑</span>升级门槛（凭证据，不凭感觉）</h2>
+      </div>
+      <div class="agents-table-wrap">
+        <table class="agents-table">
+          <thead>
+            <tr><th scope="col">等级</th><th scope="col">含义</th><th scope="col">验证门槛</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>L0</code></td><td>文档与知识</td><td>内容可浏览、来源可查</td></tr>
+            <tr><td><code>L1</code></td><td>可安装 Skill</td><td>结构校验 CI 通过 + 安装说明</td></tr>
+            <tr><td><code>L2</code></td><td>本地受治理执行</td><td>policy/审批/审计 + 测试覆盖 + 版本发布</td></tr>
+            <tr><td><code>L3</code></td><td>真实授权工具 + 可验证工作流</td><td>真实数据源接入 + 正常/边界/失败/权限拒绝案例</td></tr>
+            <tr><td><code>L4</code></td><td>跨 Agent 协作</td><td>独立服务 + A2A Agent Card + 委派与恢复验证</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="agents-footnote">
+      数据源 <code>src/data/agents/registry.json</code>；版本列与 GitHub Release 由 <code>agents:check</code> CI 守卫对账。
+      本页不虚构安装命令——没有真实包发布渠道的资产只提供仓库与文档入口。
+    </footer>
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+{
+  "directions": [
+    { "code": "BUILD", "label": "构建系统", "en": "Build Systems" },
+    { "code": "THINK", "label": "工程知识", "en": "Engineer Knowledge" },
+    { "code": "MEASURE", "label": "量化生活", "en": "Measure Life" },
+    { "code": "CREATE", "label": "创造作品", "en": "Create Things" }
+  ],
+  "agentLayer": {
+    "code": "AGENT",
+    "label": "智能体能力中枢",
+    "note": "AGENT 不是第五个并列分类，而是贯穿四个方向的统一发现、路由与治理层。"
+  },
+  "domains": [
+    { "id": "foundation", "label": "底座", "description": "运行时、治理与个人 Agent OS" },
+    { "id": "operations", "label": "系统运维", "description": "环境、GPU、平台诊断与 Runbook" },
+    { "id": "knowledge", "label": "知识研究", "description": "知识检索、阅读与分析" },
+    { "id": "reading", "label": "阅读", "description": "阅读闭环与知识内化" },
+    { "id": "sports-health", "label": "健康运动", "description": "恢复、训练、户外数据" },
+    { "id": "memory", "label": "人生记忆", "description": "回忆录、家庭传承" },
+    { "id": "reflection", "label": "日课修身", "description": "离线日课与习惯" },
+    { "id": "creative", "label": "创造与测评", "description": "人格、动漫与数字产品" },
+    { "id": "growth", "label": "增长工程", "description": "SEO/GEO 与发布" },
+    { "id": "archive", "label": "归档", "description": "冻结与历史研究" }
+  ],
+  "maturityLevels": [
+    { "level": "L0", "label": "文档与知识", "gate": "内容可浏览、来源可查" },
+    { "level": "L1", "label": "可安装 Skill", "gate": "结构校验 CI 通过 + 安装说明" },
+    { "level": "L2", "label": "本地受治理执行", "gate": "policy/审批/审计 + 测试覆盖 + 版本发布" },
+    { "level": "L3", "label": "真实授权工具 + 可验证工作流", "gate": "真实数据源接入 + 正常/边界/失败/权限拒绝案例" },
+    { "level": "L4", "label": "跨 Agent 协作", "gate": "独立服务 + A2A Agent Card + 委派与恢复验证" }
+  ]
+}

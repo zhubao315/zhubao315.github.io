@@ -1,0 +1,96 @@
+---
+/**
+ * Copy button following the modern-web-guidance `copy-button` pattern:
+ * Invoker Commands (`command="--copy"` + `commandfor`) with a click fallback,
+ * Async Clipboard API, and a role="status" bubble that serves as the live
+ * region for both success and failure.
+ */
+interface Props {
+  targetId: string;
+  label: string;
+}
+const { targetId, label } = Astro.props;
+---
+
+<span class="copy">
+  <button type="button" class="copy-button" command="--copy" commandfor={targetId} aria-label={label}>
+    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+    </svg>
+    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M4 12.5 9.5 18 20 6.5" />
+    </svg>
+  </button>
+  <span class="tip" role="status"></span>
+</span>
+
+<script>
+  // One shared copy implementation for every AgentsCopy instance on the page.
+  let lastMessage = '';
+  const timers = new WeakMap<Element, number>();
+
+  async function copy(button: Element, target: Element, command = '--copy') {
+    const text = target.matches('input, textarea')
+      ? (target as HTMLInputElement | HTMLTextAreaElement).value
+      : (target as HTMLElement).innerText.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, false);
+    }
+  }
+
+  function report(button: Element, ok: boolean) {
+    const tip = button.nextElementSibling as HTMLElement | null;
+    if (!tip) return;
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    let message = ok ? '已复制 Copied' : '复制失败 Copy failed';
+    if (message === lastMessage) message += '\u00A0'; // VoiceOver skips identical repeats
+    lastMessage = message;
+    tip.textContent = '';
+    void (button as HTMLElement).offsetWidth; // restart CSS transition
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(() => (tip.textContent = message));
+    timers.set(
+      button,
+      window.setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        tip.textContent = '';
+      }, 2000),
+    );
+  }
+
+  function resolve(button: Element): Element | null {
+    const id = button.getAttribute('commandfor');
+    return id ? document.getElementById(id) : null;
+  }
+
+  if ('CommandEvent' in window) {
+    // `command` events do not bubble: capture phase on document.
+    document.addEventListener(
+      'command',
+      (event: Event) => {
+        const ce = event as Event & { command?: string; source?: Element; target?: Element };
+        if (!ce.command?.startsWith('--copy') || !ce.source || !ce.target) return;
+        copy(ce.source, ce.target, ce.command);
+      },
+      true,
+    );
+  } else {
+    // Fallback for browsers without Invoker Commands: same copy() path.
+    document.addEventListener('click', (event: Event) => {
+      const target = event.target as Element;
+      if (event.defaultPrevented) return;
+      const button = target.closest?.('button[command^="--copy"]');
+      if (!button) return;
+      const resolved = resolve(button);
+      if (resolved) copy(button, resolved, button.getAttribute('command') ?? '--copy');
+    });
+  }
+</script>

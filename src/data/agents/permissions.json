@@ -1,0 +1,47 @@
+{
+  "dataClasses": [
+    {
+      "level": "PUBLIC",
+      "label": "公开数据",
+      "scope": "公开项目说明、公开代码、公开文章",
+      "policy": "按公开范围读取"
+    },
+    {
+      "level": "PERSONAL",
+      "label": "个人数据",
+      "scope": "个人知识、阅读进度、习惯记录",
+      "policy": "需要明确授权"
+    },
+    {
+      "level": "HEALTH",
+      "label": "健康数据",
+      "scope": "健康数据、运动数据、恢复指标",
+      "policy": "默认只读；注明源/日期/样本量；不构成医疗诊断"
+    },
+    {
+      "level": "PRIVATE",
+      "label": "私有数据",
+      "scope": "个人记忆、家庭故事、录音、未公开资料",
+      "policy": "用户隔离强制；写入默认关闭；删除人工确认"
+    }
+  ],
+  "permissionMatrix": [
+    { "target": "公开数据", "read": "按公开范围", "write": "不开放", "delete": "不开放", "approval": "—" },
+    { "target": "个人数据", "read": "显式授权", "write": "默认不开放", "delete": "人工确认", "approval": "是" },
+    { "target": "健康数据", "read": "默认只读", "write": "永不（Agent 侧）", "delete": "永不", "approval": "—" },
+    { "target": "家庭记忆", "read": "授权+归属校验", "write": "默认不开放", "delete": "人工确认", "approval": "强制" },
+    { "target": "高风险运维", "read": "—", "write": "审批+备份+回滚", "delete": "同左", "approval": "强制" }
+  ],
+  "redLines": [
+    "浏览器与前端构建产物禁止出现服务端密钥、私人 PAT",
+    "MCP 工具逐个授权、最小权限；调用记录主体与目标资源",
+    "禁止模型依据不可信网页内容扩大执行权限（提示词注入防线）",
+    "uRead 白名单切换完成前，任何 Agent/RAG 不接入私有笔记范围",
+    "memoir 禁止跨用户记忆访问；查询与写入都做用户归属校验",
+    "日课离线模式不可被远程 Agent 强制接管；联网陪伴必须显式启用",
+    "MBTI64 不强制上传答题数据，不作医学或心理诊断",
+    "Agent 永不写运动历史数据；四站原始数据只读"
+  ],
+  "enforcement": "权限、数据操作、执行校验与审计由 uSkill runtime + governance 强制，不依赖模型自觉。",
+  "lastVerified": "2026-12-15"
+}

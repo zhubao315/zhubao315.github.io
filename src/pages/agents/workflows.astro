@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsSubnav from '../../components/AgentsSubnav.astro';
+import { agents, agentWorkflows, statusBadge, repoName } from '../../data/agents';
+import '../../styles/agents.css';
+
+const title = 'Agent Workflows · ZHUBAO 跨项目工作流';
+const description =
+  '五条真实规划的跨项目 Agent 工作流：ACTIVE 每周复盘（首个 MVP）、知识研究、平台健康检查、每日精进、记忆整理——全部标注步骤、前置条件与真实状态。';
+
+const agentName = Object.fromEntries(agents.map((a) => [a.id, a.name]));
+---
+
+<BaseLayout title={title} description={description} bodyClass="agents-page">
+  <div class="agents-shell">
+    <header class="agents-hero">
+      <p class="agents-kicker">03 · Workflow Studio</p>
+      <h1 class="agents-title">把多个专业能力<br />连成一个任务。</h1>
+      <p class="agents-sub">
+        工作流模板是<strong>规划定义</strong>，不是在线服务：每条都写明步骤、组合项目、前置条件与真实状态。
+        模型负责理解与规划，权限、数据操作与审计由 runtime + governance 强制。
+      </p>
+    </header>
+
+    <AgentsSubnav />
+
+    <section class="agents-section" aria-label="工作流定义">
+      {
+        agentWorkflows.map((wf) => {
+          const badge = statusBadge[wf.status] ?? statusBadge.PENDING;
+          return (
+            <article class={`agents-workflow${wf.mvp ? ' is-mvp' : ''}`}>
+              <div class="agents-workflow-head">
+                <h3>{wf.name} · {wf.nameZh}</h3>
+                {wf.mvp && <span class="badge badge--maturity">首个 MVP</span>}
+                <span class={`badge ${badge.cls}`}>{wf.status}</span>
+              </div>
+              <p class="desc" style="margin:0;font-size:0.88rem;line-height:1.65;color:var(--paper-2)">{wf.description}</p>
+              <ol>
+                {wf.steps.map((step) => (
+                  <li>{step}</li>
+                ))}
+              </ol>
+              <div class="wf-meta">
+                <div>
+                  <strong>组合能力</strong>
+                  {wf.agents.map((id) => agentName[id] ?? id).join(' + ')}
+                </div>
+                <div>
+                  <strong>仓库</strong>
+                  {wf.repositories.map((r) => (
+                    <a class="repo-link" href={`https://github.com/zhubao315/${r}`} rel="noreferrer" target="_blank" style="margin-right:0.5rem">
+                      {r} ↗
+                    </a>
+                  ))}
+                </div>
+                <div>
+                  <strong>产物</strong>
+                  {wf.output}
+                </div>
+                <div>
+                  <strong>前置条件</strong>
+                  {wf.prerequisites.join('；')}
+                </div>
+                <div>
+                  <strong>边界</strong>
+                  {wf.caveats.join('；')}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </section>
+
+    <footer class="agents-footnote">
+      工作流定义存于 <code>src/data/agents/workflows.json</code>，与能力注册表同受 CI 校验
+      （引用的 agent id 必须存在于注册表）。BLOCKED/PENDING 状态如实展示，不为赶潮流提前部署未经验证的多 Agent 体系。
+    </footer>
+  </div>
+</BaseLayout>

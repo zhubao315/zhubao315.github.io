@@ -18,6 +18,8 @@ import {
 } from '../data/projects';
 import perfectmeCover from '../assets/projects/perfectme.webp';
 import healthImage from '../assets/projects/health.webp';
+import { agents, agentWorkflows } from '../data/agents';
+import '../styles/agents.css';
 
 const mbti = projects.find((p) => p.id === 'mbti64')!;
 const uskill = projects.find((p) => p.id === 'uskill')!;
@@ -173,6 +175,20 @@ const nowItems = [
           Scroll to explore
           <ArrowRight size={14} stroke-width={1.4} aria-hidden="true" />
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section agent-hub-entry" id="agent-hub" aria-labelledby="agent-hub-title">
+    <div class="shell hub-card" data-reveal>
+      <p class="agents-kicker">Agent Hub / 智能体能力中枢</p>
+      <h2 class="hub-title" id="agent-hub-title">一个入口，发现并理解 ZHUBAO 的全部 Agent 能力。</h2>
+      <p class="hub-desc">
+        技能目录、跨项目工作流、统一架构与权限治理。当前为静态能力门户——每项能力标注真实验证状态，不展示虚构运行数据。
+      </p>
+      <div class="hub-actions">
+        <a class="hub-cta" href="/agents/">进入 AGENT HUB <ArrowRight size={16} stroke-width={1.6} aria-hidden="true" /></a>
+        <span class="hub-meta">{agents.length} 项注册能力 · {agentWorkflows.length} 条工作流模板 · 核验 2026-12-15</span>
       </div>
     </div>
   </section>

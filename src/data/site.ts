@@ -27,6 +27,7 @@ export const site = {
 
 export const nav = [
   { label: '首页', en: 'HOME', href: '/' },
+  { label: '智能体', en: 'AGENTS', href: '/agents/' },
   { label: '作品', en: 'WORK', href: '/work/' },
   { label: '思考', en: 'THINK', href: '/think/' },
   { label: '书稿', en: 'BOOKS', href: '/books/' },

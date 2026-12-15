@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentsSubnav from '../../components/AgentsSubnav.astro';
+import { agents, agentCategories, statusBadge, sensitivityBadge, repoName } from '../../data/agents';
+import '../../styles/agents.css';
+
+const title = 'Agent Directory · ZHUBAO 能力目录';
+const description =
+  'ZHUBAO Agent 能力目录：按方向、领域、成熟度与验证状态过滤，每个条目展示真实能力边界、权限、数据敏感级与核验日期。';
+
+const domainLabel = Object.fromEntries(agentCategories.domains.map((d) => [d.id, d.label]));
+const domains = [...new Set(agents.map((a) => a.domain))];
+---
+
+<BaseLayout title={title} description={description} bodyClass="agents-page">
+  <div class="agents-shell">
+    <header class="agents-hero">
+      <p class="agents-kicker">02 · Agent Directory</p>
+      <h1 class="agents-title">Find the right Agent.</h1>
+      <p class="agents-sub">
+        按任务查找智能体，不用先了解项目名称。每张卡片标注真实能力边界、权限、数据敏感级与验证状态——
+        等级凭证据升级，不凭主观感觉。
+      </p>
+    </header>
+
+    <AgentsSubnav />
+
+    <section class="agents-section" aria-labelledby="dir-list">
+      <div class="agents-section-head">
+        <h2 id="dir-list"><span class="index">02</span>Agent Directory · 能力目录</h2>
+        <p>共 {agents.length} 项注册能力；过滤为纯客户端行为，数据来自静态注册表。</p>
+      </div>
+
+      <div class="agents-filters" role="search" aria-label="过滤 Agent 目录">
+        <div class="agents-filter">
+          <label for="f-category">方向 Category</label>
+          <select id="f-category" data-filter="category">
+            <option value="">全部</option>
+            {['BUILD', 'THINK', 'MEASURE', 'CREATE'].map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </div>
+        <div class="agents-filter">
+          <label for="f-domain">领域 Domain</label>
+          <select id="f-domain" data-filter="domain">
+            <option value="">全部</option>
+            {domains.map((d) => <option value={d}>{domainLabel[d] ?? d}</option>)}
+          </select>
+        </div>
+        <div class="agents-filter">
+          <label for="f-maturity">成熟度</label>
+          <select id="f-maturity" data-filter="maturity">
+            <option value="">全部</option>
+            {agentCategories.maturityLevels.map((m) => <option value={m.level}>{m.level} · {m.label}</option>)}
+          </select>
+        </div>
+        <div class="agents-filter">
+          <label for="f-status">验证状态</label>
+          <select id="f-status" data-filter="status">
+            <option value="">全部</option>
+            {['VERIFIED', 'CODE_DERIVED', 'DOCUMENTED', 'PENDING', 'BLOCKED', 'NOT_APPLICABLE'].map((s) => (
+              <option value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+        <div class="agents-filter agents-filter--reset">
+          <label aria-hidden="true">&nbsp;</label>
+          <button type="button" class="agents-reset" id="f-reset">重置</button>
+        </div>
+      </div>
+
+      <p class="agents-result-count" id="dir-count" role="status" aria-live="polite"></p>
+
+      <ul class="agents-grid" id="dir-grid">
+        {
+          agents.map((agent) => {
+            const badge = statusBadge[agent.verificationStatus] ?? statusBadge.DOCUMENTED;
+            return (
+              <li
+                class="agents-card"
+                data-category={agent.category}
+                data-domain={agent.domain}
+                data-maturity={agent.maturityLevel}
+                data-status={agent.verificationStatus}
+                data-agent-id={agent.id}
+              >
+                <h3>
+                  {agent.name}
+                  {agent.nameZh && <span class="zh">{agent.nameZh}</span>}
+                </h3>
+                <p class="desc">{agent.description}</p>
+                <p class="desc" style="font-size:0.78rem;color:var(--muted-light)">{agent.statusNote}</p>
+                <div class="meta">
+                  <span class={`badge ${badge.cls}`}>{badge.label}</span>
+                  <span class="badge badge--maturity">{agent.maturityLevel}</span>
+                  <span class={sensitivityBadge[agent.dataSensitivity] ?? 'badge'}>{agent.dataSensitivity}</span>
+                  <span class="badge">{agent.permissions}</span>
+                  {agent.version !== '—' && <span class="badge">{agent.version}</span>}
+                </div>
+                <div class="meta">
+                  <a class="repo-link" href={agent.repository} rel="noreferrer" target="_blank">
+                    {repoName(agent.repository)} ↗
+                  </a>
+                  <span class="task-agent">核验 {agent.lastVerified}</span>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p class="agents-empty" id="dir-empty" hidden>没有符合条件的能力——试试放宽过滤条件。</p>
+    </section>
+
+    <footer class="agents-footnote">
+      成熟度门槛：L0 文档知识 · L1 可安装 Skill · L2 本地受治理执行 · L3 真实授权工具+可验证工作流 · L4 跨 Agent 协作。
+      状态标签定义与升级门槛见能力矩阵（生态审计档案）。
+    </footer>
+  </div>
+
+  <script>
+    const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('[data-filter]'));
+    const grid = document.getElementById('dir-grid') as HTMLUListElement | null;
+    const cards = grid ? Array.from(grid.querySelectorAll<HTMLLIElement>('.agents-card')) : [];
+    const count = document.getElementById('dir-count');
+    const empty = document.getElementById('dir-empty');
+    const reset = document.getElementById('f-reset');
+
+    function applyFilters() {
+      const active = selects.map((s) => s.value);
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = selects.every((s) => !s.value || card.dataset[s.dataset.filter as 'category'] === s.value);
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (count) count.textContent = `显示 ${visible} / ${cards.length} 项能力`;
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    selects.forEach((s) => s.addEventListener('change', applyFilters));
+    reset?.addEventListener('click', () => {
+      selects.forEach((s) => (s.value = ''));
+      applyFilters();
+      selects[0]?.focus();
+    });
+
+    // Deep link: /agents/directory/?category=BUILD
+    const params = new URLSearchParams(window.location.search);
+    for (const s of selects) {
+      const value = params.get(s.dataset.filter ?? '');
+      if (value && Array.from(s.options).some((o) => o.value === value)) s.value = value;
+    }
+    applyFilters();
+  </script>
+</BaseLayout>
