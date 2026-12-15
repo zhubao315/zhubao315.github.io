@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "generated_at": "2026-12-15T03:28:25Z",
+    "generated_at": "2026-12-15T06:18:41Z",
     "source_hashes": {
-      "portfolio-facts.json": "2297383fd5c6",
-      "github-stats.json": "1615d0d2f1be"
+      "portfolio-facts.json": "bd9e8e110970",
+      "github-stats.json": "09186b420e2c"
     },
-    "last_verified": "2026-12-14"
+    "last_verified": "2026-12-15"
   },
   "facts": {
     "public_repos": {
@@ -51,16 +51,16 @@
       "note": "本人 68 个仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
     },
     "repos_starred": {
-      "value": 382,
+      "value": 381,
       "source": "github_api",
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "note": "GitHub 已 Star 的仓库数，来自 /user/starred 的 Link 头 last page，由 sync-github-data.mjs 自动对账。个人主页导航缓存显示 385，与获星数（stars_earned）无关，不得写成「获得 385 Stars」。"
     },
     "uskill_version": {
-      "value": "v2.1.0",
+      "value": "v2.2.0",
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "Release v2.1.0 发布于 2026-12-11；包版本单一来源 core/uskills/_version.py。"
+      "as_of": "2026-12-15",
+      "note": "Release v2.2.0 发布于 2026-12-15（Agent Registry/路由/编排/MCP 元数据）；包版本单一来源 core/uskills/_version.py。"
     },
     "health_days": {
       "value": 1054,

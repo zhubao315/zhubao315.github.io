@@ -213,7 +213,7 @@ export const projects: Project[] = [
     demoLabel: '阅读文档',
     metrics: [
       { value: '4', label: '项能力属性', note: '可驾驭 / 复用 / 调用 / 迭代' },
-      { value: 'v2.1.0', label: '当前版本', note: 'Release 发布于 2026-12-11（tag v2.1.0）' },
+      { value: 'v2.2.0', label: '当前版本', note: 'Release 发布于 2026-12-15（tag v2.2.0）' },
       { value: '317', label: '项测试', note: '2026-12-14 CI 实测全部通过' },
     ],
     caseStudy: {
@@ -267,13 +267,13 @@ export const projects: Project[] = [
         reason: '真实模型有随机性与成本；门禁应验证判分管道没有退化，而不是冒充对模型能力的背书。',
       },
     ],
-    definition: 'uSkill 是一个用于定义、校验、执行和治理 AI Agent Skills 的开源工程平台（MIT，v2.1.0）：把 SOP 转换为双层标准技能，通过受治理运行时、评测门禁与风险分级形成可追溯的能力资产。',
+    definition: 'uSkill 是一个用于定义、校验、执行和治理 AI Agent Skills 的开源工程平台（MIT，v2.2.0）：把 SOP 转换为双层标准技能，通过受治理运行时、评测门禁与风险分级形成可追溯的能力资产。',
     audience: ['AI 工程师与 Agent 开发者', '使用 Codex / Claude Code / OpenCode 的用户', '需要把团队 SOP 变成可执行能力的技术负责人'],
-    versionNote: 'v2.1.0（Release 发布于 2026-12-11，标签 v2.1.0）；包版本定义在 core/uskills/_version.py。',
+    versionNote: 'v2.2.0（Release 发布于 2026-12-15，标签 v2.2.0）；包版本定义在 core/uskills/_version.py。',
     evidenceLinks: [
       { label: 'README 与双层标准', href: 'https://github.com/zhubao315/uSkill#readme' },
       { label: '完整文档', href: 'https://zhubao315.github.io/uSkill/' },
-      { label: 'v2.1.0 tag', href: 'https://github.com/zhubao315/uSkill/releases/tag/v2.1.0' },
+      { label: 'v2.2.0 tag', href: 'https://github.com/zhubao315/uSkill/releases/tag/v2.2.0' },
     ],
     faqs: [
       {
@@ -1156,9 +1156,9 @@ export const projects: Project[] = [
     },
     definition: 'AI-Agent Master 是一个按 Agent Skills 标准封装的 AI-Agent 平台运维技能，覆盖真实环境审计、GPU 与容量评估、部署升级回滚、故障诊断与原生 Skillshub 安装。',
     audience: ['负责 AI Agent 平台运维的工程师', '需要 GPU 资源评估与容量估算的团队', '使用 OpenCode / Skillshub 的用户'],
-    versionNote: '技能版本 v2.1.0（标签 skill-v2.1.0，Release 发布于 2026-12-10）；许可证 MIT，以仓库 manifest 与 LICENSE 为准。',
+    versionNote: '技能版本 v2.2.0（标签 skill-v2.2.0，Release 发布于 2026-12-15）；许可证 MIT，以仓库 manifest 与 LICENSE 为准。',
     evidenceLinks: [
-      { label: 'Release v2.1.0', href: 'https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v2.1.0' },
+      { label: 'Release v2.2.0', href: 'https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v2.2.0' },
       { label: 'README 与验证记录', href: 'https://github.com/zhubao315/ai-agent-master#readme' },
       { label: '安装验证', href: 'https://github.com/zhubao315/ai-agent-master/blob/main/install-verification.md' },
     ],
