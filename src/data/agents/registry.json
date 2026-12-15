@@ -37,7 +37,7 @@
       "executionMode": "local",
       "maturityLevel": "L2",
       "verificationStatus": "VERIFIED",
-      "statusNote": "pytest 317 全绿、CI、Pages/工作台部署后线上读回（2026-12-11）。",
+      "statusNote": "pytest 342 全绿、ruff/mypy、覆盖率 86.7%、CI 与 Pages/工作台部署后线上读回（2026-12-15，v2.2.0 Release 含 whl+sdist）。",
       "lastVerified": "2026-12-15",
       "tests": [
         "pytest 317（MockProvider）",
@@ -54,7 +54,12 @@
       "verifiedAt": "2026-12-15",
       "verificationEvidence": "pytest 342 + ruff + coverage 86.7% + CI success (90870f1) + Release v2.2.0=Latest (whl+sdist)",
       "versionSource": "core/uskills/_version.py",
-      "version": "2.2.0"
+      "version": "2.2.0",
+      "sourceStatus": "VERIFIED",
+      "localExecutionStatus": "VERIFIED",
+      "runtimeStatus": "VERIFIED",
+      "remoteAvailability": "PENDING",
+      "permissionStatus": "VERIFIED"
     },
     {
       "id": "ai-infrastructure",
@@ -267,14 +272,14 @@
       "releaseVersion": "v1.2.0",
       "verifiedVersion": "—",
       "verifiedAt": "",
-      "verificationEvidence": "",
+      "verificationEvidence": "Release v1.2.0（2026-10-22）+ tests/Python Agent Skill CI success（2026-12-15 实查）",
       "version": "v1.2.0"
     },
     {
       "id": "active-life-insight",
       "name": "Active Life Insight",
       "nameZh": "运动健康洞察",
-      "description": "健康、跑步、骑行、徒步四站数据与 active-watch 治理中枢：巡检、配额账本、品牌一致性、新鲜度监测。Agent 分析工具建设中。",
+      "description": "健康、跑步、骑行、徒步四站数据与 active-watch 治理中枢：巡检、配额账本、品牌一致性、新鲜度监测。10 个只读 Agent 工具与 uSkill WorkflowRunner 桥接已本地实测。",
       "category": "MEASURE",
       "domain": "sports-health",
       "capabilities": [
@@ -282,7 +287,8 @@
         "每日可用性巡检",
         "COROS 配额账本",
         "数据新鲜度监测",
-        "趋势分析（建设中）"
+        "10 个只读 Agent 工具",
+        "uSkill WorkflowRunner 桥接（本地实测）"
       ],
       "inputs": [
         "时间窗口",
@@ -294,7 +300,7 @@
       ],
       "repository": "https://github.com/zhubao315/active-watch",
       "documentation": "https://github.com/zhubao315/active-watch#readme",
-      "runtime": "数据站 Pages + 巡检 CI（Agent 只读工具 PENDING）",
+      "runtime": "数据站 Pages + 巡检 CI + uSkill WorkflowRunner 本地执行",
       "requiredDependencies": [
         "COROS 数据授权",
         "只读数据接口"
@@ -302,12 +308,14 @@
       "permissions": "readonly",
       "dataSensitivity": "HEALTH",
       "executionMode": "static",
-      "maturityLevel": "L1",
+      "maturityLevel": "L3",
       "verificationStatus": "PENDING",
-      "statusNote": "巡检/同步 VERIFIED（v2.0.0 四站）；Agent 只读工具与 Weekly Intelligence 工作流 PENDING（进化 Round 4）。健康数据默认只读，不构成医疗诊断。",
+      "statusNote": "本地能力 VERIFIED：v2.2.1 十个只读工具 + 统一返回信封 + uSkill 工作流桥接（4 步工作流本地实测完成，自然语言路由接真实 TaskRouter）。远程 Gateway 与 Hub 任务入口 PENDING（Round 2 PROMPT 02/03）。健康数据默认只读，不构成医疗诊断。",
       "lastVerified": "2026-12-15",
       "tests": [
-        "四站 CI + 巡检"
+        "npm test 58（含工作流契约测试）",
+        "active-watch CI + refresh-daily",
+        "uSkill 桥接 4 步工作流本地实测（v2.2.1 记录）"
       ],
       "workflows": [
         "active-weekly-intelligence"
@@ -316,9 +324,14 @@
       "releaseVersion": "v2.2.1",
       "verifiedVersion": "2.2.1",
       "verifiedAt": "2026-12-15",
-      "verificationEvidence": "npm test 58 + CI (e4606f1) + refresh-daily 修复；Release v2.2.1 随本轮打 tag",
+      "verificationEvidence": "npm test 58 + CI (e4606f1) + refresh-daily 修复实测；Release v2.2.1（tools/uskill-bridge.py + WorkflowRunner 4 步实测记录）",
       "versionSource": "VERSION",
-      "version": "2.2.1"
+      "version": "2.2.1",
+      "sourceStatus": "VERIFIED",
+      "localExecutionStatus": "VERIFIED",
+      "runtimeStatus": "VERIFIED",
+      "remoteAvailability": "PENDING",
+      "permissionStatus": "VERIFIED"
     },
     {
       "id": "knowledge-agent",
@@ -348,7 +361,7 @@
       "executionMode": "static",
       "maturityLevel": "L0",
       "verificationStatus": "DOCUMENTED",
-      "statusNote": "自动抓取已停用（2026-11-28），现行人工整理→PR→strict 门禁；GitHub 描述修正排在进化 Round 5。检索接口 PENDING。",
+      "statusNote": "人工整理 + PR 门禁 + MkDocs strict；每周限定路径 Vault 同步（仅读 02-BUILD/23-uWise，2026-12-14 success 实测）；v2.0.0 Release 已发布。「每日自动抓取」已停用，README 顶部残留说明修复中（Round 2 PROMPT 04）。检索接口 PENDING。",
       "lastVerified": "2026-12-15",
       "tests": [
         "MkDocs strict + pytest CI"
@@ -361,7 +374,12 @@
       "verifiedVersion": "—",
       "verifiedAt": "",
       "verificationEvidence": "",
-      "version": "—"
+      "version": "—",
+      "sourceStatus": "VERIFIED",
+      "localExecutionStatus": "NOT_APPLICABLE",
+      "runtimeStatus": "NOT_APPLICABLE",
+      "remoteAvailability": "PENDING",
+      "permissionStatus": "VERIFIED"
     },
     {
       "id": "reading-companion",
@@ -393,10 +411,12 @@
       "executionMode": "static",
       "maturityLevel": "L1",
       "verificationStatus": "DOCUMENTED",
-      "statusNote": "⚠️ 发布策略当前为 allow_all_legacy（全量公开 1595 篇正文）；接入 Agent 检索前必须先切白名单（进化 Round 5 首位）。私有笔记默认不可被检索。",
+      "statusNote": "2026-12-15 用户二次确认：全量公开（allow_all_legacy）为长期正式决策而非待办（B/C 预案存档于该仓 docs/audit/PUBLISH-POLICY-DECISION.md，不切换）。公开笔记 1760 篇（PUBLIC 1409 / BOOK_CONTENT 180 / APPROVED 10 / PRIVATE 启发式 118 / REVIEW 启发式 43）。Agent 仅可访问已发布公开数据，不接整个私人 Vault；保留敏感信息扫描与 BOOK_CONTENT 版权检查。",
       "lastVerified": "2026-12-15",
       "tests": [
-        "README 徽章 226 passed（未本地复跑，Round 5 核实）"
+        "vitest 242 passed + 12 skipped（无合约环境跳过，254 total）",
+        "Playwright E2E 65/65（booklists-art 数据驱动规格）",
+        "质量门禁 + Pages 部署 CI 双绿（2026-12-15）"
       ],
       "workflows": [
         "personal-knowledge-research"
@@ -405,9 +425,14 @@
       "releaseVersion": "—",
       "verifiedVersion": "0.35.0",
       "verifiedAt": "2026-12-15",
-      "verificationEvidence": "vitest 253 用例 + typecheck/lint + CI 双绿 (a03d4a7)；无 GitHub Release（Pages 部署制）",
+      "verificationEvidence": "2026-12-15 质量门禁+Deploy success（e8eba8e）；vitest 242+12skipped/254；E2E 65/65；PUBLICATION_INVENTORY 1760 篇逐条清单（b6b47e3）",
       "versionSource": "package.json",
-      "version": "0.35.0"
+      "version": "0.35.0",
+      "sourceStatus": "VERIFIED",
+      "localExecutionStatus": "VERIFIED",
+      "runtimeStatus": "NOT_APPLICABLE",
+      "remoteAvailability": "PENDING",
+      "permissionStatus": "VERIFIED"
     },
     {
       "id": "private-memory",
@@ -453,7 +478,12 @@
       "verifiedVersion": "1.1.0",
       "verifiedAt": "2026-12-15",
       "verificationEvidence": "本地 pytest 38 passed 复跑（R5）；AI/ASR 默认 Mock，生产未落地",
-      "version": "1.1.0"
+      "version": "1.1.0",
+      "sourceStatus": "CODE_DERIVED",
+      "localExecutionStatus": "PARTIAL",
+      "runtimeStatus": "PENDING",
+      "remoteAvailability": "PENDING",
+      "permissionStatus": "PENDING"
     },
     {
       "id": "daily-reflection",
@@ -496,7 +526,7 @@
       "releaseVersion": "v3.0.0",
       "verifiedVersion": "—",
       "verifiedAt": "",
-      "verificationEvidence": "",
+      "verificationEvidence": "Release v3.0.0 + quality/pages build and deployment CI success（2026-12-15 实查）+ 全离线声明 README+APK 校验和公示",
       "version": "v3.0.0"
     },
     {

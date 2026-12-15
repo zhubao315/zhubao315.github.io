@@ -6,8 +6,17 @@
       "nameZh": "运动健康每周智能复盘",
       "mvp": true,
       "description": "首个 MVP 跨项目工作流：读取近 7/28 天健康与运动数据，质量检查后输出有证据的周报并可归档。",
-      "agents": ["active-life-insight", "uskill-workbench"],
-      "repositories": ["health", "running", "cycling", "hiking", "active-watch"],
+      "agents": [
+        "active-life-insight",
+        "uskill-workbench"
+      ],
+      "repositories": [
+        "health",
+        "running",
+        "cycling",
+        "hiking",
+        "active-watch"
+      ],
       "steps": [
         "数据采集：近 7 天与近 28 天健康、跑步、骑行、徒步数据",
         "数据质量检查：缺失日期、重复活动、单位、统计口径、最新数据时间",
@@ -16,9 +25,17 @@
         "长期归档：经确认后保存报告，形成可比较的历史档案"
       ],
       "output": "健康趋势、训练报告、变化说明（含来源/日期/样本量/质量说明）",
-      "prerequisites": ["四站只读数据契约（进化 Round 4）", "uSkill 工作流编排（Round 3）"],
+      "prerequisites": [
+        "远程 Gateway（PENDING，Round 2 PROMPT 02/03）",
+        "归档路径与用户授权确认（PENDING）"
+      ],
       "status": "PENDING",
-      "caveats": ["健康数据默认只读", "区分相关性与因果性", "不构成医疗诊断"]
+      "caveats": [
+        "健康数据默认只读",
+        "区分相关性与因果性",
+        "不构成医疗诊断"
+      ],
+      "statusNote": "本地 uSkill WorkflowRunner 执行已完成（active-watch v2.2.1，4 步工作流实测）；在线入口与长期归档待建设。完成后才更新 Registry 为可远程调用。"
     },
     {
       "id": "personal-knowledge-research",
@@ -26,18 +43,32 @@
       "nameZh": "个人知识研究",
       "mvp": false,
       "description": "跨 uWise 知识库与 uRead 阅读档案的研究工作流：观点、论据、疑问与跨书关联，产出可溯源报告。",
-      "agents": ["knowledge-agent", "reading-companion", "kb-engineering"],
-      "repositories": ["uWise", "uRead"],
+      "agents": [
+        "knowledge-agent",
+        "reading-companion",
+        "kb-engineering"
+      ],
+      "repositories": [
+        "uWise",
+        "uRead"
+      ],
       "steps": [
         "检索 uWise 已核验知识条目",
-        "检索 uRead 白名单公开笔记与卡片",
+        "检索 uRead 用户确认公开的笔记与卡片",
         "综合整理：观点、论据、疑问、跨来源关联",
         "产出研究报告并附原始来源回链"
       ],
       "output": "研究报告、原始来源、知识卡片",
-      "prerequisites": ["uRead 白名单发布切换（Round 5 首位，当前 allow_all_legacy）", "知识检索接口（PENDING）"],
+      "prerequisites": [
+        "uWise 检索接口（PENDING，Round 2 PROMPT 04）",
+        "Gateway 授权通道（PENDING，Round 2 PROMPT 02）"
+      ],
       "status": "BLOCKED",
-      "caveats": ["私有笔记默认不可被检索", "已公开内容无法保证撤回"]
+      "caveats": [
+        "仅访问用户确认公开的 uRead 内容（2026-12-15 全开为长期正式决策），不接整个私人 Vault",
+        "uRead 内部不承诺 AI 摘要/RAG",
+        "已公开内容无法保证撤回"
+      ]
     },
     {
       "id": "ai-platform-health-check",
@@ -45,8 +76,14 @@
       "nameZh": "AI 平台健康检查",
       "mvp": false,
       "description": "uSkill + ai-agent-master 组合：环境报告、GPU 容量建议与运维风险清单。",
-      "agents": ["uskill-workbench", "ai-infrastructure"],
-      "repositories": ["uSkill", "ai-agent-master"],
+      "agents": [
+        "uskill-workbench",
+        "ai-infrastructure"
+      ],
+      "repositories": [
+        "uSkill",
+        "ai-agent-master"
+      ],
       "steps": [
         "基础设施发现与环境盘点",
         "GPU 容量与模型服务评估",
@@ -54,9 +91,14 @@
         "输出环境报告与运维风险"
       ],
       "output": "环境报告、GPU 容量建议、运维风险",
-      "prerequisites": ["模型上游可达性恢复（当前 BLOCKED）"],
+      "prerequisites": [
+        "模型上游可达性恢复（当前 BLOCKED）"
+      ],
       "status": "BLOCKED",
-      "caveats": ["写操作需授权、备份与回滚方案", "结构测试 PASS ≠ 真实任务成功"]
+      "caveats": [
+        "写操作需授权、备份与回滚方案",
+        "结构测试 PASS ≠ 真实任务成功"
+      ]
     },
     {
       "id": "daily-growth-plan",
@@ -64,8 +106,14 @@
       "nameZh": "每日精进计划",
       "mvp": false,
       "description": "拙诚日课 + uWise：目标、日课、复盘与阶段总结。日课保持离线优先。",
-      "agents": ["daily-reflection", "knowledge-agent"],
-      "repositories": ["zhuocheng-terminal", "uWise"],
+      "agents": [
+        "daily-reflection",
+        "knowledge-agent"
+      ],
+      "repositories": [
+        "zhuocheng-terminal",
+        "uWise"
+      ],
       "steps": [
         "读取本地日课与习惯记录（离线）",
         "关联 uWise 知识条目",
@@ -73,9 +121,15 @@
         "用户确认后归档"
       ],
       "output": "目标、日课、复盘与阶段总结",
-      "prerequisites": ["日课联网陪伴模式显式启用（当前未实现）", "数据传输边界声明"],
+      "prerequisites": [
+        "日课联网陪伴模式显式启用（当前未实现）",
+        "数据传输边界声明"
+      ],
       "status": "PENDING",
-      "caveats": ["离线模式不可被远程接管", "离开本地前必须告知传输内容"]
+      "caveats": [
+        "离线模式不可被远程接管",
+        "离开本地前必须告知传输内容"
+      ]
     },
     {
       "id": "life-memory-organizing",
@@ -83,8 +137,12 @@
       "nameZh": "人生记忆整理",
       "mvp": false,
       "description": "Memoir + 图片资料：时间线、访谈记录、故事与回忆录。隐私最高级。",
-      "agents": ["private-memory"],
-      "repositories": ["memoir"],
+      "agents": [
+        "private-memory"
+      ],
+      "repositories": [
+        "memoir"
+      ],
       "steps": [
         "记忆素材采集（用户授权）",
         "人物、时间、地点关联",
@@ -92,9 +150,16 @@
         "回忆录章节生成（用户确认）"
       ],
       "output": "时间线、访谈记录、故事与回忆录",
-      "prerequisites": ["真实 AI/ASR 接通或明确 Mock 标注（当前默认诚实 Mock）", "用户隔离与归属校验"],
+      "prerequisites": [
+        "真实 AI/ASR 接通或明确 Mock 标注（当前默认诚实 Mock）",
+        "用户隔离与归属校验"
+      ],
       "status": "PENDING",
-      "caveats": ["原始记录不可覆盖", "禁止跨用户记忆访问", "落地页 ≠ 完整后端服务"]
+      "caveats": [
+        "原始记录不可覆盖",
+        "禁止跨用户记忆访问",
+        "落地页 ≠ 完整后端服务"
+      ]
     }
   ]
 }

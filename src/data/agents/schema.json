@@ -181,6 +181,21 @@
         "verificationEvidence": {
           "type": "string"
         },
+        "sourceStatus": {
+          "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "PARTIAL", "PENDING", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE", "—"]
+        },
+        "localExecutionStatus": {
+          "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "PARTIAL", "PENDING", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE", "—"]
+        },
+        "runtimeStatus": {
+          "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "PARTIAL", "PENDING", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE", "—"]
+        },
+        "remoteAvailability": {
+          "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "PARTIAL", "PENDING", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE", "—"]
+        },
+        "permissionStatus": {
+          "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "PARTIAL", "PENDING", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE", "—"]
+        },
         "versionSource": {
           "type": "string"
         },

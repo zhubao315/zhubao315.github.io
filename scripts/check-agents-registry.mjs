@@ -120,6 +120,41 @@ const hubHtml = await fs.readFile(path.join(ROOT, 'dist/agents/index.html'), 'ut
 expect('agents.hub_no_fake_runtime', hubHtml.includes('未接入') || hubHtml.includes('PENDING') || hubHtml.includes('静态'),
   'Agent Hub 首页必须明示当前为静态门户/Runtime 未接入');
 
+// ---- Registry V3 guards (Round 2 PROMPT 01, 2026-12-15) ----
+// 1) 用户确认的长期决策不得被自动脚本回退（uRead 全开终局，2026-12-15 两次确认）
+const rc = agents.find((a) => a.id === 'reading-companion');
+if (rc) {
+  const note = rc.statusNote ?? '';
+  const noRevert = !note.includes('待切换') && !note.includes('必须先切白名单') && !note.includes('切换前');
+  const hasDecision = note.includes('长期正式决策') || note.includes('终局');
+  expect('agents.user_decision_guard.uRead', noRevert && hasDecision,
+    'reading-companion 必须如实记录全量为长期正式决策，不得回退为「白名单待切换」口径');
+}
+for (const wf of workflows) {
+  const stalePre = (wf.prerequisites ?? []).filter((p) => p.includes('白名单'));
+  expect(`agents.no_stale_whitelist_prereq.${wf.id}`, stalePre.length === 0,
+    `prerequisite 引用已作废的白名单切换: ${stalePre.join('; ')}`);
+}
+// 2) BLOCKED/PENDING 必须给出原因（statusNote 足够具体）
+for (const a of agents) {
+  if (['BLOCKED', 'PENDING'].includes(a.verificationStatus)) {
+    expect(`agents.blocked_has_reason.${a.id}`, (a.statusNote ?? '').length >= 20,
+      'BLOCKED/PENDING 状态的 statusNote 过短，必须说明原因');
+  }
+  // 3) VERIFIED 必须有对应测试或运行证据
+  if (a.verificationStatus === 'VERIFIED') {
+    expect(`agents.verified_has_evidence.${a.id}`,
+      Boolean((a.verificationEvidence ?? '').trim()) || (a.tests ?? []).length > 0,
+      'VERIFIED 状态必须有 verificationEvidence 或 tests 记录');
+  }
+  // 4) 过期核验提醒（WARN，不阻断：提醒人工复验）
+  const ageDays = a.lastVerified ? Math.floor((Date.now() - Date.parse(a.lastVerified)) / 86400000) : NaN;
+  if (!Number.isNaN(ageDays) && ageDays > 14) {
+    console.warn(`WARN agents.stale_verification.${a.id} — lastVerified ${a.lastVerified} 已 ${ageDays} 天，请复验`);
+  }
+}
+
+
 for (const check of checks) {
   console.log(`${check.ok ? 'PASS' : 'FAIL'} ${check.name}${check.ok ? '' : ` — ${check.detail}`}`);
 }
