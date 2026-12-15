@@ -57,6 +57,21 @@ test.describe('Agent Hub (R2)', () => {
     await expect(page.locator('#dir-count')).toContainText('4 / 14');
   });
 
+  test('directory search filters text and shareable URL state (U1)', async ({ page }) => {
+    await page.goto('/agents/directory/');
+    await page.fill('#f-search', '跑步');
+    await expect(page.locator('#dir-count')).toContainText('1 / 14');
+    await expect.poll(() => page.url()).toContain('q=');
+    // Shared link restores state on load.
+    await page.goto(page.url());
+    await expect(page.locator('#f-search')).toHaveValue('跑步');
+    await expect(page.locator('#dir-count')).toContainText('1 / 14');
+    // Reset clears both search and URL.
+    await page.click('#f-reset');
+    await expect(page.locator('#dir-count')).toContainText('14 / 14');
+    expect(page.url()).not.toContain('q=');
+  });
+
   test('honesty: hub states static portal, no fake runtime claims', async ({ page }) => {
     await page.goto('/agents/');
     await expect(page.locator('.agents-banner')).toContainText('静态能力门户');

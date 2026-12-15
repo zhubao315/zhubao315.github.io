@@ -4,6 +4,10 @@
 
 ## 2026-12-15
 
+### 易用性迭代 U1（Agent Hub）
+- 目录页新增全文搜索（名称/能力/描述，120ms 去抖）；过滤与搜索状态写入 URL query（`?category=…&q=…`），过滤结果链接可直接分享，加载时自动恢复；重置同时清空 URL。
+- 新增 e2e：搜索过滤 + 分享链接状态恢复 + 重置清 URL（106/106 通过）。
+
 ### Agent Hub（生态进化 R2）
 - 新增 `/agents/` 一级入口与 6 个页面：总览、目录（客户端过滤+深链）、工作流、技能资产、架构、安全治理；主导航与页脚新增 AGENTS。
 - 新增统一注册表 `src/data/agents/`（registry/schema/categories/workflows/permissions + 类型封装），14 项注册能力、5 条工作流模板，全部标注真实验证状态（VERIFIED/BLOCKED/PENDING 等审计标签）。

@@ -33,6 +33,10 @@ const domains = [...new Set(agents.map((a) => a.domain))];
 
       <div class="agents-filters" role="search" aria-label="过滤 Agent 目录">
         <div class="agents-filter">
+          <label for="f-search">搜索 Search</label>
+          <input id="f-search" type="search" data-filter="q" placeholder="名称 / 能力 / 描述…" autocomplete="off" />
+        </div>
+        <div class="agents-filter">
           <label for="f-category">方向 Category</label>
           <select id="f-category" data-filter="category">
             <option value="">全部</option>
@@ -117,38 +121,68 @@ const domains = [...new Set(agents.map((a) => a.domain))];
   </div>
 
   <script>
-    const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('[data-filter]'));
+    const controls = Array.from(
+      document.querySelectorAll<HTMLSelectElement & HTMLInputElement>('[data-filter]'),
+    );
     const grid = document.getElementById('dir-grid') as HTMLUListElement | null;
     const cards = grid ? Array.from(grid.querySelectorAll<HTMLLIElement>('.agents-card')) : [];
     const count = document.getElementById('dir-count');
     const empty = document.getElementById('dir-empty');
     const reset = document.getElementById('f-reset');
 
-    function applyFilters() {
-      const active = selects.map((s) => s.value);
+    // Precomputed lowercase haystack per card for full-text search (U1).
+    const haystacks = cards.map((card) => (card.textContent ?? '').toLowerCase());
+
+    function applyFilters({ syncUrl = true }: { syncUrl?: boolean } = {}) {
+      const values = new Map(controls.map((c) => [c.dataset.filter ?? '', c.value.trim()]));
+      const q = (values.get('q') ?? '').toLowerCase();
       let visible = 0;
-      cards.forEach((card) => {
-        const match = selects.every((s) => !s.value || card.dataset[s.dataset.filter as 'category'] === s.value);
+      cards.forEach((card, i) => {
+        const matchSelects = controls
+          .filter((c) => c.dataset.filter !== 'q')
+          .every((c) => !c.value || card.dataset[c.dataset.filter as 'category'] === c.value);
+        const matchText = !q || haystacks[i].includes(q);
+        const match = matchSelects && matchText;
         card.hidden = !match;
         if (match) visible += 1;
       });
       if (count) count.textContent = `显示 ${visible} / ${cards.length} 项能力`;
       if (empty) empty.hidden = visible !== 0;
+      if (syncUrl) {
+        // Shareable state: filters + search live in the URL (U1).
+        const params = new URLSearchParams();
+        for (const [key, value] of values) if (value) params.set(key, value);
+        const query = params.toString();
+        const url = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+        history.replaceState(null, '', url);
+      }
     }
 
-    selects.forEach((s) => s.addEventListener('change', applyFilters));
+    let debounce = 0;
+    controls.forEach((c) =>
+      c.addEventListener(c.tagName === 'INPUT' ? 'input' : 'change', () => {
+        if (c.tagName === 'INPUT') {
+          clearTimeout(debounce);
+          debounce = window.setTimeout(() => applyFilters(), 120);
+        } else {
+          applyFilters();
+        }
+      }),
+    );
     reset?.addEventListener('click', () => {
-      selects.forEach((s) => (s.value = ''));
+      controls.forEach((c) => (c.value = ''));
       applyFilters();
-      selects[0]?.focus();
+      controls[0]?.focus();
     });
 
-    // Deep link: /agents/directory/?category=BUILD
+    // Deep link: /agents/directory/?category=BUILD&q=跑步
     const params = new URLSearchParams(window.location.search);
-    for (const s of selects) {
-      const value = params.get(s.dataset.filter ?? '');
-      if (value && Array.from(s.options).some((o) => o.value === value)) s.value = value;
+    for (const c of controls) {
+      const value = params.get(c.dataset.filter ?? '');
+      if (!value) continue;
+      if (c instanceof HTMLSelectElement && !Array.from(c.options).some((o) => o.value === value)) continue;
+      c.value = value;
     }
-    applyFilters();
+    applyFilters({ syncUrl: false });
   </script>
 </BaseLayout>
