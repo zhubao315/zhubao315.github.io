@@ -78,6 +78,6 @@ AI 在这儿其实干两件事：
 这套方法不是零散技巧，是一整本书。《AI 时代，如何真正学会》共 13 章，全部铺在这条主线上：从"学过的幻觉"讲起，把输入、编码、提取、迁移、调用、反馈拆成六环，每一环配一个 AI 用法和一道防退化闸门；第 7 章是双向费曼主章，最后落到 90 天重建学习闭环的路线图。
 
 - 免费在线阅读：[https://zhubao315.github.io/uRead/books/reader.html?id=dd24f66b8e72](https://zhubao315.github.io/uRead/books/reader.html?id=dd24f66b8e72)
-- 公众号原文（「离别之音」）：[从单向输出到双向费曼：AI时代真正学会的人，都在做这件反直觉的事](https://mp.weixin.qq.com/s/__PENDING_WEIXIN_LINK__)
+- 公众号原文（「离别之音」）：[从单向输出到双向费曼：AI时代真正学会的人，都在做这件反直觉的事](https://mp.weixin.qq.com/s/lCnjZiRq7VoMrf1GkKo-Og)
 
 如果你也有一堆"看过"的东西，却说不清自己真正会什么，这本书是写给你的。
