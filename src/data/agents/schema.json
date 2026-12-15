@@ -2,50 +2,191 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "ZHUBAO Agent Registry",
   "type": "object",
-  "required": ["agents"],
+  "required": [
+    "agents"
+  ],
   "properties": {
     "agents": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/definitions/agent" }
+      "items": {
+        "$ref": "#/definitions/agent"
+      }
     }
   },
   "definitions": {
     "agent": {
       "type": "object",
       "required": [
-        "id", "name", "description", "category", "domain", "capabilities",
-        "repository", "runtime", "permissions", "dataSensitivity",
-        "executionMode", "maturityLevel", "verificationStatus", "statusNote",
-        "version", "lastVerified", "workflows"
+        "id",
+        "name",
+        "description",
+        "category",
+        "domain",
+        "capabilities",
+        "repository",
+        "runtime",
+        "permissions",
+        "dataSensitivity",
+        "executionMode",
+        "maturityLevel",
+        "verificationStatus",
+        "statusNote",
+        "version",
+        "lastVerified",
+        "workflows"
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-        "name": { "type": "string", "minLength": 1 },
-        "nameZh": { "type": "string" },
-        "description": { "type": "string", "minLength": 8 },
-        "category": { "enum": ["BUILD", "THINK", "MEASURE", "CREATE"] },
-        "domain": { "type": "string", "minLength": 1 },
-        "capabilities": { "type": "array", "items": { "type": "string" } },
-        "inputs": { "type": "array", "items": { "type": "string" } },
-        "outputs": { "type": "array", "items": { "type": "string" } },
-        "repository": { "type": "string", "pattern": "^https://github.com/zhubao315/" },
-        "documentation": { "type": "string" },
-        "runtime": { "type": "string", "minLength": 1 },
-        "requiredDependencies": { "type": "array", "items": { "type": "string" } },
-        "permissions": { "enum": ["readonly", "governed", "private-isolated", "offline", "local-only"] },
-        "dataSensitivity": { "enum": ["PUBLIC", "PERSONAL", "HEALTH", "PRIVATE"] },
-        "executionMode": { "enum": ["skill", "static", "local", "app"] },
-        "maturityLevel": { "enum": ["L0", "L1", "L2", "L3", "L4"] },
-        "verificationStatus": {
-          "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "ASSUMED", "PENDING", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE"]
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
         },
-        "statusNote": { "type": "string", "minLength": 4 },
-        "version": { "type": "string" },
-        "lastVerified": { "type": "string", "pattern": "^20\\d{2}-\\d{2}-\\d{2}$" },
-        "tests": { "type": "array", "items": { "type": "string" } },
-        "workflows": { "type": "array", "items": { "type": "string" } }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nameZh": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 8
+        },
+        "category": {
+          "enum": [
+            "BUILD",
+            "THINK",
+            "MEASURE",
+            "CREATE"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^https://github.com/zhubao315/"
+        },
+        "documentation": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiredDependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "permissions": {
+          "enum": [
+            "readonly",
+            "governed",
+            "private-isolated",
+            "offline",
+            "local-only"
+          ]
+        },
+        "dataSensitivity": {
+          "enum": [
+            "PUBLIC",
+            "PERSONAL",
+            "HEALTH",
+            "PRIVATE"
+          ]
+        },
+        "executionMode": {
+          "enum": [
+            "skill",
+            "static",
+            "local",
+            "app"
+          ]
+        },
+        "maturityLevel": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "verificationStatus": {
+          "enum": [
+            "VERIFIED",
+            "CODE_DERIVED",
+            "DOCUMENTED",
+            "ASSUMED",
+            "PENDING",
+            "BLOCKED",
+            "NOT_TESTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "statusNote": {
+          "type": "string",
+          "minLength": 4
+        },
+        "version": {
+          "type": "string"
+        },
+        "lastVerified": {
+          "type": "string",
+          "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workflows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "releaseVersion": {
+          "type": "string"
+        },
+        "verifiedVersion": {
+          "type": "string"
+        },
+        "verifiedAt": {
+          "type": "string"
+        },
+        "verificationEvidence": {
+          "type": "string"
+        },
+        "versionSource": {
+          "type": "string"
+        },
+        "packageVersion": {
+          "type": "string"
+        }
       }
     }
   }

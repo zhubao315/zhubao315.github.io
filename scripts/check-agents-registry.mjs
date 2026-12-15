@@ -68,7 +68,12 @@ const agents = registry.agents ?? [];
 const ids = agents.map((a) => a.id);
 expect('agents.unique_ids', new Set(ids).size === ids.length, `duplicate ids: ${ids.filter((id, i) => ids.indexOf(id) !== i).join(', ') || 'none'}`);
 
-// repository + version reconciliation against the GitHub sync snapshot
+// repository + three-field version reconciliation against the GitHub sync
+// snapshot (acceptance round 2): packageVersion = source, releaseVersion =
+// published Release, verifiedVersion = tested. Rules:
+//  - a live Release must be reflected in releaseVersion (no silent skips
+//    when the registry says "—" while GitHub has a Release);
+//  - a claimed verifiedVersion needs verifiedAt + verificationEvidence.
 const repos = await readJson('src/data/generated/repositories.json');
 const repoByName = new Map(repos.map((r) => [r.name, r]));
 for (const agent of agents) {
@@ -76,8 +81,16 @@ for (const agent of agents) {
   const repo = repoByName.get(name);
   expect(`agents.repo_exists.${agent.id}`, Boolean(repo), `${agent.repository} → ${name ?? '?'}`);
   if (repo?.latest_release) {
-    expect(`agents.version_match.${agent.id}`, agent.version === repo.latest_release,
-      `registry version "${agent.version}" ≠ latest_release "${repo.latest_release}"`);
+    const rel = agent.releaseVersion ?? '—';
+    expect(`agents.release_match.${agent.id}`, rel === repo.latest_release,
+      `releaseVersion "${rel}" ≠ live latest_release "${repo.latest_release}" (run sync:github or update registry)`);
+  }
+  if (agent.verifiedVersion && agent.verifiedVersion !== '—') {
+    expect(`agents.verified_evidence.${agent.id}`,
+      Boolean(agent.verifiedAt) && Boolean(agent.verificationEvidence),
+      'verifiedVersion claimed without verifiedAt/verificationEvidence');
+    expect(`agents.verified_at.${agent.id}`, /^\d{4}-\d{2}-\d{2}$/.test(agent.verifiedAt ?? ''),
+      `verifiedAt "${agent.verifiedAt}" is not ISO YYYY-MM-DD`);
   }
 }
 

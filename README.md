@@ -4,7 +4,7 @@ Source for **[zhubao315.github.io](https://zhubao315.github.io)** — a working 
 
 The site is a static Astro build: warm editorial design, bilingual content, verified project facts, no third-party runtime scripts, and a compatibility layer for the 2022 Hexo URLs.
 
-**Content snapshot:** 2026-11-26  
+**Content snapshot:** 2026-12-15  
 **Production:** deployed via GitHub Actions on push to `main` (see `.github/workflows/deploy.yml`)  
 **Stack:** Astro 7 · TypeScript · native CSS · Playwright · GitHub Pages
 

@@ -323,6 +323,57 @@ async function readJson(file) {
   catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
 
+// Registry version reconciliation (acceptance round 2): the Agent Registry's
+// packageVersion/releaseVersion must FOLLOW the real repos — never live as a
+// hand-maintained copy. versionSource names the single source file in each
+// repo (e.g. core/uskills/_version.py); releaseVersion follows the live
+// Release (a repo without a Release honestly stays "—"). In --check mode the
+// drift is reported, not written.
+function parseVersion(file, content) {
+  if (file.endsWith('.json')) {
+    try { return JSON.parse(content).version ?? null; } catch { return null; }
+  }
+  const m = content.match(/__version__\s*=\s*["']([^"']+)["']/) ?? content.match(/^(\d+\.\d+\.\d+)\s*$/m);
+  return m ? m[1] : null;
+}
+
+async function reconcileRegistryVersions(reposOut) {
+  const regPath = 'src/data/agents/registry.json';
+  const reg = await readJson(regPath);
+  if (!reg) { console.warn('[sync] registry.json not found; skipping version reconciliation'); return; }
+  const agents = reg.agents ?? [];
+  const repoByName = new Map(reposOut.map((r) => [r.name, r]));
+  const changes = [];
+  for (const agent of agents) {
+    const name = (agent.repository || '').replace('https://github.com/zhubao315/', '');
+    const repo = repoByName.get(name);
+    if (!repo) continue;
+    const liveRelease = repo.latest_release ?? '—';
+    if (agent.releaseVersion !== liveRelease) {
+      changes.push(`${agent.id}: releaseVersion ${agent.releaseVersion} → ${liveRelease} (live Release)`);
+      agent.releaseVersion = liveRelease;
+    }
+    if (agent.versionSource) {
+      try {
+        const file = await githubGet(`/repos/zhubao315/${name}/contents/${agent.versionSource}?ref=${encodeURIComponent(repo.default_branch || 'main')}`);
+        const actual = parseVersion(agent.versionSource, Buffer.from(file.content ?? '', 'base64').toString('utf8'));
+        if (actual && agent.packageVersion !== actual) {
+          changes.push(`${agent.id}: packageVersion ${agent.packageVersion} → ${actual} (${agent.versionSource})`);
+          agent.packageVersion = actual;
+        }
+      } catch (err) {
+        console.warn(`[sync] registry ${agent.id}: versionSource probe failed (${err.message}); keeping current value`);
+      }
+    }
+    agent.version = agent.packageVersion ?? agent.version;
+  }
+  if (!changes.length) { console.log('[sync] registry versions reconciled (no drift)'); return; }
+  for (const c of changes) console.warn(`[sync] registry drift — ${c}`);
+  if (checkMode) { console.error('[sync] registry version drift in --check mode; run a real sync or fix the registry'); return; }
+  await fs.writeFile(regPath, JSON.stringify(reg, null, 2), 'utf8');
+  console.warn('[sync] registry.json updated from live sources; run `npm run agents:check` then commit');
+}
+
 function applyOverrides(entries, overrides) {
   const byRepo = overrides?.repos || overrides || {};
   const used = new Set();
@@ -410,6 +461,8 @@ async function main() {
     large_files: r.large_files, pages_config: r.pages_config, latest_release: r.latest_release,
     workflow_count: r.workflow_count, last_run: r.last_run,
   }));
+
+  await reconcileRegistryVersions(reposOut);
 
   const [oldRepos, oldStats, oldPages, reposStarred] = await Promise.all([
     readJson(FILES.repos), readJson(FILES.stats), readJson(FILES.pages), fetchReposStarred(),

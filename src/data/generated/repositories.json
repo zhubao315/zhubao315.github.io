@@ -18,17 +18,17 @@
     ],
     "created_at": "2026-11-13T10:07:31Z",
     "updated_at": "2026-12-08T11:49:21Z",
-    "pushed_at": "2026-12-13T07:57:56Z",
-    "size_kb": 31166,
+    "pushed_at": "2026-12-15T06:11:08Z",
+    "size_kb": 31194,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 182,
+    "file_count": 191,
     "languages": {
-      "JavaScript": 122791,
+      "JavaScript": 165425,
       "Python": 72503,
       "CSS": 24127,
       "HTML": 14765,
@@ -38,19 +38,19 @@
     "top_languages": [
       {
         "name": "JavaScript",
-        "pct": 48
+        "pct": 56
       },
       {
         "name": "Python",
-        "pct": 28
+        "pct": 24
       },
       {
         "name": "CSS",
-        "pct": 9
+        "pct": 8
       },
       {
         "name": "HTML",
-        "pct": 6
+        "pct": 5
       }
     ],
     "has_readme": true,
@@ -66,12 +66,12 @@
     ],
     "large_files": [],
     "pages_config": null,
-    "latest_release": "v2.0.0",
+    "latest_release": "v2.2.1",
     "workflow_count": 4,
     "last_run": {
       "status": "completed",
-      "conclusion": "failure",
-      "date": "2026-12-13T21:26:13Z"
+      "conclusion": "success",
+      "date": "2026-12-15T06:09:19Z"
     }
   },
   {
@@ -152,18 +152,22 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "claude-skill",
+      "personal-digital-estate"
+    ],
     "created_at": "2026-11-24T03:00:07Z",
-    "updated_at": "2026-11-24T03:02:10Z",
-    "pushed_at": "2026-12-10T04:50:52Z",
-    "size_kb": 422,
+    "updated_at": "2026-12-15T04:16:10Z",
+    "pushed_at": "2026-12-15T03:31:29Z",
+    "size_kb": 476,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 191,
+    "file_count": 193,
     "languages": {
       "Python": 254452,
       "JavaScript": 3046,
@@ -194,12 +198,12 @@
     ],
     "large_files": [],
     "pages_config": null,
-    "latest_release": "skill-v2.1.0",
+    "latest_release": "skill-v2.2.0",
     "workflow_count": 2,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-10T04:50:55Z"
+      "date": "2026-12-15T03:31:31Z"
     }
   },
   {
@@ -761,7 +765,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-13T15:08:51Z"
+      "date": "2026-12-14T16:29:24Z"
     }
   },
   {
@@ -1211,9 +1215,13 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "claude-skill",
+      "personal-digital-estate"
+    ],
     "created_at": "2026-11-24T03:00:12Z",
-    "updated_at": "2026-11-24T03:02:13Z",
+    "updated_at": "2026-12-15T04:16:12Z",
     "pushed_at": "2026-12-07T07:40:44Z",
     "size_kb": 232,
     "stars": 0,
@@ -1454,19 +1462,23 @@
     "language": "Python",
     "fork": false,
     "parent": null,
-    "license": null,
-    "topics": [],
+    "license": "MIT",
+    "topics": [
+      "agent",
+      "growth",
+      "personal-digital-estate"
+    ],
     "created_at": "2026-11-26T11:54:03Z",
-    "updated_at": "2026-11-26T11:58:25Z",
-    "pushed_at": "2026-11-30T02:40:34Z",
-    "size_kb": 105,
+    "updated_at": "2026-12-15T04:16:17Z",
+    "pushed_at": "2026-12-15T02:57:42Z",
+    "size_kb": 107,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 62,
+    "file_count": 64,
     "languages": {
       "Python": 70963
     },
@@ -1477,8 +1489,8 @@
       }
     ],
     "has_readme": true,
-    "has_license_file": false,
-    "has_changelog": false,
+    "has_license_file": true,
+    "has_changelog": true,
     "has_tests": true,
     "has_docs": false,
     "workflow_files": [
@@ -1491,7 +1503,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-30T02:40:36Z"
+      "date": "2026-12-15T02:57:44Z"
     }
   },
   {
@@ -2098,18 +2110,22 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "docker",
+      "personal-digital-estate"
+    ],
     "created_at": "2026-04-21T01:53:41Z",
-    "updated_at": "2026-04-21T09:01:32Z",
-    "pushed_at": "2026-11-27T02:07:25Z",
-    "size_kb": 39,
+    "updated_at": "2026-12-15T04:16:20Z",
+    "pushed_at": "2026-12-15T02:57:56Z",
+    "size_kb": 40,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 14,
+    "file_count": 15,
     "languages": {
       "Dockerfile": 6905,
       "HTML": 5470,
@@ -2136,7 +2152,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [
@@ -2149,7 +2165,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-27T02:07:27Z"
+      "date": "2026-12-15T02:57:59Z"
     }
   },
   {
@@ -2666,9 +2682,13 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "infrastructure",
+      "personal-digital-estate"
+    ],
     "created_at": "2026-11-19T02:05:05Z",
-    "updated_at": "2026-12-08T08:54:26Z",
+    "updated_at": "2026-12-15T04:16:16Z",
     "pushed_at": "2026-11-25T02:09:10Z",
     "size_kb": 86,
     "stars": 1,
@@ -2717,25 +2737,23 @@
     "parent": null,
     "license": "MIT",
     "topics": [
-      "agent-skills",
-      "ai-agent",
-      "python",
-      "skills-framework",
-      "standardization"
+      "agent",
+      "developer-tool",
+      "personal-digital-estate"
     ],
     "created_at": "2026-03-24T10:43:58Z",
-    "updated_at": "2026-11-25T01:29:51Z",
-    "pushed_at": "2026-12-11T09:28:47Z",
-    "size_kb": 10637,
+    "updated_at": "2026-12-15T04:16:06Z",
+    "pushed_at": "2026-12-15T03:59:36Z",
+    "size_kb": 10731,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 1935,
+    "file_count": 1941,
     "languages": {
-      "Python": 488852,
+      "Python": 526828,
       "TypeScript": 90267,
       "CSS": 27985,
       "JavaScript": 11510,
@@ -2745,7 +2763,7 @@
     "top_languages": [
       {
         "name": "Python",
-        "pct": 78
+        "pct": 80
       },
       {
         "name": "TypeScript",
@@ -2773,12 +2791,12 @@
     ],
     "large_files": [],
     "pages_config": null,
-    "latest_release": "v2.1.0",
+    "latest_release": "v2.2.0",
     "workflow_count": 4,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-11T09:29:58Z"
+      "date": "2026-12-15T04:00:52Z"
     }
   },
   {
@@ -2787,48 +2805,46 @@
     "description": "ZHUBAO 个人数字品牌门户与公开仓库目录",
     "homepage": "https://zhubao315.github.io/",
     "default_branch": "main",
-    "language": "CSS",
+    "language": "Astro",
     "fork": false,
     "parent": null,
     "license": "MIT",
     "topics": [
+      "agent",
       "astro",
-      "digital-garden",
-      "personal-brand",
-      "portfolio",
-      "zhubao"
+      "personal-digital-estate"
     ],
     "created_at": "2022-02-11T03:16:21Z",
-    "updated_at": "2026-11-25T01:29:46Z",
-    "pushed_at": "2026-12-11T07:38:32Z",
-    "size_kb": 37920,
+    "updated_at": "2026-12-15T04:35:50Z",
+    "pushed_at": "2026-12-15T06:03:53Z",
+    "size_kb": 38068,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "BUILD",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 628,
+    "file_count": 647,
     "languages": {
-      "CSS": 209982,
-      "Astro": 190919,
-      "TypeScript": 152963,
-      "JavaScript": 129114,
+      "Astro": 231879,
+      "CSS": 226217,
+      "TypeScript": 159890,
+      "JavaScript": 138124,
       "Python": 111436,
       "HTML": 53
     },
     "top_languages": [
       {
+        "name": "Astro",
+        "pct": 27
+      },
+      {
         "name": "CSS",
         "pct": 26
       },
       {
-        "name": "Astro",
-        "pct": 24
-      },
-      {
         "name": "TypeScript",
-        "pct": 19
+        "pct": 18
       },
       {
         "name": "JavaScript",
@@ -2842,16 +2858,17 @@
     "has_docs": true,
     "workflow_files": [
       ".github/workflows/deploy.yml",
-      ".github/workflows/external-links.yml"
+      ".github/workflows/external-links.yml",
+      ".github/workflows/sync-data.yml"
     ],
     "large_files": [],
     "pages_config": null,
     "latest_release": null,
-    "workflow_count": 3,
+    "workflow_count": 4,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-11T07:38:35Z"
+      "date": "2026-12-15T06:03:55Z"
     }
   },
   {
@@ -2939,10 +2956,14 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "static-site"
+    ],
     "created_at": "2026-07-03T10:08:33Z",
-    "updated_at": "2026-07-03T10:24:56Z",
-    "pushed_at": "2026-11-28T10:04:47Z",
+    "updated_at": "2026-12-15T04:16:36Z",
+    "pushed_at": "2026-12-15T02:57:37Z",
     "size_kb": 8,
     "stars": 0,
     "forks": 0,
@@ -2950,7 +2971,7 @@
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 3,
+    "file_count": 4,
     "languages": {
       "HTML": 22066
     },
@@ -2962,7 +2983,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -2987,25 +3008,21 @@
     "parent": null,
     "license": "MIT",
     "topics": [
-      "e-life",
-      "knowledge-management",
-      "methodology",
-      "obsidian",
-      "personal-knowledge-management",
-      "pkm",
-      "second-brain"
+      "agent",
+      "personal-digital-estate",
+      "static-site"
     ],
     "created_at": "2026-06-04T03:35:52Z",
-    "updated_at": "2026-06-08T08:55:22Z",
-    "pushed_at": "2026-11-28T09:57:57Z",
-    "size_kb": 72,
+    "updated_at": "2026-12-15T04:16:31Z",
+    "pushed_at": "2026-12-15T02:57:39Z",
+    "size_kb": 73,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 6,
+    "file_count": 7,
     "languages": {
       "HTML": 39966
     },
@@ -3017,7 +3034,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -3028,7 +3045,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-28T09:57:58Z"
+      "date": "2026-12-15T02:57:41Z"
     }
   },
   {
@@ -3041,10 +3058,14 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "static-site"
+    ],
     "created_at": "2026-07-03T10:29:27Z",
-    "updated_at": "2026-07-03T10:29:50Z",
-    "pushed_at": "2026-11-28T09:58:03Z",
+    "updated_at": "2026-12-15T04:16:29Z",
+    "pushed_at": "2026-12-15T02:57:44Z",
     "size_kb": 8,
     "stars": 0,
     "forks": 0,
@@ -3052,7 +3073,7 @@
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 3,
+    "file_count": 4,
     "languages": {
       "HTML": 23576
     },
@@ -3064,7 +3085,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -3075,7 +3096,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-28T09:58:05Z"
+      "date": "2026-12-15T02:57:46Z"
     }
   },
   {
@@ -3104,7 +3125,7 @@
     ],
     "created_at": "2026-10-13T06:10:36Z",
     "updated_at": "2026-10-21T17:04:36Z",
-    "pushed_at": "2026-12-02T12:26:55Z",
+    "pushed_at": "2026-12-15T02:57:49Z",
     "size_kb": 3178,
     "stars": 0,
     "forks": 0,
@@ -3112,7 +3133,7 @@
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 45,
+    "file_count": 46,
     "languages": {
       "Python": 193111
     },
@@ -3124,7 +3145,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": true,
     "has_docs": false,
     "workflow_files": [
@@ -3137,7 +3158,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "failure",
-      "date": "2026-12-02T12:26:58Z"
+      "date": "2026-12-15T02:57:52Z"
     }
   },
   {
@@ -3287,18 +3308,22 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "static-site"
+    ],
     "created_at": "2026-06-04T06:00:15Z",
-    "updated_at": "2026-06-08T09:00:55Z",
-    "pushed_at": "2026-11-28T09:58:15Z",
-    "size_kb": 3384,
+    "updated_at": "2026-12-15T04:16:27Z",
+    "pushed_at": "2026-12-15T02:57:59Z",
+    "size_kb": 3385,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 29,
+    "file_count": 30,
     "languages": {
       "HTML": 41465
     },
@@ -3310,7 +3335,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [
@@ -3323,7 +3348,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-28T09:58:17Z"
+      "date": "2026-12-15T02:58:02Z"
     }
   },
   {
@@ -3336,10 +3361,14 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "static-site"
+    ],
     "created_at": "2026-04-17T11:51:02Z",
-    "updated_at": "2026-04-20T03:42:44Z",
-    "pushed_at": "2026-11-28T09:58:21Z",
+    "updated_at": "2026-12-15T04:16:34Z",
+    "pushed_at": "2026-12-15T02:58:01Z",
     "size_kb": 192,
     "stars": 0,
     "forks": 0,
@@ -3347,7 +3376,7 @@
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 30,
+    "file_count": 31,
     "languages": {
       "HTML": 300518
     },
@@ -3359,7 +3388,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -3370,7 +3399,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-28T09:58:22Z"
+      "date": "2026-12-15T02:58:03Z"
     }
   },
   {
@@ -3383,23 +3412,27 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "prompt"
+    ],
     "created_at": "2025-08-04T07:21:13Z",
-    "updated_at": "2025-08-11T08:28:45Z",
-    "pushed_at": "2026-11-27T02:07:53Z",
-    "size_kb": 3,
+    "updated_at": "2026-12-15T04:16:21Z",
+    "pushed_at": "2026-12-15T02:58:04Z",
+    "size_kb": 4,
     "stars": 0,
     "forks": 0,
     "has_pages": false,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "EXPERIMENT",
-    "file_count": 3,
+    "file_count": 4,
     "languages": {},
     "top_languages": [],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -3435,20 +3468,20 @@
     ],
     "created_at": "2026-03-25T02:43:26Z",
     "updated_at": "2026-11-25T09:31:32Z",
-    "pushed_at": "2026-12-11T17:56:35Z",
-    "size_kb": 506564,
+    "pushed_at": "2026-12-15T04:15:48Z",
+    "size_kb": 506787,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 6477,
+    "file_count": 6480,
     "languages": {
       "Python": 1434108,
       "HTML": 799182,
-      "TypeScript": 638893,
-      "JavaScript": 590523,
+      "TypeScript": 646455,
+      "JavaScript": 597025,
       "SCSS": 434685,
       "CSS": 39826,
       "Shell": 848,
@@ -3486,7 +3519,7 @@
     "large_files": [
       {
         "path": "book-library/books/《AI时代，如何真正学会》-朱宝.epub",
-        "size": 12518217
+        "size": 12522639
       },
       {
         "path": "book-library/books/《千分之一的你：从16型到64型》.epub",
@@ -3503,7 +3536,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-13T15:47:38Z"
+      "date": "2026-12-15T04:15:50Z"
     }
   },
   {
@@ -3516,10 +3549,14 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "repository"
+    ],
     "created_at": "2026-04-01T06:50:49Z",
-    "updated_at": "2026-04-03T09:49:05Z",
-    "pushed_at": "2026-11-27T02:07:56Z",
+    "updated_at": "2026-12-15T04:16:23Z",
+    "pushed_at": "2026-12-15T02:58:06Z",
     "size_kb": 83,
     "stars": 0,
     "forks": 0,
@@ -3527,7 +3564,7 @@
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "EXPERIMENT",
-    "file_count": 8,
+    "file_count": 9,
     "languages": {
       "HTML": 195066
     },
@@ -3539,7 +3576,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -3550,13 +3587,13 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-27T02:07:58Z"
+      "date": "2026-12-15T02:58:08Z"
     }
   },
   {
     "name": "uWise",
     "full_name": "zhubao315/uWise",
-    "description": "AI 驱动的领域知识百科：以四大核心身份与 Area → Project → Task 框架组织知识，MkDocs + Material 构建，GitHub Actions 每日自动更新。",
+    "description": "AI 驱动的领域知识百科：以四大核心身份与 Area → Project → Task 框架组织知识，MkDocs + Material 构建。原每日自动抓取工作流已停用（2026-11-28，历史运行失败且未配置密钥），内容更新为手动。",
     "homepage": "https://zhubao315.github.io/uWise/",
     "default_branch": "main",
     "language": "Python",
@@ -3573,16 +3610,16 @@
       "pkm"
     ],
     "created_at": "2026-02-27T02:42:14Z",
-    "updated_at": "2026-12-11T05:50:39Z",
-    "pushed_at": "2026-12-07T14:17:06Z",
-    "size_kb": 6125,
+    "updated_at": "2026-12-15T04:09:11Z",
+    "pushed_at": "2026-12-15T02:58:08Z",
+    "size_kb": 6130,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "EXPERIMENT",
-    "file_count": 1984,
+    "file_count": 1985,
     "languages": {
       "Python": 66474
     },
@@ -3594,7 +3631,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": true,
     "has_docs": true,
     "workflow_files": [
@@ -3611,7 +3648,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-07T15:57:21Z"
+      "date": "2026-12-15T02:58:11Z"
     }
   },
   {
@@ -3635,8 +3672,8 @@
     ],
     "created_at": "2022-11-13T07:43:32Z",
     "updated_at": "2026-11-12T09:33:28Z",
-    "pushed_at": "2026-11-28T10:02:39Z",
-    "size_kb": 307,
+    "pushed_at": "2026-12-15T03:34:42Z",
+    "size_kb": 311,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -3671,9 +3708,9 @@
     "latest_release": null,
     "workflow_count": 2,
     "last_run": {
-      "status": "completed",
-      "conclusion": "success",
-      "date": "2026-11-28T10:02:40Z"
+      "status": "queued",
+      "conclusion": null,
+      "date": "2026-12-15T06:11:51Z"
     }
   },
   {
@@ -3696,15 +3733,15 @@
     ],
     "created_at": "2026-10-26T01:50:30Z",
     "updated_at": "2026-12-08T13:37:53Z",
-    "pushed_at": "2026-12-13T08:03:18Z",
-    "size_kb": 203224,
+    "pushed_at": "2026-12-14T08:39:15Z",
+    "size_kb": 174826,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 10457,
+    "file_count": 10459,
     "languages": {
       "TypeScript": 380573,
       "Python": 341732,
@@ -3750,7 +3787,7 @@
       },
       {
         "path": "src/static/activities.json",
-        "size": 20362761
+        "size": 20367385
       }
     ],
     "pages_config": null,
@@ -3759,7 +3796,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-13T07:56:56Z"
+      "date": "2026-12-14T08:34:02Z"
     }
   },
   {
@@ -3783,9 +3820,9 @@
       "sqlite"
     ],
     "created_at": "2026-10-26T03:43:32Z",
-    "updated_at": "2026-12-09T03:09:27Z",
-    "pushed_at": "2026-12-13T08:31:34Z",
-    "size_kb": 33529,
+    "updated_at": "2026-12-14T22:45:47Z",
+    "pushed_at": "2026-12-14T09:06:12Z",
+    "size_kb": 35073,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -3834,8 +3871,8 @@
     "workflow_count": 5,
     "last_run": {
       "status": "completed",
-      "conclusion": "success",
-      "date": "2026-12-13T08:30:36Z"
+      "conclusion": "failure",
+      "date": "2026-12-14T09:05:54Z"
     }
   },
   {
@@ -3858,8 +3895,8 @@
     ],
     "created_at": "2026-10-26T01:50:34Z",
     "updated_at": "2026-11-12T02:44:42Z",
-    "pushed_at": "2026-12-09T02:46:54Z",
-    "size_kb": 20946,
+    "pushed_at": "2026-12-14T03:47:24Z",
+    "size_kb": 20953,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -3911,7 +3948,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-09T02:48:18Z"
+      "date": "2026-12-14T08:43:48Z"
     }
   },
   {
@@ -3924,18 +3961,22 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "personal-digital-estate",
+      "static-site"
+    ],
     "created_at": "2026-09-14T06:47:54Z",
-    "updated_at": "2026-09-14T06:48:18Z",
-    "pushed_at": "2026-11-28T09:59:13Z",
-    "size_kb": 12,
+    "updated_at": "2026-12-15T04:16:32Z",
+    "pushed_at": "2026-12-15T02:57:46Z",
+    "size_kb": 13,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 3,
+    "file_count": 4,
     "languages": {
       "HTML": 41503
     },
@@ -3947,7 +3988,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -3958,7 +3999,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-28T09:59:15Z"
+      "date": "2026-12-15T02:57:48Z"
     }
   },
   {
@@ -3981,8 +4022,8 @@
     ],
     "created_at": "2022-06-16T02:41:23Z",
     "updated_at": "2026-11-23T10:02:37Z",
-    "pushed_at": "2026-12-13T07:23:35Z",
-    "size_kb": 392758,
+    "pushed_at": "2026-12-14T07:27:17Z",
+    "size_kb": 385543,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -4035,7 +4076,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-13T07:31:21Z"
+      "date": "2026-12-14T19:51:09Z"
     }
   },
   {
@@ -4048,10 +4089,14 @@
     "fork": false,
     "parent": null,
     "license": "MIT",
-    "topics": [],
+    "topics": [
+      "agent",
+      "claude-skill",
+      "personal-digital-estate"
+    ],
     "created_at": "2026-10-30T03:05:59Z",
-    "updated_at": "2026-10-30T03:06:16Z",
-    "pushed_at": "2026-11-25T02:08:56Z",
+    "updated_at": "2026-12-15T04:16:14Z",
+    "pushed_at": "2026-12-15T02:57:35Z",
     "size_kb": 48,
     "stars": 0,
     "forks": 0,
@@ -4059,7 +4104,7 @@
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 22,
+    "file_count": 23,
     "languages": {
       "Python": 22308,
       "JavaScript": 6248
@@ -4076,7 +4121,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [
@@ -4089,7 +4134,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-25T02:09:26Z"
+      "date": "2026-12-15T02:57:37Z"
     }
   },
   {
@@ -4111,15 +4156,15 @@
     ],
     "created_at": "2026-11-02T11:47:52Z",
     "updated_at": "2026-11-25T01:29:47Z",
-    "pushed_at": "2026-12-03T08:47:59Z",
-    "size_kb": 729138,
+    "pushed_at": "2026-12-15T02:57:51Z",
+    "size_kb": 729140,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 917,
+    "file_count": 918,
     "languages": {
       "TypeScript": 752669,
       "JavaScript": 483322,
@@ -4147,7 +4192,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": true,
     "has_docs": true,
     "workflow_files": [
@@ -4166,7 +4211,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-03T08:48:02Z"
+      "date": "2026-12-15T02:57:54Z"
     }
   },
   {
@@ -4251,32 +4296,21 @@
     "parent": null,
     "license": "MIT",
     "topics": [
-      "2d-animation",
-      "ace-step",
-      "anime",
-      "chinese",
-      "ffmpeg",
-      "github-pages",
-      "kdenlive",
-      "micro-animation",
-      "opentoonz",
-      "psychological",
-      "qwen",
-      "self-discrepancy",
-      "student-project",
-      "tts"
+      "agent",
+      "personal-digital-estate",
+      "static-site"
     ],
     "created_at": "2026-10-10T12:46:22Z",
-    "updated_at": "2026-10-10T13:10:24Z",
-    "pushed_at": "2026-11-28T10:02:14Z",
-    "size_kb": 1091167,
+    "updated_at": "2026-12-15T04:16:39Z",
+    "pushed_at": "2026-12-15T02:57:54Z",
+    "size_kb": 1091168,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 261,
+    "file_count": 262,
     "languages": {
       "Python": 168575,
       "HTML": 64856
@@ -4293,7 +4327,7 @@
     ],
     "has_readme": true,
     "has_license_file": true,
-    "has_changelog": false,
+    "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
     "workflow_files": [],
@@ -4337,7 +4371,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-11-28T10:02:16Z"
+      "date": "2026-12-15T02:57:56Z"
     }
   }
 ]

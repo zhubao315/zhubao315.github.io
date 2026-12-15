@@ -4,6 +4,13 @@
 
 ## 2026-12-15
 
+### 版本治理三字段（验收整改轮 PROMPT 3）
+- Agent Registry 弃用单一 `version` 字段，改为 `packageVersion`（源码）/ `releaseVersion`（正式 Release）/ `verifiedVersion` + `verifiedAt` + `verificationEvidence`（实测证据）；`versionSource` 声明版本单源文件。修复漂移：uSkill 2.1.0→2.2.0、ai-agent-master skill-v2.1.0→skill-v2.2.0、uRead 0.34.5→0.35.0、active-watch 2.0.0→2.2.1（Release 已发布）。
+- `sync-github-data.mjs` 新增 registry 版本对账：packageVersion 跟随 versionSource 真实文件、releaseVersion 跟随线上 Release（无 Release 如实为「—」）；--check 模式只报告不写。本轮实测「no drift」。
+- `check-agents-registry.mjs` 新增 10 项守卫（release_match × N / verified_evidence / verified_at ISO 格式），共 59 项全过。
+- `npm run sync:github` 全量刷新：68 公开仓（29 原创/39 Fork，API 实测）。
+- Profile README 对账 61→68 仓 + Agent Hub 入口 + 月度自动 stats 同步 job（profile 仓 `eb1de8e`）；主站内容快照 2026-11-26→2026-12-15。
+
 ### 场景层接入（生态使用轮 O2）
 - /agents/workflows/ 新增「立即试用 · 10 个场景」命令卡区：10 条真实可复制命令（active-watch Agent API + 场景运行器），复用 AgentsCopy 组件；e2e 106/106、agents:check 49/49。
 
