@@ -82,7 +82,8 @@ body.agents-page main {
 }
 
 /* ---- honesty banner ---- */
-.agents-banner {
+.agents-banner,
+.agents-gateway-banner {
   display: flex;
   gap: 0.75rem;
   align-items: flex-start;
@@ -96,7 +97,12 @@ body.agents-page main {
   color: var(--paper-2);
 }
 
-.agents-banner strong { color: var(--gold); font-family: var(--ag-mono); font-size: 0.75rem; letter-spacing: 0.12em; }
+.agents-banner strong,
+.agents-gateway-banner strong { color: var(--gold); font-family: var(--ag-mono); font-size: 0.75rem; letter-spacing: 0.12em; }
+
+.agents-gateway-banner { border-left-color: var(--ag-line); }
+.agents-gateway-banner[data-state="connected"] { border-left-color: #2e7d32; }
+.agents-gateway-banner[data-state="failed"] { border-left-color: #b3261e; }
 
 /* ---- stats strip ---- */
 .agents-stats {
