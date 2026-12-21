@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   issues: write # 失败时开/更新唯一一张 issue
+  actions: write # 数据提交后主动触发 deploy.yml（GITHUB_TOKEN 的推送不会触发工作流）
 
 # 不取消进行中的同步；同一时间只允许一个同步运行。
 concurrency:
@@ -46,16 +47,27 @@ jobs:
         run: npm run sync:github
 
       - name: Commit drift
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --quiet -- src/data/generated/; then
             echo "[sync-data] no drift; nothing to commit"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git add src/data/generated/
             git commit -m "chore(data): auto-sync GitHub stats"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so the
+      # data commit would otherwise wait for the next human push to be published.
+      - name: Trigger Pages deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main --repo "${{ github.repository }}"
 
       - name: Report failure
         if: failure()
