@@ -39,20 +39,24 @@ const title = `${book.title} · 自著书稿 | 朱宝 ZHUBAO`;
 ---
 
 <BaseLayout title={title} description={`${book.subtitle}。${book.summary}`}>
-  <section class="books-hero">
+  <section class="page-hero">
     <div class="shell">
       <nav class="breadcrumb" aria-label="面包屑">
         <a href="/">首页</a><span class="sep">/</span>
         <a href="/books/">书稿</a><span class="sep">/</span>
         <span>{book.title}</span>
       </nav>
-      <p class="repos-kicker">{book.directionIndex} / {book.direction} · {book.directionLabel}</p>
-      <h1>{book.title}</h1>
-      <p class="books-lede">{book.subtitle}</p>
-      <div class="books-meta">
-        <div><strong>{book.status}</strong><span>书稿状态</span></div>
-        <div><strong>{book.lastVerified}</strong><span>事实核验</span></div>
-        <div><strong>{book.facts.length}</strong><span>公开口径</span></div>
+      <div class="page-hero-title">
+        <h1>{book.title}</h1>
+        <span class="page-hero-index">{book.directionIndex} / {book.direction}</span>
+      </div>
+      <div class="page-hero-grid">
+        <p class="page-hero-intro">{book.subtitle} · {book.directionLabel}</p>
+        <div class="page-hero-meta" role="group" aria-label="书稿核验">
+          <div class="hero-fact"><strong>{book.status}</strong><span>书稿状态</span></div>
+          <div class="hero-fact"><strong>{book.lastVerified}</strong><span>事实核验</span></div>
+          <div class="hero-fact"><strong>{book.facts.length}</strong><span>公开口径</span></div>
+        </div>
       </div>
     </div>
   </section>
