@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T07:28:31Z",
+  "generated_at": "2026-12-21T08:09:05Z",
   "last_verified": "2026-12-21",
   "public_repos": 69,
   "original": 30,
@@ -27,7 +27,8 @@
   "stars_earned": 3,
   "repos_starred": 381,
   "repos_starred_as_of": "2026-12-15",
-  "repos_starred_public": null,
+  "repos_starred_public": 380,
+  "repos_starred_public_as_of": "2026-12-21",
   "repoCount": 69,
   "nonForkCount": 30,
   "forkCount": 39,
