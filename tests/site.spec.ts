@@ -122,20 +122,20 @@ test.describe('responsive QA widths', () => {
 });
 
 test.describe('homepage', () => {
-  test('shows exactly six featured projects with varied treatments', async ({ page }) => {
+  test('shows exactly seven featured projects with varied treatments', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
     const pieces = page.locator('.featured-piece');
-    await expect(pieces).toHaveCount(6);
+    await expect(pieces).toHaveCount(7);
 
     const text = await pieces.allTextContents();
     const combined = text.join('\n');
-    for (const name of ['MBTI64', 'uSkill', 'Knowledge Base Engineering', 'Investment Discipline', 'Quantified Life', 'Perfect Me']) {
+    for (const name of ['MBTI64', 'uSkill', 'Knowledge Base Engineering', 'Investment Discipline', 'Quantified Life', 'Perfect Me', 'uWine']) {
       expect(combined).toContain(name);
     }
 
     await expect(page.locator('.featured-piece--perfect')).toHaveCount(1);
-    await expect(page.locator('.featured-piece--reverse')).toHaveCount(2);
+    await expect(page.locator('.featured-piece--reverse')).toHaveCount(3);
   });
 
   test('loads all produced images', async ({ page }) => {
