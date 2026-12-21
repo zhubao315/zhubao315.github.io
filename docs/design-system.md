@@ -7,7 +7,7 @@
 
 ## 1. Concept
 
-The visual system is an **editorial technical archive** organised by a four-direction brand structure. Warm paper, deep navy, oversized statements, numbered sections, monospaced evidence labels, and deliberate asymmetry remain the foundation. V2.0 adds **Z-Grid**: one geometric mark, four direction marks, four semantic accents, and a page-level template for HOME, WORK, THINK, EXPLORE and ABOUT.
+The visual system is an **editorial technical archive** organised by a four-direction brand structure. An arctic-white editorial field on a midnight-navy canvas, oversized statements, numbered sections, monospaced evidence labels, and deliberate asymmetry remain the foundation. V2.0 adds **Z-Grid**: one geometric mark, four direction marks, four semantic accents, and a page-level template for HOME, WORK, THINK, EXPLORE and ABOUT.
 
 Three rules shape every page:
 
@@ -32,17 +32,19 @@ The full palette, semantic mapping and contrast table live in `docs/brand-color-
 
 | Token | Value | Role |
 |---|---|---|
-| `--paper` | `#F7F3EA` | Default warm canvas |
-| `--paper-2` | `#EFE8DA` | Alternate paper band |
-| `--paper-3` | `#E7DDCC` | Borders, quiet fills, offset shadow |
+| `--paper` | `#F7FAFF` | Default light canvas (Arctic White) |
+| `--paper-2` | `#EEF2F7` | Alternate panel (Cool Gray) |
+| `--paper-3` | `#D9E1EC` | Borders, quiet fills |
 | `--navy` | `#0B1D33` | Primary dark field, headings |
-| `--navy-2` | `#07111E` | Deep film/footer field |
-| `--navy-3` | `#122842` | Raised dark surface |
-| `--ink` | `#111827` | Primary body text |
-| `--muted` | `#5A697D` | Secondary text on paper |
+| `--navy-2` | `#07111F` | Deep film/footer field (= `--canvas`) |
+| `--navy-3` | `#13263D` | Raised dark surface |
+| `--ink` | `#101828` | Primary body text |
+| `--muted` | `#667085` | Secondary text on paper |
 | `--muted-light` | `#94A3B8` | Secondary text on navy |
 | `--gold` | `#FBBF24` | Signal accent, links on dark |
-| `--gold-deep` | `#8A6100` | Small gold text on paper |
+| `--gold-deep` | `#1D4ED8` | Small accent text on paper |
+
+> Runtime values in `src/styles/global.css` are authoritative; this table is a mirror. The warm-paper palette (`#F7F3EA` and derivatives) was retired in the Midnight Signal redesign and must not be reintroduced.
 
 ### Direction tokens
 
@@ -50,8 +52,8 @@ The full palette, semantic mapping and contrast table live in `docs/brand-color-
 |---|---|---|---|
 | BUILD | `--build` | `#38BDF8` | AI, Agent, Skills, architecture, infrastructure |
 | THINK | `--think` | `#FBBF24` | Knowledge, investment, psychology, research |
-| MEASURE | `--measure` | `#63D6A3` | Health, running, cycling, hiking, data |
-| CREATE | `--create` | `#F97362` | Products, personality, animation, visual work |
+| MEASURE | `--measure` | `#34D399` | Health, running, cycling, hiking, data |
+| CREATE | `--create` | `#FB7185` | Products, personality, animation, visual work |
 
 Legacy aliases (`--sky`, `--gold`, `--green`, `--coral`, `--lime`, `--orange`) remain for older rules. New CSS must use the direction tokens.
 
