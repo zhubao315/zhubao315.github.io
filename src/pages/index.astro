@@ -27,6 +27,7 @@ const kbe = projects.find((p) => p.id === 'knowledge-base-engineering')!;
 const investment = projects.find((p) => p.id === 'investment-discipline')!;
 const quantified = projects.find((p) => p.id === 'quantified-life')!;
 const perfectme = projects.find((p) => p.id === 'perfectme')!;
+const uwine = projects.find((p) => p.id === 'uwine')!;
 
 const universeProjects = [
   'zhuocheng-terminal',
@@ -198,7 +199,7 @@ const nowItems = [
       <SectionHeader
         index="01"
         eyebrow="Selected Work / 2024—2026"
-        title="六件作品，四种把想法变成系统的方式。"
+        title="七件作品，四种把想法变成系统的方式。"
         note="从 AI 能力底座到人格测评、知识治理、投资纪律、长期数据与原创动画。新补齐的拙诚日课、AI-Agent Master、GDMP Master、uLife OS Infra、ACTIVE Watch 与 uWise 在下方项目索引中。"
         link="/work/"
         linkLabel="全部作品与实验"
@@ -246,6 +247,8 @@ const nowItems = [
             </div>
           </div>
         </article>
+
+        <FeaturedProject project={uwine} index="07" reverse />
       </div>
     </div>
   </section>
