@@ -421,13 +421,13 @@
       "workflows": [
         "personal-knowledge-research"
       ],
-      "packageVersion": "0.35.0",
+      "packageVersion": "0.45.0",
       "releaseVersion": "—",
       "verifiedVersion": "0.35.0",
       "verifiedAt": "2026-12-15",
       "verificationEvidence": "2026-12-15 质量门禁+Deploy success（e8eba8e）；vitest 242+12skipped/254；E2E 65/65；PUBLICATION_INVENTORY 1760 篇逐条清单（b6b47e3）",
       "versionSource": "package.json",
-      "version": "0.35.0",
+      "version": "0.45.0",
       "sourceStatus": "VERIFIED",
       "localExecutionStatus": "VERIFIED",
       "runtimeStatus": "NOT_APPLICABLE",
