@@ -1,5 +1,7 @@
 # Content Manifest
 
+> **历史快照（2026-11-28），不是实时事实源。** 当前权威事实见 `src/data/portfolio-facts.json`（逐项 `as_of`）与 `src/data/generated/`（GitHub API 同步）；本文保留当时口径用于追溯。
+
 **Snapshot date:** 2026-11-28  
 **Canonical data:** `src/data/projects.ts`, `src/data/site.ts`, `src/data/generated/fact-registry.json`  
 **Rule:** every number below is either read from a public repository/site or explicitly marked as a derived total.

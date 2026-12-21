@@ -38,7 +38,7 @@ These paths remain available as supplemental `noindex` compatibility entries. Th
 
 `/repositories/` is generated from `src/data/generated/`:
 
-- `repositories.json` — all 68 public repos with category / source / status / stack / Pages metadata
+- `repositories.json` — all 69 public repos with category / source / status / stack / Pages metadata
 - `github-stats.json` — single source of truth for counts used by `src/data/site.ts`
 - `pages.json` — live Pages health probes
 - `manual-overrides.json` — human-maintained category/status/description overrides (sync reads, never writes)
