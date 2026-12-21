@@ -561,13 +561,39 @@ const stableEqual = (a, b) => JSON.stringify(stripVolatile(a)) === JSON.stringif
 const pick = (obj, keys) => Object.fromEntries(keys.map((k) => [k, obj?.[k] ?? null]));
 // Drift gate compares only facts a deploy must not publish stale. Enrichment
 // and page probes are operational data and are checked by the daily sync.
+const REPO_CHECK_KEYS = ['full_name', 'fork', 'archived', 'has_pages', 'category', 'source_type', 'status', 'description', 'homepage', 'latest_release'];
+const STATS_CHECK_KEYS = ['public_repos', 'non_fork_public', 'fork_public', 'original', 'modified', 'upstream', 'pages_enabled'];
 const coreProjection = (repos, stats) => JSON.stringify({
   // pushed_at is intentionally excluded: it changes on every upstream push and
   // would block unrelated deploys between two daily syncs.
-  repos: (repos ?? []).map((r) => pick(r, ['full_name', 'fork', 'archived', 'has_pages', 'category', 'source_type', 'status', 'description', 'homepage', 'latest_release']))
+  repos: (repos ?? []).map((r) => pick(r, REPO_CHECK_KEYS))
     .sort((a, b) => String(a.full_name).localeCompare(String(b.full_name))),
-  stats: pick(stats, ['public_repos', 'non_fork_public', 'fork_public', 'original', 'modified', 'upstream', 'pages_enabled']),
+  stats: pick(stats, STATS_CHECK_KEYS),
 });
+// Human-readable drift lines for the CI log (the check itself only exits 1).
+const projectionDiff = (oldRepos, oldStats, newRepos, newStats) => {
+  const lines = [];
+  const before = new Map((oldRepos ?? []).map((r) => [r.full_name, pick(r, REPO_CHECK_KEYS)]));
+  const after = new Map((newRepos ?? []).map((r) => [r.full_name, pick(r, REPO_CHECK_KEYS)]));
+  for (const [name, a] of before) {
+    const b = after.get(name);
+    if (!b) { lines.push(`removed repo ${name}`); continue; }
+    for (const key of REPO_CHECK_KEYS) {
+      if (JSON.stringify(a[key]) !== JSON.stringify(b[key])) {
+        lines.push(`${name}: ${key} ${JSON.stringify(a[key])} -> ${JSON.stringify(b[key])}`);
+      }
+    }
+  }
+  for (const name of after.keys()) if (!before.has(name)) lines.push(`added repo ${name}`);
+  const oldS = pick(oldStats, STATS_CHECK_KEYS);
+  const newS = pick(newStats, STATS_CHECK_KEYS);
+  for (const key of STATS_CHECK_KEYS) {
+    if (JSON.stringify(oldS[key]) !== JSON.stringify(newS[key])) {
+      lines.push(`stats: ${key} ${JSON.stringify(oldS[key])} -> ${JSON.stringify(newS[key])}`);
+    }
+  }
+  return lines;
+};
 
 async function main() {
   const started = Date.now();
@@ -655,11 +681,14 @@ async function main() {
   const outputs = [[FILES.repos, reposOut], [FILES.stats, stats], [FILES.pages, pages]];
 
   if (checkMode) {
-    if (coreProjection(oldRepos, oldStats) !== coreProjection(reposOut, stats)) {
+    const drift = projectionDiff(oldRepos, oldStats, reposOut, stats);
+    if (drift.length) {
       console.error('[sync] DRIFT: repositories.json / github-stats.json core facts are stale');
+      for (const line of drift.slice(0, 20)) console.error(`[sync]   ${line}`);
+      if (drift.length > 20) console.error(`[sync]   ... and ${drift.length - 20} more`);
       process.exit(1);
     }
-    console.log('[sync] --check OK (core projection: repo set, counts, categories, status, pushed_at, releases)');
+    console.log('[sync] --check OK (core projection: repo set, counts, categories, status, descriptions, releases)');
     return;
   }
 
