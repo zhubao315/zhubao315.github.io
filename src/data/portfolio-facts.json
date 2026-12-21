@@ -1,33 +1,33 @@
 {
   "_meta": {
-    "last_verified": "2026-12-15",
+    "last_verified": "2026-12-21",
     "maintainer": "human",
-    "note": "人工维护的权威事实。GitHub API 字段由 build-fact-registry.mjs 与 github-stats.json 对账；派生值必须写 derived_from 与 as_of。修改本文件需人工复核证据。2026-12-11 复核：GitHub API 元数据、Release/Tag 与 15 个站点链接已重新核验；长期健康与运动数字仍以各自 as_of 为准，未伪造新快照。 2026-12-14 复核：uSkill v2.1.0 / gdmp skill-v2.0.0 / zct v3.0.0 Release 对账，repos_starred 改为 API 自动对账。"
+    "note": "人工维护的权威事实。GitHub API 字段由 build-fact-registry.mjs 与 github-stats.json 对账；派生值必须写 derived_from 与 as_of。修改本文件需人工复核证据。2026-12-11 复核：GitHub API 元数据、Release/Tag 与 15 个站点链接已重新核验；长期健康与运动数字仍以各自 as_of 为准，未伪造新快照。 2026-12-14 复核：uSkill v2.1.0 / gdmp skill-v2.0.0 / zct v3.0.0 Release 对账，repos_starred 改为 API 自动对账。 2026-12-21 复核：公开 API 实测 69 个公开仓库（30 非 Fork / 39 Fork），新增 uWine。"
   },
   "facts": {
     "public_repos": {
-      "value": 68,
+      "value": 69,
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "GitHub API public_repos；与 generated/github-stats.json 对账"
+      "as_of": "2026-12-21",
+      "note": "GitHub API GET /users/zhubao315/repos；与 generated/github-stats.json 对账"
     },
     "non_fork_public": {
-      "value": 29,
+      "value": 30,
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "API fork==false；不得用 original+modified 推导"
+      "as_of": "2026-12-21",
+      "note": "API fork==false；不得用 original+modified 推导（含 uWine）"
     },
     "fork_public": {
       "value": 39,
       "source": "github_api",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-21",
       "note": "API fork==true"
     },
     "original": {
-      "value": 29,
+      "value": 30,
       "source": "github_api",
-      "as_of": "2026-11-26",
-      "note": "人工分类：原创（不含 2 个 Fork 二次开发）；分类未重新审计，沿用 11-26 记录"
+      "as_of": "2026-12-21",
+      "note": "人工分类：原创非 Fork（含 uWine）；分类随仓库清单复核"
     },
     "modified": {
       "value": 2,
@@ -44,8 +44,8 @@
     "stars_earned": {
       "value": 3,
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "本人 68 个仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
+      "as_of": "2026-12-21",
+      "note": "本人 69 个公开仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
     },
     "repos_starred": {
       "value": 381,

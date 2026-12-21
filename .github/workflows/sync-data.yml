@@ -1,8 +1,9 @@
 name: Sync GitHub data
 
-# 每日把 GitHub 事实（仓库统计 / pushed_at / latest_release / repos_starred）
+# 每日把 GitHub 事实（仓库清单 / 分类 / Pages / Release / repos_starred）
 # 同步进 src/data/generated/，有漂移则自动提交到 main。
-# 目的：REPOS 索引日期等「构建期事实」不再依赖人工 sync（2026-12-14 巡检 P2-2）。
+# 数据来源是公开接口 GET /users/{owner}/repos，不再依赖用户级令牌；
+# 可选 secret SYNC_TOKEN（细粒度、只读公开仓库）用于更完整的 enrichment。
 on:
   schedule:
     - cron: '25 1 * * *' # 09:25 Asia/Shanghai 每日
@@ -10,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # 失败时开/更新唯一一张 issue
 
 # 不取消进行中的同步；同一时间只允许一个同步运行。
 concurrency:
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -33,9 +35,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Sync self-test (offline)
+        run: npm run test:sync
+
       - name: Sync GitHub facts
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          # 可选：细粒度只读 PAT。未配置时用 github.token；若它不能读取
+          # 用户仓库，脚本会自动回退到未认证公开 API，索引仍会更新。
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
         run: npm run sync:github
 
       - name: Commit drift
@@ -48,4 +55,17 @@ jobs:
             git add src/data/generated/
             git commit -m "chore(data): auto-sync GitHub stats"
             git push
+          fi
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existing=$(gh issue list --state open --search '[sync-data] in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "同步再次失败：$run_url"
+          else
+            gh issue create --title "[sync-data] GitHub 数据同步失败" --body "每日同步失败，需要排查：$run_url"
           fi

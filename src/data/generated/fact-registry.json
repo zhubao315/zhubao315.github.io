@@ -1,36 +1,36 @@
 {
   "_meta": {
-    "generated_at": "2026-12-15T06:18:41Z",
+    "generated_at": "2026-12-21T07:41:34Z",
     "source_hashes": {
-      "portfolio-facts.json": "bd9e8e110970",
-      "github-stats.json": "09186b420e2c"
+      "portfolio-facts.json": "c1c9356a17d4",
+      "github-stats.json": "dea38ee1d4d8"
     },
-    "last_verified": "2026-12-15"
+    "last_verified": "2026-12-21"
   },
   "facts": {
     "public_repos": {
-      "value": 68,
+      "value": 69,
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "GitHub API public_repos；与 generated/github-stats.json 对账"
+      "as_of": "2026-12-21",
+      "note": "GitHub API GET /users/zhubao315/repos；与 generated/github-stats.json 对账"
     },
     "non_fork_public": {
-      "value": 29,
+      "value": 30,
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "API fork==false；不得用 original+modified 推导"
+      "as_of": "2026-12-21",
+      "note": "API fork==false；不得用 original+modified 推导（含 uWine）"
     },
     "fork_public": {
       "value": 39,
       "source": "github_api",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-21",
       "note": "API fork==true"
     },
     "original": {
-      "value": 29,
+      "value": 30,
       "source": "github_api",
-      "as_of": "2026-11-26",
-      "note": "人工分类：原创（不含 2 个 Fork 二次开发）；分类未重新审计，沿用 11-26 记录"
+      "as_of": "2026-12-21",
+      "note": "人工分类：原创非 Fork（含 uWine）；分类随仓库清单复核"
     },
     "modified": {
       "value": 2,
@@ -47,8 +47,8 @@
     "stars_earned": {
       "value": 3,
       "source": "github_api",
-      "as_of": "2026-12-11",
-      "note": "本人 68 个仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
+      "as_of": "2026-12-21",
+      "note": "本人 69 个公开仓库 stargazers_count 之和（memoir 1、ulife-os-infra 1、fork 的 kubesphere 1）。不是 GitHub 主页导航的 Stars 计数。"
     },
     "repos_starred": {
       "value": 381,

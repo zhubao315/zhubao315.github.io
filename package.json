@@ -20,6 +20,7 @@
     "screenshots": "node scripts/capture-screenshots.mjs",
     "sync:github": "node scripts/sync-github-data.mjs",
     "sync:github:check": "node scripts/sync-github-data.mjs --check",
+    "test:sync": "node scripts/sync-github-data.mjs --selftest",
     "facts:build": "node scripts/build-fact-registry.mjs",
     "facts:check": "node scripts/check-fact-consistency.mjs",
     "measure:baseline": "node scripts/measure-baseline.mjs",

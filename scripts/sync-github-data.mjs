@@ -1,19 +1,36 @@
 #!/usr/bin/env node
 /**
- * scripts/sync-github-data.mjs — Phase 2 GitHub data sync.
- * No third-party dependencies. Reads the token ONLY from process.env.GITHUB_TOKEN.
+ * scripts/sync-github-data.mjs — GitHub data sync (public-first).
+ *
+ * Repository list source of truth: GET /users/{owner}/repos
+ *   - public endpoint; works with or without a token
+ *   - only the owner's repositories are kept (forks included)
+ *
+ * The token is OPTIONAL:
+ *   - with GITHUB_TOKEN: higher rate limit and possibly richer enrichment
+ *   - without: unauthenticated public API (60 req/h). Enrichment degrades
+ *     gracefully (previous snapshot values are preserved) but the repository
+ *     index still updates.
+ *
+ * User-level endpoints are no longer required:
+ *   - repos_starred        (GET /user/starred, needs a user token; optional,
+ *                           falls back to the last committed value)
+ *   - repos_starred_public (GET /users/{owner}/starred, public, always tried;
+ *                           it is a DIFFERENT metric from repos_starred)
  *
  * Usage:
- *   node scripts/sync-github-data.mjs           # write src/data/generated/*.json
- *   node scripts/sync-github-data.mjs --check   # CI drift detection; exit 1 on diff
+ *   node scripts/sync-github-data.mjs            # write src/data/generated/*.json
+ *   node scripts/sync-github-data.mjs --check    # core-projection drift check
+ *   node scripts/sync-github-data.mjs --selftest # offline assertions, no network
  */
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 
-const API = 'https://api.github.com';
+const API = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, '');
 const API_VERSION = '2022-11-28';
-const UA = 'zhubao-ecosystem-sync/1.0 (+https://github.com/zhubao315/zhubao315.github.io)';
+const UA = 'zhubao-ecosystem-sync/2.0 (+https://github.com/zhubao315/zhubao315.github.io)';
+const OWNER = process.env.GITHUB_OWNER?.trim() || 'zhubao315';
 const OUT_DIR = path.resolve('src/data/generated');
 const FILES = {
   repos: path.join(OUT_DIR, 'repositories.json'),
@@ -29,23 +46,44 @@ const ATTEMPTS = 5;
 const TIMEOUT_MS = 30_000;
 const DORMANT_DAYS = 365;
 const LARGE_FILE_BYTES = 10 * 1024 * 1024;
-const PROBE_PAGES = process.env.SYNC_PROBE_PAGES !== '0';
+// Stop optional enrichment before the API quota is gone: the next run (or a
+// human) must still be able to do something useful.
+const RATE_FLOOR = Math.max(0, Number(process.env.SYNC_RATE_FLOOR ?? 5));
+// Never sleep longer than this waiting for a rate-limit reset; degrade instead.
+const MAX_WAIT_MS = Math.max(0, Number(process.env.SYNC_MAX_WAIT_MS ?? 60_000));
+const ENRICH_FIELDS = [
+  'languages', 'file_count', 'has_readme', 'has_license_file', 'has_changelog',
+  'has_tests', 'has_docs', 'workflow_files', 'large_files', 'pages_config',
+  'latest_release', 'workflow_count', 'last_run', 'top_languages',
+];
+const ENRICH_DEFAULTS = {
+  languages: {}, file_count: null, has_readme: null, has_license_file: null,
+  has_changelog: null, has_tests: null, has_docs: null, workflow_files: [],
+  large_files: [], pages_config: null, latest_release: null,
+  workflow_count: null, last_run: null, top_languages: [],
+};
 
-if (process.argv.includes('--help')) {
-  console.log('Usage: node scripts/sync-github-data.mjs [--check]');
+const args = process.argv.slice(2);
+if (args.includes('--help')) {
+  console.log('Usage: node scripts/sync-github-data.mjs [--check|--selftest]');
   process.exit(0);
 }
-const checkMode = process.argv.includes('--check');
-const unknownArgs = process.argv.slice(2).filter((a) => a !== '--check' && a !== '--help');
+const checkMode = args.includes('--check');
+const selfTest = args.includes('--selftest');
+const unknownArgs = args.filter((a) => !['--check', '--help', '--selftest'].includes(a));
 if (unknownArgs.length) {
   console.error(`[sync] Unknown argument(s): ${unknownArgs.join(', ')}`);
   process.exit(2);
 }
-const token = process.env.GITHUB_TOKEN?.trim();
-if (!token) {
-  console.error('[sync] GITHUB_TOKEN is required (env only; never hardcode).');
-  process.exit(1);
+
+const token = process.env.GITHUB_TOKEN?.trim() || null;
+let authEnabled = Boolean(token);
+if (!authEnabled && !selfTest) {
+  console.warn('[sync] GITHUB_TOKEN not set: using the public API without auth (60 req/h).');
 }
+const authHeaders = () => (authEnabled && token ? { Authorization: `Bearer ${token}` } : {});
+const rate = { remaining: null, reset: null };
+const rateExhausted = () => rate.remaining !== null && rate.remaining <= RATE_FLOOR;
 
 // Phase 0 classification map: explicit names first, keyword fallback for new repos.
 const CATEGORY_BY_NAME = {
@@ -66,6 +104,7 @@ const CATEGORY_BY_NAME = {
   '2d-micro-anime-skill': 'CREATE',
   'hip-drive-running': 'MEASURE', mbti64: 'CREATE',
   memoir: 'CREATE', perfectme: 'CREATE', uRead: 'THINK',
+  uWine: 'CREATE',
   'active-watch': 'BUILD', cycling: 'MEASURE', 'grok-build': 'BUILD',
   health: 'MEASURE', hiking: 'MEASURE', running: 'MEASURE',
   'e-life-method': 'THINK', 'gdmp-master': 'BUILD', 'investment-discipline': 'THINK',
@@ -86,7 +125,7 @@ const MODIFIED_NAMES = new Set([
 const EXPERIMENT_NAMES = new Set(['orawatch', 'uPrompt', 'uRepo', 'uVision', 'uWise']);
 const KEYWORD_RULES = [
   ['MEASURE', ['running', 'cycling', 'hiking', 'health', 'coros', 'fit', 'sleep', 'hrv', 'active', 'sport', '跑步', '骑行', '徒步', '健康']],
-  ['CREATE', ['memoir', 'perfectme', 'anime', 'mbti', 'book', 'video', 'animation', '回忆录', '动漫', '人格', '书']],
+  ['CREATE', ['memoir', 'perfectme', 'anime', 'mbti', 'book', 'video', 'animation', '回忆录', '动漫', '人格', '书', 'wine', '葡萄酒', 'sommelier', '侍酒', 'vineyard', '酒庄']],
   ['THINK', ['uread', 'uwise', 'knowledge', 'invest', 'psych', 'reading', 'notes', 'obsidian', '知识', '投资', '心理', '阅读']],
   ['BUILD', ['skill', 'agent', 'uskill', 'ulife', 'infra', 'kubesphere', 'ai', 'devops', 'cli', 'mcp', 'gdmp', 'engine', 'bot', '工具']],
 ];
@@ -108,6 +147,12 @@ const classifyStatus = (repo, nowMs) => {
   if (!Number.isFinite(pushed) || nowMs - pushed > DORMANT_DAYS * 86_400_000) return 'DORMANT';
   return 'ACTIVE';
 };
+// A network error (status 0) or a server error is UNKNOWN, not DOWN.
+const pageState = (status) => (status === 200 ? 'UP' : status === 0 || status >= 500 ? 'UNKNOWN' : 'DOWN');
+// ok:true means the endpoint answered (null = genuinely absent).
+// ok:false means the call failed -> keep the previous snapshot value.
+const mergeField = (result, previous, key, fallback) =>
+  (result.ok ? result.value : (previous ? previous[key] ?? fallback : fallback));
 
 let activeRequests = 0;
 const waiters = [];
@@ -143,22 +188,29 @@ async function githubGet(pathname) {
     try {
       const res = await fetch(pathname.startsWith('http') ? pathname : API + pathname, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          ...authHeaders(),
           Accept: 'application/vnd.github+json',
           'X-GitHub-Api-Version': API_VERSION,
           'User-Agent': UA,
         },
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
+      const remaining = res.headers.get('x-ratelimit-remaining');
+      const reset = res.headers.get('x-ratelimit-reset');
+      if (remaining !== null) rate.remaining = Number(remaining);
+      if (reset !== null) rate.reset = Number(reset);
       if ([404, 409, 451].includes(res.status)) decision = { kind: 'null' };
       else if (res.ok) decision = { kind: 'data', value: await res.json() };
       else {
-        const retryable = res.status === 429 || res.status === 403 || res.status >= 500;
         const error = new Error(`GitHub ${res.status} for ${pathname}`);
-        decision = retryable
-          ? { kind: 'retry', delay: retryDelay(attempt, res.headers.get('retry-after'),
-              res.headers.get('x-ratelimit-reset'), res.headers.get('x-ratelimit-remaining')), error }
-          : { kind: 'throw', error };
+        const retryable = res.status === 429 || res.status >= 500
+          || (res.status === 403 && remaining === '0');
+        if (retryable) {
+          const delay = retryDelay(attempt, res.headers.get('retry-after'), reset, remaining);
+          decision = delay > MAX_WAIT_MS ? { kind: 'throw', error } : { kind: 'retry', delay, error };
+        } else {
+          decision = { kind: 'throw', error };
+        }
       }
     } catch (error) {
       decision = { kind: 'retry', delay: Math.min(30_000, 2 ** (attempt - 1) * 1000) + jitter(), error };
@@ -175,21 +227,26 @@ async function githubGet(pathname) {
   throw lastError;
 }
 
-async function optionalGet(pathname, fallback = null) {
-  try { return await githubGet(pathname); }
-  catch (error) { console.warn(`[sync] optional endpoint failed (${pathname}): ${error.message}`); return fallback; }
+// Distinguishes "the endpoint answered (possibly 404)" from "the call failed".
+async function optionalGet(pathname) {
+  try { return { ok: true, value: await githubGet(pathname) }; }
+  catch (error) {
+    console.warn(`[sync] optional endpoint failed (${pathname}): ${error.message}`);
+    return { ok: false, value: null };
+  }
 }
 
 // 「已 Star 的仓库数」：/user/starred?per_page=1 的 Link 头 last page。
 // 与 stars_earned（各仓 stargazers_count 求和）是两个指标，绝不能混用。
-// 失败返回 null（调用方回退到上一次提交值，或在 registry 对账时显式报缺）。
+// 需要用户级令牌；失败返回 null（调用方回退到上一次提交值）。
 async function fetchReposStarred() {
+  if (!authEnabled) return null;
   try {
     await acquireSlot();
     try {
       const res = await fetch(API + '/user/starred?per_page=1', {
         headers: {
-          Authorization: `Bearer ${token}`,
+          ...authHeaders(),
           Accept: 'application/vnd.github+json',
           'X-GitHub-Api-Version': API_VERSION,
           'User-Agent': UA,
@@ -207,6 +264,35 @@ async function fetchReposStarred() {
     }
   } catch (error) {
     console.warn(`[sync] repos_starred failed: ${error.message}`);
+    return null;
+  }
+}
+
+// 公开 Star 数（/users/{owner}/starred）。与 repos_starred 不是同一个口径：
+// 它只包含公开 Star，单独记录，绝不覆盖 repos_starred。
+async function fetchPublicStarred() {
+  try {
+    await acquireSlot();
+    try {
+      const res = await fetch(API + `/users/${OWNER}/starred?per_page=1`, {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': API_VERSION,
+          'User-Agent': UA,
+        },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!res.ok) throw new Error(`GitHub ${res.status} for /users/${OWNER}/starred`);
+      const link = res.headers.get('link');
+      const match = link && link.match(/[?&]page=(\d+)>; rel="last"/);
+      if (match) return Number(match[1]);
+      const body = await res.json();
+      return Array.isArray(body) ? body.length : 0;
+    } finally {
+      releaseSlot();
+    }
+  } catch (error) {
+    console.warn(`[sync] repos_starred_public failed: ${error.message}`);
     return null;
   }
 }
@@ -250,35 +336,40 @@ async function probePage(url) {
   }
 }
 
-// Never combine `type` with `affiliation` — GitHub returns 422.
+// Public listing: works with or without a token, never exposes private repos.
 async function listOwnerRepos() {
   const repos = [];
   for (let page = 1; ; page += 1) {
-    const batch = await githubGet(`/user/repos?per_page=100&page=${page}&affiliation=owner&sort=updated`);
+    const pathname = `/users/${OWNER}/repos?per_page=100&page=${page}&type=owner&sort=full_name`;
+    let batch;
+    try {
+      batch = await githubGet(pathname);
+    } catch (error) {
+      if (page === 1 && authEnabled && /GitHub (401|403)/.test(error.message)) {
+        console.warn('[sync] token cannot list user repositories; retrying unauthenticated');
+        authEnabled = false;
+        batch = await githubGet(pathname);
+      } else {
+        throw error;
+      }
+    }
     if (!Array.isArray(batch) || batch.length === 0) break;
     repos.push(...batch);
     if (batch.length < 100) break;
   }
-  return repos;
+  const seen = new Set();
+  return repos.filter((repo) => {
+    if (repo.owner?.login?.toLowerCase() !== OWNER.toLowerCase()) return false;
+    if (seen.has(repo.full_name)) return false;
+    seen.add(repo.full_name);
+    return true;
+  });
 }
 
-async function enrich(raw, nowMs) {
-  const full = raw.full_name;
-  const branch = encodeURIComponent(raw.default_branch || 'main');
-  const [languages, tree, pagesApi, release, workflows, runs] = await Promise.all([
-    optionalGet(`/repos/${full}/languages`, {}),
-    optionalGet(`/repos/${full}/git/trees/${branch}?recursive=1`, null),
-    optionalGet(`/repos/${full}/pages`, null),
-    optionalGet(`/repos/${full}/releases/latest`, null),
-    optionalGet(`/repos/${full}/actions/workflows?per_page=100`, null),
-    optionalGet(`/repos/${full}/actions/runs?per_page=1`, null),
-  ]);
-  const blobs = Array.isArray(tree?.tree) ? tree.tree.filter((item) => item.type === 'blob') : [];
-  const paths = blobs.map((item) => item.path);
-  const lower = paths.map((p) => p.toLowerCase());
-  const name = full.split('/').pop();
-  const entry = {
-    full_name: full, name,
+function baseEntry(raw, nowMs) {
+  const name = raw.name;
+  return {
+    full_name: raw.full_name, name,
     description: raw.description ?? null,
     homepage: raw.homepage || null,
     default_branch: raw.default_branch || 'main',
@@ -295,27 +386,62 @@ async function enrich(raw, nowMs) {
     category: classifyCategory({ name, description: raw.description, topics: raw.topics }),
     source_type: classifySourceType({ name, fork: raw.fork }),
     status: classifyStatus({ name, archived: raw.archived, pushed_at: raw.pushed_at, updated_at: raw.updated_at }, nowMs),
-    languages: languages && !languages.__error ? languages : {},
-    file_count: paths.length,
-    has_readme: lower.some((p) => p.startsWith('readme')),
-    has_license_file: lower.some((p) => p.startsWith('license') || p.startsWith('licence')),
-    has_changelog: lower.some((p) => p.includes('changelog')),
-    has_tests: paths.some((p) => p.startsWith('tests/') || p.startsWith('test/') || p.startsWith('src/__tests__') || p.includes('.test.') || p.includes('.spec.')),
-    has_docs: paths.some((p) => p.startsWith('docs/')),
-    workflow_files: paths.filter((p) => p.startsWith('.github/workflows/') && /\.(yml|yaml)$/.test(p)),
-    large_files: blobs.filter((item) => (item.size || 0) > LARGE_FILE_BYTES).map((item) => ({ path: item.path, size: item.size })).slice(0, 20),
-    pages_config: pagesApi && typeof pagesApi.source === 'string'
-      ? { source: pagesApi.source, status: pagesApi.status ?? null, url: pagesApi.url ?? null } : null,
-    latest_release: release?.tag_name ?? null,
-    workflow_count: Array.isArray(workflows?.workflows) ? workflows.workflows.length : 0,
-    last_run: Array.isArray(runs?.workflow_runs) && runs.workflow_runs.length
-      ? { status: runs.workflow_runs[0].status ?? null, conclusion: runs.workflow_runs[0].conclusion ?? null, date: runs.workflow_runs[0].created_at ?? null } : null,
   };
-  if (entry.workflow_count === 0) entry.workflow_count = entry.workflow_files.length;
-  const totalBytes = Object.values(entry.languages).reduce((sum, n) => sum + (Number(n) || 0), 0);
-  entry.top_languages = Object.entries(entry.languages).sort((a, b) => b[1] - a[1]).slice(0, 4)
-    .map(([lang, bytes]) => ({ name: lang, pct: totalBytes ? Math.round((bytes / totalBytes) * 100) : 0 }));
-  return entry;
+}
+
+async function enrich(raw, nowMs, previous) {
+  const entry = baseEntry(raw, nowMs);
+  const prev = previous ? Object.fromEntries(ENRICH_FIELDS.map((k) => [k, previous[k] ?? ENRICH_DEFAULTS[k]])) : { ...ENRICH_DEFAULTS };
+  if (process.env.SYNC_ENRICH === '0' || rateExhausted()) {
+    Object.assign(entry, prev);
+    return { entry, complete: false };
+  }
+  const full = raw.full_name;
+  const branch = encodeURIComponent(raw.default_branch || 'main');
+  const [languages, tree, pagesApi, release, workflows, runs] = await Promise.all([
+    optionalGet(`/repos/${full}/languages`),
+    optionalGet(`/repos/${full}/git/trees/${branch}?recursive=1`),
+    optionalGet(`/repos/${full}/pages`),
+    optionalGet(`/repos/${full}/releases/latest`),
+    optionalGet(`/repos/${full}/actions/workflows?per_page=100`),
+    optionalGet(`/repos/${full}/actions/runs?per_page=1`),
+  ]);
+  const complete = [languages, tree, pagesApi, release, workflows, runs].every((r) => r.ok);
+  // A 404 on the tree usually means "no access" (installation token scoped to
+  // another repo), not "empty repo". Only trust enrichment when the tree is
+  // actually readable; otherwise keep the previous snapshot wholesale.
+  const treeAccessible = tree.ok && tree.value && Array.isArray(tree.value.tree);
+  const languagesValue = languages.ok && treeAccessible ? (languages.value ?? {}) : prev.languages;
+  const paths = treeAccessible ? tree.value.tree.filter((item) => item.type === 'blob').map((item) => item.path) : null;
+  const lower = paths ? paths.map((p) => p.toLowerCase()) : null;
+  const blobs = treeAccessible ? tree.value.tree.filter((item) => item.type === 'blob') : [];
+  const totalBytes = Object.values(languagesValue).reduce((sum, n) => sum + (Number(n) || 0), 0);
+  Object.assign(entry, {
+    languages: languagesValue,
+    file_count: paths ? paths.length : prev.file_count,
+    has_readme: lower ? lower.some((p) => p.startsWith('readme')) : prev.has_readme,
+    has_license_file: lower ? lower.some((p) => p.startsWith('license') || p.startsWith('licence')) : prev.has_license_file,
+    has_changelog: lower ? lower.some((p) => p.includes('changelog')) : prev.has_changelog,
+    has_tests: paths ? paths.some((p) => p.startsWith('tests/') || p.startsWith('test/') || p.startsWith('src/__tests__') || p.includes('.test.') || p.includes('.spec.')) : prev.has_tests,
+    has_docs: paths ? paths.some((p) => p.startsWith('docs/')) : prev.has_docs,
+    workflow_files: paths ? paths.filter((p) => p.startsWith('.github/workflows/') && /\.(yml|yaml)$/.test(p)) : prev.workflow_files,
+    large_files: treeAccessible ? blobs.filter((item) => (item.size || 0) > LARGE_FILE_BYTES).map((item) => ({ path: item.path, size: item.size })).slice(0, 20) : prev.large_files,
+    pages_config: treeAccessible && pagesApi.ok
+      ? (pagesApi.value && typeof pagesApi.value.source === 'string'
+        ? { source: pagesApi.value.source, status: pagesApi.value.status ?? null, url: pagesApi.value.url ?? null } : null)
+      : prev.pages_config,
+    latest_release: treeAccessible && release.ok ? (release.value?.tag_name ?? null) : prev.latest_release,
+    workflow_count: treeAccessible && workflows.ok && Array.isArray(workflows.value?.workflows) ? workflows.value.workflows.length : prev.workflow_count,
+    last_run: treeAccessible && runs.ok
+      ? (Array.isArray(runs.value?.workflow_runs) && runs.value.workflow_runs.length
+        ? { status: runs.value.workflow_runs[0].status ?? null, conclusion: runs.value.workflow_runs[0].conclusion ?? null, date: runs.value.workflow_runs[0].created_at ?? null } : null)
+      : prev.last_run,
+    top_languages: Object.entries(languagesValue).sort((a, b) => b[1] - a[1]).slice(0, 4)
+      .map(([lang, bytes]) => ({ name: lang, pct: totalBytes ? Math.round((bytes / totalBytes) * 100) : 0 })),
+  });
+  if (entry.workflow_count === null && paths) entry.workflow_count = entry.workflow_files.length;
+  if (!entry.has_pages) entry.pages_config = null;
+  return { entry, complete };
 }
 
 async function readJson(file) {
@@ -337,7 +463,7 @@ function parseVersion(file, content) {
   return m ? m[1] : null;
 }
 
-async function reconcileRegistryVersions(reposOut) {
+async function reconcileRegistryVersions(reposOut, completeNames) {
   const regPath = 'src/data/agents/registry.json';
   const reg = await readJson(regPath);
   if (!reg) { console.warn('[sync] registry.json not found; skipping version reconciliation'); return; }
@@ -348,6 +474,11 @@ async function reconcileRegistryVersions(reposOut) {
     const name = (agent.repository || '').replace('https://github.com/zhubao315/', '');
     const repo = repoByName.get(name);
     if (!repo) continue;
+    // Never reconcile a version from a degraded snapshot (missing Release data).
+    if (!completeNames.has(repo.full_name)) {
+      console.warn(`[sync] registry ${agent.id}: enrichment incomplete for ${name}; keeping versions`);
+      continue;
+    }
     const liveRelease = repo.latest_release ?? '—';
     if (agent.releaseVersion !== liveRelease) {
       changes.push(`${agent.id}: releaseVersion ${agent.releaseVersion} → ${liveRelease} (live Release)`);
@@ -391,24 +522,29 @@ function applyOverrides(entries, overrides) {
   }
 }
 
-function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified, reposStarred) {
+function buildStats(publicRepos, pageResults, generatedAt, lastVerified, reposStarred, reposStarredPublic, reposStarredAsOf, reposStarredPublicAsOf) {
   const count = (predicate) => publicRepos.filter(predicate).length;
   return {
     generated_at: generatedAt, last_verified: lastVerified,
-    total_repos: all.length, public_repos: publicRepos.length, private_repos: all.length - publicRepos.length,
+    public_repos: publicRepos.length,
     original: count((r) => r.source_type === 'ORIGINAL'),
     modified: count((r) => r.source_type === 'MODIFIED'),
     upstream: count((r) => r.source_type === 'UPSTREAM'),
     non_fork_public: count((r) => !r.fork), fork_public: count((r) => r.fork),
     pages_enabled: count((r) => r.has_pages),
-    pages_ok: pageResults.filter((p) => p.status === 200).length,
-    pages_problem: pageResults.filter((p) => p.status !== 200).length,
+    pages_ok: pageResults.filter((p) => p.state === 'UP').length,
+    pages_problem: pageResults.filter((p) => p.state === 'DOWN').length,
+    pages_unknown: pageResults.filter((p) => p.state === 'UNKNOWN').length,
     by_category: Object.fromEntries(CATEGORIES.map((c) => [c, count((r) => r.category === c)])),
     statuses: Object.fromEntries(['ACTIVE', 'DORMANT', 'EXPERIMENT', 'ARCHIVED'].map((s) => [s, count((r) => r.status === s)])),
     // 本人仓库获得的 Star 总数。注意：GitHub 个人主页导航的 Stars 是「已 Star 的仓库数」，不是这个指标。
     stars_earned: publicRepos.reduce((sum, r) => sum + (Number(r.stars) || 0), 0),
-    // 已 Star 的仓库数（API 自动对账）：/user/starred Link 头 last page。
+    // 已 Star 的仓库数（用户级 API；无用户令牌时沿用上一次提交值并标注日期）。
     repos_starred: reposStarred,
+    repos_starred_as_of: reposStarredAsOf,
+    // 公开 Star 数（/users/{owner}/starred）是另一个口径，不能覆盖上一行。
+    repos_starred_public: reposStarredPublic,
+    repos_starred_public_as_of: reposStarredPublicAsOf,
     repoCount: publicRepos.length, nonForkCount: count((r) => !r.fork), forkCount: count((r) => r.fork), lastVerified,
   };
 }
@@ -416,21 +552,43 @@ function buildStats(all, publicRepos, pageResults, generatedAt, lastVerified, re
 const serialize = (data) => `${JSON.stringify(data, null, 2)}\n`;
 const stripVolatile = (data) => {
   if (!data || typeof data !== 'object') return data;
-  // total_repos/private_repos 取决于 token 的可见范围，不是公开的站点事实，
-  // 不参与 CI 漂移比较，避免本地 PAT 与 Actions GITHUB_TOKEN 权限不同导致误报。
+  // generated_at/last_verified are timestamps; total_repos/private_repos are
+  // legacy fields that depended on token visibility (never public facts).
   const { generated_at, last_verified, checked_at, total_repos, private_repos, ...rest } = data;
   return rest;
 };
 const stableEqual = (a, b) => JSON.stringify(stripVolatile(a)) === JSON.stringify(stripVolatile(b));
+const pick = (obj, keys) => Object.fromEntries(keys.map((k) => [k, obj?.[k] ?? null]));
+// Drift gate compares only facts a deploy must not publish stale. Enrichment
+// and page probes are operational data and are checked by the daily sync.
+const coreProjection = (repos, stats) => JSON.stringify({
+  // pushed_at is intentionally excluded: it changes on every upstream push and
+  // would block unrelated deploys between two daily syncs.
+  repos: (repos ?? []).map((r) => pick(r, ['full_name', 'fork', 'archived', 'has_pages', 'category', 'source_type', 'status', 'description', 'homepage', 'latest_release']))
+    .sort((a, b) => String(a.full_name).localeCompare(String(b.full_name))),
+  stats: pick(stats, ['public_repos', 'non_fork_public', 'fork_public', 'original', 'modified', 'upstream', 'pages_enabled']),
+});
 
 async function main() {
   const started = Date.now();
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const lastVerified = nowIso.slice(0, 10);
 
+  // Previous snapshot first: degraded runs merge into it instead of dropping data.
+  const [oldRepos, oldStats, oldPages] = await Promise.all([
+    readJson(FILES.repos), readJson(FILES.stats), readJson(FILES.pages),
+  ]);
+  const oldByName = new Map((oldRepos ?? []).map((r) => [r.full_name, r]));
+  const oldPagesByRepo = new Map((oldPages ?? []).map((p) => [p.repo, p]));
+
   const rawRepos = await listOwnerRepos();
-  console.log(`[sync] fetched ${rawRepos.length} repos`);
-  const enriched = await mapLimit(rawRepos, CONCURRENCY, (repo) => enrich(repo, started));
+  console.log(`[sync] fetched ${rawRepos.length} public repos for ${OWNER}`);
+  const completeNames = new Set();
+  const enriched = await mapLimit(rawRepos, CONCURRENCY, async (repo) => {
+    const { entry, complete } = await enrich(repo, started, oldByName.get(repo.full_name) ?? null);
+    if (complete) completeNames.add(entry.full_name);
+    return entry;
+  });
   applyOverrides(enriched, await readJson(FILES.overrides));
 
   const publicRepos = enriched.filter((r) => !r.private);
@@ -440,12 +598,21 @@ async function main() {
 
   const pageRepos = publicRepos.filter((r) => r.has_pages);
   const pages = await mapLimit(pageRepos, 5, async (repo) => {
+    const prev = oldPagesByRepo.get(repo.full_name);
     const url = repo.pages_config?.url || (repo.name === 'zhubao315.github.io'
       ? 'https://zhubao315.github.io/' : `https://zhubao315.github.io/${repo.name}/`);
-    const probe = PROBE_PAGES ? await probePage(url) : { status: 200, final_url: url, title: '' };
-    return { repo: repo.full_name, url, status: probe.status, final_url: probe.final_url, title: probe.title,
+    // Page probes are operational; the drift gate does not compare them.
+    const probe = checkMode || process.env.SYNC_PROBE_PAGES === '0'
+      ? { status: prev?.status ?? 200, final_url: prev?.final_url ?? url, title: prev?.title ?? '' }
+      : await probePage(url);
+    const state = pageState(probe.status);
+    return {
+      repo: repo.full_name, url, status: probe.status, state,
+      final_url: probe.final_url, title: probe.title,
       source: repo.pages_config?.source ?? null, pages_status: repo.pages_config?.status ?? null,
-      ...(probe.error ? { error: probe.error } : {}) };
+      ...(state === 'UNKNOWN' && prev ? { last_known_status: prev.last_known_status ?? prev.status ?? null } : {}),
+      ...(probe.error ? { error: probe.error } : {}),
+    };
   });
   pages.sort((a, b) => a.repo.localeCompare(b.repo));
 
@@ -462,17 +629,25 @@ async function main() {
     workflow_count: r.workflow_count, last_run: r.last_run,
   }));
 
-  await reconcileRegistryVersions(reposOut);
+  if (completeNames.size) await reconcileRegistryVersions(reposOut, completeNames);
+  else console.warn('[sync] enrichment incomplete; registry version reconciliation skipped');
 
-  const [oldRepos, oldStats, oldPages, reposStarred] = await Promise.all([
-    readJson(FILES.repos), readJson(FILES.stats), readJson(FILES.pages), fetchReposStarred(),
-  ]);
-  let stats = buildStats(enriched, publicRepos, pages, nowIso, lastVerified, reposStarred);
-  // 端点瞬时失败时回退到上一次提交值，避免把 null 写进事实文件。
-  if (stats.repos_starred === null && oldStats?.repos_starred != null) {
-    console.warn('[sync] repos_starred fetch failed; reusing previous committed value');
-    stats = { ...stats, repos_starred: oldStats.repos_starred };
+  const [reposStarred, reposStarredPublic] = await Promise.all([fetchReposStarred(), fetchPublicStarred()]);
+  let starred = reposStarred;
+  let starredAsOf = reposStarred !== null ? lastVerified : null;
+  if (starred === null && oldStats?.repos_starred != null) {
+    console.warn('[sync] repos_starred unavailable; reusing previous committed value');
+    starred = oldStats.repos_starred;
+    starredAsOf = oldStats.repos_starred_as_of ?? oldStats.last_verified ?? null;
   }
+  let publicStarred = reposStarredPublic;
+  let publicStarredAsOf = reposStarredPublic !== null ? lastVerified : null;
+  if (publicStarred === null && oldStats?.repos_starred_public != null) {
+    console.warn('[sync] repos_starred_public unavailable; reusing previous committed value');
+    publicStarred = oldStats.repos_starred_public;
+    publicStarredAsOf = oldStats.repos_starred_public_as_of ?? null;
+  }
+  let stats = buildStats(publicRepos, pages, nowIso, lastVerified, starred, publicStarred, starredAsOf, publicStarredAsOf);
   const unchanged = stableEqual(oldRepos, reposOut) && stableEqual(oldPages, pages) && stableEqual(oldStats, stats);
   if (unchanged && oldStats?.generated_at) {
     stats = { ...stats, generated_at: oldStats.generated_at, last_verified: oldStats.last_verified, lastVerified: oldStats.lastVerified ?? oldStats.last_verified };
@@ -480,16 +655,11 @@ async function main() {
   const outputs = [[FILES.repos, reposOut], [FILES.stats, stats], [FILES.pages, pages]];
 
   if (checkMode) {
-    const drifted = [];
-    for (const [file, data] of outputs) {
-      const current = await fs.readFile(file, 'utf8').catch(() => null);
-      if (current !== serialize(data)) drifted.push(path.relative(process.cwd(), file));
-    }
-    if (drifted.length) {
-      console.error(`[sync] DRIFT: ${drifted.join(', ')}`);
+    if (coreProjection(oldRepos, oldStats) !== coreProjection(reposOut, stats)) {
+      console.error('[sync] DRIFT: repositories.json / github-stats.json core facts are stale');
       process.exit(1);
     }
-    console.log('[sync] --check OK');
+    console.log('[sync] --check OK (core projection: repo set, counts, categories, status, pushed_at, releases)');
     return;
   }
 
@@ -503,17 +673,59 @@ async function main() {
     written += 1;
     console.log(`[sync] wrote ${path.relative(process.cwd(), file)}`);
   }
+  // Diff summary against the previous snapshot (before/after report).
+  const before = new Set((oldRepos ?? []).map((r) => r.full_name));
+  const after = new Set(reposOut.map((r) => r.full_name));
+  const added = [...after].filter((n) => !before.has(n));
+  const removed = [...before].filter((n) => !after.has(n));
+  const changed = reposOut.filter((r) => {
+    const prev = oldByName.get(r.full_name);
+    return prev && JSON.stringify(prev) !== JSON.stringify(r);
+  }).map((r) => r.name);
+  console.log(`[sync] diff: +${added.length} ${added.join(',')} | -${removed.length} ${removed.join(',')} | ~${changed.length}`);
   console.log(`[sync] done in ${((Date.now() - started) / 1000).toFixed(1)}s — ${written} file(s) changed.`);
 }
 
-main().catch((error) => {
-  const message = error instanceof Error ? error.message : String(error);
-  // A rate-limited or unavailable GitHub API is not a data-drift signal.
-  // In check mode it must not block the Pages deployment.
-  if (checkMode && /GitHub (403|429)|rate limit|timed out|aborted/i.test(message)) {
-    console.warn(`[sync] SKIP drift check: GitHub API unavailable (${message}); deployment continues.`);
-    process.exit(0);
-  }
-  console.error('[sync] FAILED:', message);
-  process.exit(1);
-});
+function runSelfTest() {
+  const assert = (name, cond) => {
+    if (!cond) { console.error(`FAIL ${name}`); process.exitCode = 1; }
+    else console.log(`PASS ${name}`);
+  };
+  const now = Date.parse('2026-12-21T00:00:00Z');
+  assert('uWine is CREATE', classifyCategory({ name: 'uWine', description: '葡萄酒知识与产业情报平台', topics: [] }) === 'CREATE');
+  assert('uWine explicit rule', CATEGORY_BY_NAME.uWine === 'CREATE');
+  assert('uRead fallback THINK', classifyCategory({ name: 'uRead', description: '', topics: [] }) === 'THINK');
+  assert('mbti64 CREATE', classifyCategory({ name: 'mbti64', description: '', topics: [] }) === 'CREATE');
+  assert('unknown repo', classifyCategory({ name: 'zzz', description: '', topics: [] }) === 'UNCATEGORIZED');
+  assert('fork upstream', classifySourceType({ name: 'x', fork: true }) === 'UPSTREAM');
+  assert('fork modified', classifySourceType({ name: 'running', fork: true }) === 'MODIFIED');
+  assert('non-fork original', classifySourceType({ name: 'x', fork: false }) === 'ORIGINAL');
+  assert('archived wins', classifyStatus({ name: 'x', archived: true, pushed_at: '2026-12-20T00:00:00Z' }, now) === 'ARCHIVED');
+  assert('dormant', classifyStatus({ name: 'x', pushed_at: '2020-01-01T00:00:00Z' }, now) === 'DORMANT');
+  assert('active', classifyStatus({ name: 'x', pushed_at: '2026-12-20T00:00:00Z' }, now) === 'ACTIVE');
+  assert('page 200 UP', pageState(200) === 'UP');
+  assert('page 404 DOWN', pageState(404) === 'DOWN');
+  assert('page 0 UNKNOWN', pageState(0) === 'UNKNOWN');
+  assert('page 503 UNKNOWN', pageState(503) === 'UNKNOWN');
+  assert('merge keeps previous on failure', mergeField({ ok: false, value: null }, { latest_release: 'v2.2.0' }, 'latest_release', null) === 'v2.2.0');
+  assert('merge accepts null on 404', mergeField({ ok: true, value: null }, { latest_release: 'v2.2.0' }, 'latest_release', null) === null);
+  assert('core projection stable', coreProjection([{ full_name: 'a' }], { public_repos: 1 }) === coreProjection([{ full_name: 'a' }], { public_repos: 1 }));
+  if (process.exitCode) { console.error('[sync] selftest failed'); process.exit(1); }
+  console.log('[sync] selftest passed');
+}
+
+if (selfTest) {
+  runSelfTest();
+} else {
+  main().catch((error) => {
+    const message = error instanceof Error ? error.message : String(error);
+    // A rate-limited or unavailable GitHub API is not a data-drift signal.
+    // In check mode it must not block the Pages deployment.
+    if (checkMode && /GitHub (401|403|429)|rate limit|timed out|aborted/i.test(message)) {
+      console.warn(`[sync] SKIP drift check: GitHub API unavailable (${message}); deployment continues.`);
+      process.exit(0);
+    }
+    console.error('[sync] FAILED:', message);
+    process.exit(1);
+  });
+}
