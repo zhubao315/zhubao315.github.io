@@ -36,7 +36,7 @@ const agentName = Object.fromEntries(agents.map((a) => [a.id, a.name]));
                 {wf.mvp && <span class="badge badge--maturity">首个 MVP</span>}
                 <span class={`badge ${badge.cls}`}>{wf.status}</span>
               </div>
-              <p class="desc" style="margin:0;font-size:0.88rem;line-height:1.65;color:var(--paper-2)">{wf.description}</p>
+              <p class="desc" style="margin:0;font-size:0.88rem;line-height:1.65;color:var(--ink)">{wf.description}</p>
               <ol>
                 {wf.steps.map((step) => (
                   <li>{step}</li>

@@ -92,7 +92,7 @@ const domains = [...new Set(agents.map((a) => a.domain))];
                   {agent.nameZh && <span class="zh">{agent.nameZh}</span>}
                 </h3>
                 <p class="desc">{agent.description}</p>
-                <p class="desc" style="font-size:0.78rem;color:var(--muted-light)">{agent.statusNote}</p>
+                <p class="desc" style="font-size:0.78rem;color:var(--muted)">{agent.statusNote}</p>
                 <div class="meta">
                   <span class={`badge ${badge.cls}`}>{badge.label}</span>
                   <span class="badge badge--maturity">{agent.maturityLevel}</span>

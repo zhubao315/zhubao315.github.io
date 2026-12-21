@@ -46,7 +46,7 @@ const description =
                   <tr>
                     <th scope="row">
                       {agent.name}
-                      {agent.nameZh && <span style="display:block;color:var(--muted-light);font-weight:400;text-transform:none;letter-spacing:0">{agent.nameZh}</span>}
+                      {agent.nameZh && <span style="display:block;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">{agent.nameZh}</span>}
                     </th>
                     <td>{agent.category} · {agent.domain}</td>
                     <td><code>{agent.version}</code></td>
@@ -58,7 +58,7 @@ const description =
                     </td>
                     <td>
                       <a class="repo-link" href={agent.repository} rel="noreferrer" target="_blank">{repoName(agent.repository)} ↗</a>
-                      <code id={`repo-${agent.id}`} style="display:block;font-size:0.7rem;color:var(--muted-light);word-break:break-all">{agent.repository}</code>
+                      <code id={`repo-${agent.id}`} style="display:block;font-size:0.7rem;color:var(--muted);word-break:break-all">{agent.repository}</code>
                       <AgentsCopy targetId={`repo-${agent.id}`} label={`复制 ${repoName(agent.repository)} 仓库地址`} />
                     </td>
                   </tr>
