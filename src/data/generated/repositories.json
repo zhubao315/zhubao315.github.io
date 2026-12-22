@@ -18,8 +18,8 @@
     ],
     "created_at": "2026-11-13T10:07:31Z",
     "updated_at": "2026-12-08T11:49:21Z",
-    "pushed_at": "2026-12-21T07:01:42Z",
-    "size_kb": 33945,
+    "pushed_at": "2026-12-22T01:16:15Z",
+    "size_kb": 34393,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -71,7 +71,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-21T07:01:45Z"
+      "date": "2026-12-22T01:16:17Z"
     }
   },
   {
@@ -764,8 +764,8 @@
     "workflow_count": 35,
     "last_run": {
       "status": "completed",
-      "conclusion": "success",
-      "date": "2026-12-21T07:59:37Z"
+      "conclusion": "failure",
+      "date": "2026-12-22T06:47:29Z"
     }
   },
   {
@@ -2743,8 +2743,8 @@
     ],
     "created_at": "2026-03-24T10:43:58Z",
     "updated_at": "2026-12-15T04:16:06Z",
-    "pushed_at": "2026-12-15T10:46:53Z",
-    "size_kb": 10815,
+    "pushed_at": "2026-12-21T11:10:05Z",
+    "size_kb": 10842,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -2796,7 +2796,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-15T10:48:21Z"
+      "date": "2026-12-21T11:11:47Z"
     }
   },
   {
@@ -2816,8 +2816,8 @@
     ],
     "created_at": "2022-02-11T03:16:21Z",
     "updated_at": "2026-12-15T04:35:50Z",
-    "pushed_at": "2026-12-21T10:36:21Z",
-    "size_kb": 38781,
+    "pushed_at": "2026-12-21T11:15:56Z",
+    "size_kb": 38816,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -2826,8 +2826,8 @@
     "status": "ACTIVE",
     "file_count": 738,
     "languages": {
-      "Astro": 235899,
-      "CSS": 226952,
+      "Astro": 236317,
+      "CSS": 225800,
       "TypeScript": 166550,
       "JavaScript": 157112,
       "Python": 111436,
@@ -2848,7 +2848,7 @@
       },
       {
         "name": "JavaScript",
-        "pct": 17
+        "pct": 18
       }
     ],
     "has_readme": true,
@@ -2868,7 +2868,7 @@
     "last_run": {
       "status": "in_progress",
       "conclusion": null,
-      "date": "2026-12-21T10:40:28Z"
+      "date": "2026-12-22T07:41:26Z"
     }
   },
   {
@@ -3354,8 +3354,8 @@
   {
     "name": "tescreal-guide",
     "full_name": "zhubao315/tescreal-guide",
-    "description": "TESCREAL Complete Guide - Visual guide to the seven tech philosophies shaping Silicon Valley",
-    "homepage": "https://zhubao315.github.io/tescreal-guide",
+    "description": "TESCREAL 研究图谱：七大技术思想、人物与组织网络、2025–2026 语境、来源分级与开放知识库。A Research Atlas of Technology, Ideology & Humanity.",
+    "homepage": "https://zhubao315.github.io/tescreal-guide/",
     "default_branch": "main",
     "language": "HTML",
     "fork": false,
@@ -3363,27 +3363,49 @@
     "license": "MIT",
     "topics": [
       "agent",
+      "ai-ethics",
+      "ai-governance",
+      "ai-safety",
+      "cosmism",
+      "effective-altruism",
+      "extropianism",
+      "knowledge-base",
+      "longtermism",
       "personal-digital-estate",
-      "static-site"
+      "rationalism",
+      "research-atlas",
+      "singularitarianism",
+      "tescreal",
+      "transhumanism"
     ],
     "created_at": "2026-04-17T11:51:02Z",
-    "updated_at": "2026-12-15T04:16:34Z",
-    "pushed_at": "2026-12-15T02:58:01Z",
-    "size_kb": 192,
+    "updated_at": "2026-12-22T05:43:02Z",
+    "pushed_at": "2026-12-22T05:44:02Z",
+    "size_kb": 872,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 31,
+    "file_count": 60,
     "languages": {
-      "HTML": 300518
+      "HTML": 386024,
+      "JavaScript": 11532,
+      "TeX": 4143
     },
     "top_languages": [
       {
         "name": "HTML",
-        "pct": 100
+        "pct": 96
+      },
+      {
+        "name": "JavaScript",
+        "pct": 3
+      },
+      {
+        "name": "TeX",
+        "pct": 1
       }
     ],
     "has_readme": true,
@@ -3391,15 +3413,17 @@
     "has_changelog": true,
     "has_tests": false,
     "has_docs": false,
-    "workflow_files": [],
+    "workflow_files": [
+      ".github/workflows/ci.yml"
+    ],
     "large_files": [],
     "pages_config": null,
     "latest_release": null,
-    "workflow_count": 1,
+    "workflow_count": 2,
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-15T02:58:03Z"
+      "date": "2026-12-22T05:44:05Z"
     }
   },
   {
@@ -3468,22 +3492,22 @@
     ],
     "created_at": "2026-03-25T02:43:26Z",
     "updated_at": "2026-11-25T09:31:32Z",
-    "pushed_at": "2026-12-21T09:55:35Z",
-    "size_kb": 572363,
+    "pushed_at": "2026-12-22T07:17:14Z",
+    "size_kb": 623937,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "THINK",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 7027,
+    "file_count": 7050,
     "languages": {
       "Python": 1438169,
-      "HTML": 799172,
-      "TypeScript": 743851,
-      "JavaScript": 633249,
+      "HTML": 800172,
+      "TypeScript": 780910,
+      "JavaScript": 652578,
       "SCSS": 434685,
-      "CSS": 42371,
+      "CSS": 45483,
       "Shell": 848,
       "Makefile": 353
     },
@@ -3494,15 +3518,15 @@
       },
       {
         "name": "HTML",
-        "pct": 20
+        "pct": 19
       },
       {
         "name": "TypeScript",
-        "pct": 18
+        "pct": 19
       },
       {
         "name": "JavaScript",
-        "pct": 15
+        "pct": 16
       }
     ],
     "has_readme": true,
@@ -3540,7 +3564,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-21T09:55:36Z"
+      "date": "2026-12-22T07:17:16Z"
     }
   },
   {
@@ -3652,7 +3676,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-15T10:36:15Z"
+      "date": "2026-12-21T12:10:24Z"
     }
   },
   {
@@ -3737,15 +3761,15 @@
     ],
     "created_at": "2026-10-26T01:50:30Z",
     "updated_at": "2026-12-08T13:37:53Z",
-    "pushed_at": "2026-12-21T07:06:58Z",
-    "size_kb": 219142,
+    "pushed_at": "2026-12-22T01:20:21Z",
+    "size_kb": 214278,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 10493,
+    "file_count": 10495,
     "languages": {
       "TypeScript": 380930,
       "Python": 341732,
@@ -3791,7 +3815,7 @@
       },
       {
         "path": "src/static/activities.json",
-        "size": 20435728
+        "size": 20444821
       }
     ],
     "pages_config": null,
@@ -3800,7 +3824,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-21T07:00:37Z"
+      "date": "2026-12-22T01:15:23Z"
     }
   },
   {
@@ -3825,8 +3849,8 @@
     ],
     "created_at": "2026-10-26T03:43:32Z",
     "updated_at": "2026-12-14T22:45:47Z",
-    "pushed_at": "2026-12-21T08:43:54Z",
-    "size_kb": 38123,
+    "pushed_at": "2026-12-21T22:00:10Z",
+    "size_kb": 40045,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
@@ -3876,7 +3900,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "failure",
-      "date": "2026-12-21T08:43:13Z"
+      "date": "2026-12-21T21:59:25Z"
     }
   },
   {
@@ -4026,15 +4050,15 @@
     ],
     "created_at": "2022-06-16T02:41:23Z",
     "updated_at": "2026-11-23T10:02:37Z",
-    "pushed_at": "2026-12-20T21:12:19Z",
-    "size_kb": 386106,
+    "pushed_at": "2026-12-22T00:09:58Z",
+    "size_kb": 392646,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "MEASURE",
     "source_type": "MODIFIED",
     "status": "ACTIVE",
-    "file_count": 3865,
+    "file_count": 3867,
     "languages": {
       "TypeScript": 399514,
       "Python": 199072,
@@ -4080,7 +4104,7 @@
     "last_run": {
       "status": "completed",
       "conclusion": "success",
-      "date": "2026-12-21T05:20:28Z"
+      "date": "2026-12-22T00:24:46Z"
     }
   },
   {
@@ -4237,38 +4261,39 @@
     ],
     "created_at": "2026-01-29T08:15:04Z",
     "updated_at": "2026-11-25T01:29:49Z",
-    "pushed_at": "2026-12-15T06:31:54Z",
-    "size_kb": 2705,
+    "pushed_at": "2026-12-22T07:33:55Z",
+    "size_kb": 2860,
     "stars": 1,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 185,
+    "file_count": 226,
     "languages": {
       "Python": 289663,
       "TypeScript": 125444,
-      "HTML": 76302,
-      "CSS": 18669,
+      "HTML": 78413,
+      "JavaScript": 45355,
+      "CSS": 28551,
       "Shell": 6103
     },
     "top_languages": [
       {
         "name": "Python",
-        "pct": 56
+        "pct": 51
       },
       {
         "name": "TypeScript",
-        "pct": 24
+        "pct": 22
       },
       {
         "name": "HTML",
-        "pct": 15
+        "pct": 14
       },
       {
-        "name": "CSS",
-        "pct": 4
+        "name": "JavaScript",
+        "pct": 8
       }
     ],
     "has_readme": true,
@@ -4277,16 +4302,17 @@
     "has_tests": false,
     "has_docs": true,
     "workflow_files": [
-      ".github/workflows/pages.yml"
+      ".github/workflows/pages.yml",
+      ".github/workflows/wechat-miniprogram.yml"
     ],
     "large_files": [],
     "pages_config": null,
     "latest_release": "v1.1.0",
-    "workflow_count": 2,
+    "workflow_count": 3,
     "last_run": {
       "status": "completed",
-      "conclusion": "failure",
-      "date": "2026-11-28T02:53:24Z"
+      "conclusion": "success",
+      "date": "2026-12-22T07:33:57Z"
     }
   },
   {
@@ -4398,18 +4424,18 @@
     ],
     "created_at": "2026-12-16T09:02:12Z",
     "updated_at": "2026-12-21T09:19:06Z",
-    "pushed_at": "2026-12-21T10:30:20Z",
-    "size_kb": 32097,
+    "pushed_at": "2026-12-22T07:27:37Z",
+    "size_kb": 31432,
     "stars": 0,
     "forks": 0,
     "has_pages": true,
     "category": "CREATE",
     "source_type": "ORIGINAL",
     "status": "ACTIVE",
-    "file_count": 963,
+    "file_count": 1007,
     "languages": {
-      "Python": 1167213,
-      "TypeScript": 539687,
+      "Python": 1167221,
+      "TypeScript": 541064,
       "Astro": 375641,
       "CSS": 11511,
       "JavaScript": 6107,
@@ -4419,7 +4445,7 @@
     "top_languages": [
       {
         "name": "Python",
-        "pct": 56
+        "pct": 55
       },
       {
         "name": "TypeScript",
@@ -4450,9 +4476,9 @@
     "latest_release": "v0.0.1",
     "workflow_count": 5,
     "last_run": {
-      "status": "in_progress",
-      "conclusion": null,
-      "date": "2026-12-21T10:40:54Z"
+      "status": "completed",
+      "conclusion": "success",
+      "date": "2026-12-22T07:27:39Z"
     }
   }
 ]
